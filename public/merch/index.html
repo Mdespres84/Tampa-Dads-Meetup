@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop · Tampa Dads Meetups</title>
+<meta name="description" content="Drop 01 from Tampa Dads Meetups: stitched hats, tees, a zip-up and a polo. Made when you order.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/logo-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* Direction: the main site's own system. White and stone ground, charcoal ink, one blaze-orange
+   accent like a safety tag. The products carry the colour. No teal.
+   Effects (named): curved wipe, split-flap, holographic card, magnetic button, text roll, ribbon,
+   segmented control + FLIP filter, hover image reveal, chips with blur swap, stacking cards,
+   scroll text reveal, bottom sheet, stepper, rolling numbers, toast, accordion, reveal footer.
+   Motion: ease-out in and out, 150-450ms, press scales to .97, no hover effects on touch. */
+:root{
+  --white:#fff;--stone:#eeece6;--sand:#e4ded2;--ink:#15191c;--ink2:#3b4246;--mute:#5c6468;--line:#dcd9d1;
+  --blaze:#f05a1a;--blaze2:#d94a0f;
+  --g:max(5vw,18px);--ease:cubic-bezier(.2,.8,.2,1);--out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ink);overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color:var(--ink);font:400 17px/1.55 "Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(var(--g),env(safe-area-inset-left))}
+.cond{font-stretch:68%;font-weight:850;text-transform:uppercase;letter-spacing:-.005em;line-height:.88}
+:focus-visible{outline:3px solid var(--blaze);outline-offset:3px;border-radius:8px}
+.page{position:relative;z-index:2;background:var(--white);margin-bottom:var(--footH,380px);box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* text roll */
+.roll{display:inline-block;overflow:hidden;height:1.25em;line-height:1.25em;vertical-align:top}
+.roll>span{display:block;transition:transform .42s var(--out)}
+.roll>span::after{content:attr(data-t);content:attr(data-t) / "";display:block}
+@media(hover:hover){a:hover .roll>span,button:hover .roll>span{transform:translateY(-1.25em)}}
+a:focus-visible .roll>span,button:focus-visible .roll>span{transform:translateY(-1.25em)}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;font-weight:750;font-size:19px;padding:0 30px;min-height:58px;text-decoration:none;transition:transform .18s var(--ease),background .2s,box-shadow .2s;will-change:transform}
+.btn:active{transform:scale(.97)}
+.btn-blaze{background:var(--blaze);color:#fff;box-shadow:0 14px 30px -12px rgba(240,90,26,.75)}
+@media(hover:hover){.btn-blaze:hover{background:var(--blaze2)}}
+.btn-ink{background:var(--ink);color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+.mag{transform:translate(var(--tx,0),var(--ty,0));transition:transform .35s var(--out),background .2s}
+.mag:active{transform:translate(var(--tx,0),var(--ty,0)) scale(.97)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-inset-top);transition:background .3s,box-shadow .3s}
+nav.solid{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;gap:26px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:24px}
+.logo img{width:34px;height:34px}
+nav .links{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:16px}
+nav .links a{text-decoration:none}
+nav .btn{min-height:46px;padding:0 22px;font-size:15px;background:var(--ink);box-shadow:none}
+@media(max-width:720px){nav .links{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;background:var(--stone);padding:calc(110px + env(safe-area-inset-top)) 0 clamp(40px,6vw,80px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.flap{display:inline-flex;gap:3px;margin-bottom:22px}
+.flap span{display:grid;place-items:center;width:30px;height:40px;background:var(--ink);color:#fff;border-radius:6px;font-stretch:68%;font-weight:850;font-size:24px;position:relative;overflow:hidden}
+.flap span::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.18)}
+.flap span.gap{background:transparent;width:10px}
+.flap span.hot{background:var(--blaze)}
+.hero h1{font-size:clamp(64px,10.5vw,158px);margin:0 0 22px}
+.hero h1 em{font-style:normal;color:var(--blaze)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln>span{display:block;transform:translateY(105%);animation:up .9s var(--out) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.08s}.hero h1 .ln:nth-child(3)>span{animation-delay:.16s}
+@keyframes up{to{transform:none}}
+.hero p.lede{font-size:clamp(18px,1.6vw,21px);max-width:470px;color:var(--ink2);margin:0 0 30px}
+.cta{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.cta .txt{font-weight:700;text-decoration:none;border-bottom:2px solid currentColor;padding:11px 0}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin:30px 0 0;padding:0;list-style:none;font-size:15px;color:var(--ink2);font-weight:600}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust svg{width:18px;height:18px;color:var(--blaze)}
+.stage{position:relative;aspect-ratio:1/1.02;clip-path:ellipse(0% 0% at 70% 60%);animation:wipe 1.3s var(--out) .15s forwards}
+@keyframes wipe{to{clip-path:ellipse(100% 100% at 50% 50%)}}
+.holo{position:absolute;inset:4% 6% 6%;border-radius:34px;background:var(--white);transform-style:preserve-3d;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--out);box-shadow:0 40px 80px -30px rgba(21,25,28,.45)}
+.holo.live{transition:transform .08s linear}
+.holo img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;transform:translateZ(40px)}
+.holo::after{content:"";position:absolute;inset:0;transform:translateZ(41px);border-radius:inherit;pointer-events:none;mix-blend-mode:soft-light;opacity:var(--ho,0);transition:opacity .4s;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.9),transparent 45%),
+  linear-gradient(115deg,transparent 20%,rgba(240,90,26,.35) 38%,rgba(255,226,170,.4) 48%,rgba(255,255,255,.3) 58%,transparent 75%);background-size:100% 100%,220% 220%;background-position:0 0,var(--bx,50%) 50%}
+.price-tag{position:absolute;right:2%;top:10%;background:var(--blaze);color:var(--ink);border-radius:16px;padding:10px 16px;font-weight:800;transform:rotate(6deg);box-shadow:0 12px 24px -10px rgba(240,90,26,.8);z-index:2}
+.price-tag small{display:block;font-weight:600;font-size:12px;opacity:.9;letter-spacing:.06em;text-transform:uppercase}
+.price-tag b{font-size:28px;font-stretch:68%;font-weight:850}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{width:100%;margin:0 auto;order:-1;aspect-ratio:auto;height:36svh;min-height:230px;max-height:420px}.hero h1{font-size:clamp(52px,15vw,96px);margin-bottom:16px}.flap{margin-bottom:14px}.hero p.lede{margin-bottom:22px}.trust{margin-top:22px}.hero{padding-top:calc(88px + env(safe-area-inset-top))}}
+
+/* ribbon */
+.ribbon{background:var(--blaze);color:#fff;transform:rotate(-2deg);margin:-14px -2vw 0;position:relative;z-index:3;overflow:hidden;padding:14px 0;box-shadow:0 10px 30px -14px rgba(0,0,0,.4)}
+.ribbon .track{display:flex;width:max-content;animation:marq 32s linear infinite}
+.ribbon span{font-size:clamp(26px,3.4vw,40px);padding-right:34px;white-space:nowrap;display:flex;align-items:center;gap:34px}
+.ribbon span::after{content:"";width:14px;height:14px;background:#fff;border-radius:3px;transform:rotate(45deg)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:clamp(56px,8vw,110px) 0}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sh h2{font-size:clamp(48px,7vw,96px);margin:0}
+.sh p{margin:8px 0 0;color:var(--mute);max-width:420px}
+.seg{display:inline-flex;background:var(--stone);border-radius:999px;padding:4px;position:relative}
+.seg button{position:relative;z-index:1;border:0;background:none;border-radius:999px;min-height:44px;padding:0 18px;font-weight:700;font-size:15px;transition:color .25s}
+.seg button[aria-pressed=true]{color:#fff}
+.seg .pill{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:var(--ink);transition:transform .35s var(--out),width .35s var(--out)}
+
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.card{background:var(--stone);border-radius:24px;padding:12px 12px 16px;display:flex;flex-direction:column;position:relative;opacity:0;transform:translateY(24px);transition:opacity .6s var(--out),transform .6s var(--out)}
+.card.in{opacity:1;transform:none}
+.card[hidden]{display:none}
+.shot{position:relative;aspect-ratio:1/1.05;border-radius:16px;overflow:hidden;cursor:pointer;background:var(--white)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6%;transition:opacity .35s var(--ease),filter .35s var(--ease),transform .6s var(--out)}
+.shot .alt{clip-path:circle(0% at var(--cx,50%) var(--cy,50%));transition:clip-path .6s var(--out)}
+@media(hover:hover){.shot:hover .alt{clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}.shot:hover img{transform:scale(1.03)}}
+.shot img.swap{opacity:0;filter:blur(8px)}
+.badge{position:absolute;left:10px;top:10px;z-index:2;background:var(--ink);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:5px 10px}
+.badge.hot{background:var(--blaze);color:var(--ink)}
+.card h3{font-size:clamp(22px,2vw,28px);margin:14px 4px 2px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 4px 12px;color:var(--mute);font-size:14px}
+.meta b{color:var(--ink);font-size:17px}
+.chips{display:flex;gap:6px;margin:0 4px 14px;flex-wrap:wrap}
+.chip{position:relative;width:30px;height:30px;border-radius:50%;border:0;padding:0;background:none;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .2s}
+.chip i{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.chip[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.chip::before{content:"";position:absolute;width:44px;height:44px}
+.add{margin-top:auto;border:0;border-radius:999px;min-height:48px;font-weight:750;background:var(--white);box-shadow:inset 0 0 0 2px var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s var(--ease),background .2s,color .2s}
+.add:active{transform:scale(.97)}
+@media(hover:hover){.add:hover{background:var(--ink);color:#fff}}
+
+/* stacking cards */
+.why{background:var(--white);padding-top:0}
+.stack{display:grid;gap:22px}
+.sc{position:sticky;top:calc(96px + var(--i)*22px);min-height:min(520px,72vh);border-radius:32px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);transform-origin:50% 0;transition:transform .2s linear}
+.sc:nth-child(1){background:var(--ink);color:#fff}
+.sc:nth-child(2){background:var(--sand)}
+.sc:nth-child(3){background:var(--blaze);color:var(--ink)}
+.sc .txt{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
+.sc .n{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.sc h3{font-size:clamp(44px,5.6vw,84px);margin:14px 0}
+.sc p{font-size:18px;max-width:420px;margin:0;opacity:.88}
+.sc .art{position:relative}
+.sc .art img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain}
+@media(max-width:760px){.sc{grid-template-columns:minmax(0,1fr);min-height:0}.sc .art{height:190px;order:-1}}
+
+/* scroll text reveal */
+.say{background:var(--stone)}
+.say p{font-size:clamp(34px,5vw,72px);font-stretch:80%;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0;max-width:1100px}
+.say p span{opacity:.14;transition:opacity .25s linear}
+.say p span.on{opacity:1}
+.say p span.o{color:var(--blaze)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px)}
+@media(max-width:820px){.faq{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-weight:700;font-size:19px}
+summary::-webkit-details-marker{display:none}
+summary i{position:relative;width:30px;height:30px;border-radius:50%;background:var(--stone);display:grid;place-items:center;flex:none;transition:transform .35s var(--out),background .2s}
+summary i::before,summary i::after{content:"";position:absolute;width:12px;height:2px;background:var(--ink);border-radius:2px}
+summary i::after{transform:rotate(90deg);transition:transform .35s var(--out)}
+details[open] summary i{background:var(--blaze)}details[open] summary i::before,details[open] summary i::after{background:#fff}
+details[open] summary i::after{transform:rotate(0)}
+details .a{overflow:hidden}
+details p{margin:0 0 22px;color:var(--ink2);max-width:600px}
+
+/* closing band */
+.close{padding-top:0}
+.band{position:relative;border-radius:36px;overflow:hidden;background:var(--ink);color:#fff;min-height:440px;display:flex;align-items:end}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(21,25,28,.85),rgba(21,25,28,.1) 70%)}
+.band .in{position:relative;z-index:1;padding:clamp(28px,5vw,64px)}
+.band h2{font-size:clamp(56px,8vw,120px);margin:0 0 24px}
+.band h2 span{color:var(--blaze)}
+
+/* reveal footer */
+footer{position:fixed;z-index:1;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:56px 0 calc(110px + env(safe-area-inset-bottom))}
+footer .big{font-size:clamp(70px,15vw,220px);margin:0 0 28px}
+footer .big span{color:var(--blaze)}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:space-between;color:rgba(255,255,255,.65);font-size:15px}
+footer a{text-decoration:none}
+
+/* sticky buy bar */
+.buybar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:25;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;background:rgba(21,25,28,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;border-radius:999px;padding:8px 8px 8px 22px;transform:translateY(140%);transition:transform .45s var(--out);box-shadow:0 20px 40px -16px rgba(0,0,0,.5)}
+.buybar.show{transform:none}
+.buybar div{flex:1;line-height:1.2}
+.buybar small{display:block;color:rgba(255,255,255,.65);font-size:13px}
+.buybar .btn{min-height:48px;padding:0 24px;font-size:19px}
+
+/* bottom sheet */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(21,25,28,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:41;left:0;right:0;bottom:0;max-height:92svh;overflow:auto;background:var(--white);border-radius:28px 28px 0 0;padding:10px 22px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .45s var(--out);overscroll-behavior:contain}
+.sheet.on{transform:none}
+.grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:4px auto 14px}
+.sheet .top{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}
+.sheet .top .im{background:var(--stone);border-radius:18px;aspect-ratio:1}
+.sheet .top img{width:100%;height:100%;object-fit:contain;padding:8%;transition:opacity .3s,filter .3s}
+.sheet h3{font-size:34px;margin:0 0 6px}
+.sheet .top>div:last-child{padding-right:48px}
+.sheet .desc{margin:0;color:var(--mute);font-size:15px}
+.lab{font-weight:700;font-size:14px;margin:20px 0 8px;display:flex;justify-content:space-between}
+.lab span{color:var(--mute);font-weight:500}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sizes button{min-width:56px;min-height:46px;border-radius:14px;border:0;background:var(--stone);font-weight:700;transition:background .2s,color .2s,transform .18s var(--ease)}
+.sizes button:active{transform:scale(.97)}
+.sizes button[aria-pressed=true]{background:var(--ink);color:#fff}
+.buyrow{display:flex;gap:12px;align-items:center;margin-top:22px}
+.step{display:flex;align-items:center;background:var(--stone);border-radius:999px;height:58px}
+.step button{width:48px;height:58px;border:0;background:none;font-size:22px;font-weight:700}
+.step output{min-width:22px;text-align:center;font-weight:800}
+.buyrow .btn{flex:1}
+.buyrow .btn[aria-disabled=true]{background:var(--ink2);box-shadow:none}
+.num{display:inline-flex;overflow:hidden;height:1.2em;line-height:1.2em;vertical-align:bottom}
+.num .d{display:flex;flex-direction:column;transition:transform .5s var(--out)}
+.assure{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mute)}
+@media(min-width:760px){.sheet{left:auto;top:0;width:460px;max-height:none;border-radius:28px 0 0 28px;padding:28px;transform:translateX(105%)}.grab{display:none}.sheet .top{grid-template-columns:minmax(0,1fr)}.sheet .top .im{aspect-ratio:1/1}}
+.x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--stone);font-size:22px;line-height:1}
+
+/* toast */
+.toast{position:fixed;left:50%;top:calc(84px + env(safe-area-inset-top));z-index:60;transform:translate(-50%,-30px) scale(.96);opacity:0;background:var(--ink);color:#fff;border-radius:16px;padding:12px 18px;font-size:15px;max-width:min(92vw,440px);box-shadow:0 18px 40px -16px rgba(0,0,0,.5);transition:transform .4s var(--out),opacity .3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast b{color:#ffb38f}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.stage{clip-path:none}.hero h1 .ln>span,.card{transform:none;opacity:1}.say p span{opacity:1}.ribbon .track{transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+  <a class="logo cond" href="./" aria-label="Tampa Dads shop, top"><img src="img/logo-icon.svg" alt="">Tampa Dads</a>
+  <div class="links">
+    <a href="#drop"><span class="roll"><span data-t="The drop">The drop</span></span></a>
+    <a href="#why"><span class="roll"><span data-t="Why it's good">Why it's good</span></span></a>
+    <a href="#faq"><span class="roll"><span data-t="Shipping">Shipping</span></span></a>
+    <a href="/" id="home"><span class="roll"><span data-t="Meetups">Meetups</span></span></a>
+  </div>
+  <a class="btn btn-ink" href="#drop"><span class="roll"><span data-t="Shop the drop">Shop the drop</span></span></a>
+</div></nav>
+
+<main class="page">
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="flap" id="flap" role="img" aria-label="Drop 01"></div>
+      <h1 class="cond"><span class="ln"><span>Gear for</span></span><span class="ln"><span>dads who</span></span><span class="ln"><span><em>show up.</em></span></span></h1>
+      <p class="lede">Stitched hats, tees, a polo and a zip-up for cold mornings on the water. Made when you order, for the dads of Tampa Dads Meetups.</p>
+      <div class="cta">
+        <a class="btn btn-blaze mag" href="#drop"><span class="roll"><span data-t="Shop the drop">Shop the drop</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="txt" href="#hats">See the hats</a>
+      </div>
+      <ul class="trust">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Embroidered hats</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Made to order</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Misprints replaced free</li>
+      </ul>
+    </div>
+    <div class="stage">
+      <div class="price-tag"><small>Hats from</small><b>$30</b></div>
+      <div class="holo" id="holo"><img src="img/hat-trucker-logo_front-black.webp" alt="Black Tampa Dads trucker hat with the patch logo stitched beside the name" fetchpriority="high"></div>
+    </div>
+  </div>
+</header>
+
+<div class="ribbon" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section id="drop">
+  <div class="wrap">
+    <div class="sh">
+      <div><h2 class="cond">Drop 01</h2><p>Eight pieces. Tap a color to see it, then pick yours.</p></div>
+      <div class="seg" role="group" aria-label="Filter" id="seg">
+        <span class="pill"></span>
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="hat" aria-pressed="false" id="hats">Hats</button>
+        <button type="button" data-f="tee" aria-pressed="false">Shirts</button>
+        <button type="button" data-f="layer" aria-pressed="false">Zip-up</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sh"><h2 class="cond">Why it's good</h2></div>
+    <div class="stack" id="stack">
+      <article class="sc" style="--i:0"><div class="txt"><span class="n">01 / The hats</span><h3 class="cond">Stitched, not stuck on.</h3><p>The patch logo is embroidered into every hat, not printed on.</p></div><div class="art"><img src="img/hat-baseball_front.webp" alt="Black baseball cap with stitched logo" loading="lazy"></div></article>
+      <article class="sc" style="--i:1"><div class="txt"><span class="n">02 / The making</span><h3 class="cond">Made when you order.</h3><p>Nothing sits in a warehouse. Each piece is made for you, then shipped to your door. A misprint or damage is replaced free within 30 days.</p></div><div class="art"><img src="img/tee-friends_sand.webp" alt="Sand Dads Need Friends Too tee" loading="lazy"></div></article>
+      <article class="sc" style="--i:2"><div class="txt"><span class="n">03 / The point</span><h3 class="cond">Wear it to the next one.</h3><p>Someone at the boat ramp asks about your hat. Now you know a guy. That's the whole idea.</p></div><div class="art"><img src="img/zip_back.webp" alt="Charcoal zip-up with Come Home A Better Dad on the back" loading="lazy"></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="say">
+  <div class="wrap"><p id="say">Nobody warns you that dad life gets lonely. Then one Saturday you're on a boat with three guys you met on a Tuesday. This is the hat you were wearing.</p></div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <div class="sh" style="display:block"><h2 class="cond">Good to know</h2><p>Straight answers before you buy.</p></div>
+    <div>
+      <details><summary>How long does it take to arrive?<i></i></summary><div class="a"><p>Each piece is made when you order, so plan on about 5 to 12 business days to your door. You'll see the exact shipping cost at checkout.</p></div></details>
+      <details><summary>What if it shows up wrong?<i></i></summary><div class="a"><p>If it's misprinted or damaged, it gets replaced free within 30 days. Because everything is made to order, there are no returns for a change of mind, so check the size chart at checkout first.</p></div></details>
+      <details><summary>How do the hats fit?<i></i></summary><div class="a"><p>All three hats adjust in the back, so one size fits most. The trucker and baseball cap are structured snapbacks; the dad hat is soft and unstructured.</p></div></details>
+      <details><summary>How do the shirts fit?<i></i></summary><div class="a"><p>Every shirt has a size chart at checkout. If you're between sizes and like room, go up one.</p></div></details>
+      <details><summary>Who's behind this?<i></i></summary><div class="a"><p>Tampa Dads Meetups, the free site where local dads host and join meetups: poker, paddles, trail rides, game nights. The shop is run with Fourthwall, which handles checkout, shipping and support.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <div class="band">
+      <img src="https://images.unsplash.com/photo-1545427635-67b6df49ef47?auto=format&fit=crop&w=1800&q=70" alt="" loading="lazy" onerror="this.remove()">
+      <div class="in"><h2 class="cond">See you at<br><span>the next one.</span></h2><a class="btn btn-blaze mag" href="#drop"><span class="roll"><span data-t="Shop the drop">Shop the drop</span></span></a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="footer"><div class="wrap">
+  <p class="big cond">Tampa<br><span>Dads.</span></p>
+  <div class="row"><span>Built by Tampa dads.</span><a href="/">Back to meetups</a><span id="pv">Preview. The shop isn't open yet.</span></div>
+</div></footer>
+
+<div class="buybar" id="buybar" inert><div><b>Drop 01</b><small>8 pieces, from $28</small></div><a class="btn btn-blaze" href="#drop">Shop</a></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName" inert>
+  <div class="grab"></div>
+  <button class="x" type="button" id="shX" aria-label="Close">&times;</button>
+  <div class="top"><div class="im"><img id="shImg" alt=""></div><div><h3 class="cond" id="shName"></h3><p class="desc" id="shDesc"></p></div></div>
+  <div class="lab">Color <span id="shColor"></span></div>
+  <div class="chips" id="shChips" style="margin:0"></div>
+  <div class="lab">Size <span id="shSizeNote"></span></div>
+  <div class="sizes" id="shSizes" role="group" aria-label="Size"></div>
+  <div class="buyrow">
+    <div class="step"><button type="button" id="qMinus" aria-label="One fewer">&minus;</button><output id="qty">1</output><button type="button" id="qPlus" aria-label="One more">+</button></div>
+    <button class="btn btn-blaze" type="button" id="buy">Buy now &middot; <span id="total"></span></button>
+  </div>
+  <ul class="assure"><li>Secure checkout</li><li>Shipping shown at checkout</li><li>Misprints replaced free</li></ul>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+/* Paste the Fourthwall product links here once the store is open; empty means preview mode. */
+const SHOP = {};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const touch=!matchMedia("(hover:hover)").matches, calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const TEE=["S","M","L","XL","2XL","3XL"], HAT=["One size"];
+const P=[
+ {id:"friends",cat:"tee",name:"Dads Need Friends Too tee",price:28,badge:"The headline",hot:1,desc:"The site's line, big on the chest.",sizes:TEE,
+  c:[["Black","#15191c","tee-friends_black"],["Sand","#d9d2c3","tee-friends_sand"],["Stone","#eeece6","tee-friends_front-stone"]]},
+ {id:"trucker",cat:"hat",name:"Patch logo trucker",price:32,badge:"Stitched",desc:"Patch logo and name stitched side by side. Mesh back, snap to fit.",sizes:HAT,
+  c:[["Black","#15191c","hat-trucker-logo_front-black"],["Sand","#d9d2c3","hat-trucker-logo_sand"]]},
+ {id:"making",cat:"tee",name:"Out Here Making Dad Friends tee",price:28,desc:"A little cocky, a lot true.",sizes:TEE,
+  c:[["Black","#15191c","tee-making_front"],["Sand","#d9d2c3","tee-making_sand"],["Stone","#eeece6","tee-making_front-stone"]]},
+ {id:"cap",cat:"hat",name:"Patch logo baseball cap",price:32,badge:"Stitched",desc:"Same logo on a structured, higher-crown snapback.",sizes:HAT,
+  c:[["Black","#15191c","hat-baseball_front"],["Sand","#d9d2c3","hat-baseball_sand"]]},
+ {id:"zip",cat:"layer",name:"Come Home a Better Dad zip-up",price:60,badge:"Back print",desc:"Logo on the chest, the line across the back. For cold mornings on the water.",sizes:TEE,
+  c:[["Charcoal","#2b2f33","zip_back","zip_front"]]},
+ {id:"patch",cat:"tee",name:"Patch logo tee",price:28,desc:"The square sunset patch, big on the chest.",sizes:TEE,
+  c:[["Black","#15191c","tee-badge_black"],["Stone","#eeece6","tee-badge_stone"]]},
+ {id:"dad",cat:"hat",name:"Patch logo dad hat",price:30,desc:"The soft, unstructured version of the logo hat.",sizes:HAT,
+  c:[["Black","#15191c","hat-dad_front"],["Khaki","#d9d2c3","hat-dad_front-stone"]]},
+ {id:"polo",cat:"tee",name:"Patch logo polo",price:40,desc:"Clean chest logo. Golf, a nice dinner, the kid's recital.",sizes:TEE,
+  c:[["Black","#15191c","polo_black"],["Stone","#eeece6","polo_front-stone"]]}
+];
+const img=f=>`img/${f}.webp`;
+const altOf=(p,k)=>p.c[k][3]||(p.c[(k+1)%p.c.length]||p.c[k])[2];
+
+/* split-flap: DROP 01 */
+const word="DROP 01", CH="ABCDEFGHIJKLMNOPRSTUVWXYZ0123456789";
+$("#flap").innerHTML=[...word].map(ch=>ch===" "?'<span class="gap"></span>':`<span${/\d/.test(ch)?' class="hot"':''} aria-hidden="true">${ch}</span>`).join("");
+if(!calm)$$("#flap span:not(.gap)").forEach((el,i)=>{const fin=el.textContent;let n=0;const t=setInterval(()=>{el.textContent=CH[Math.random()*CH.length|0];if(++n>8+i*3){clearInterval(t);el.textContent=fin}},55)});
+
+/* ribbon */
+const sayings=["Dads need friends too","Out here making dad friends","Come home a better dad","Tampa Dads Meetups"];
+const once=sayings.map(s=>`<span class="cond">${esc(s)}</span>`).join("");
+$("#track").innerHTML=once+once;
+
+/* holographic card */
+const holo=$("#holo");
+if(!touch&&!calm){
+  const st=holo.parentElement;
+  st.addEventListener("pointermove",e=>{const r=holo.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    holo.classList.add("live");holo.style.setProperty("--ry",((x-.5)*16)+"deg");holo.style.setProperty("--rx",((.5-y)*12)+"deg");
+    holo.style.setProperty("--mx",x*100+"%");holo.style.setProperty("--my",y*100+"%");holo.style.setProperty("--bx",(x*100)+"%");holo.style.setProperty("--ho",1)});
+  st.addEventListener("pointerleave",()=>{holo.classList.remove("live");["--ry","--rx"].forEach(v=>holo.style.setProperty(v,"0deg"));holo.style.setProperty("--ho",0)});
+}
+
+/* magnetic buttons */
+if(!touch&&!calm)$$(".mag").forEach(b=>{
+  b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.setProperty("--tx",(e.clientX-r.left-r.width/2)*.25+"px");b.style.setProperty("--ty",(e.clientY-r.top-r.height/2)*.35+"px")});
+  b.addEventListener("pointerleave",()=>{b.style.removeProperty("--tx");b.style.removeProperty("--ty")});
+});
+
+/* product cards */
+const chipsHTML=(p,sel)=>p.c.map((c,k)=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${k===sel}" aria-label="${esc(c[0])}" title="${esc(c[0])}"><i style="--c:${esc(c[1])}"></i></button>`).join("");
+$("#grid").innerHTML=P.map(p=>`
+<article class="card" data-id="${p.id}" data-cat="${p.cat}">
+  ${p.badge?`<span class="badge${p.hot?" hot":""}">${esc(p.badge)}</span>`:""}
+  <div class="shot" data-open><img class="main" src="${img(p.c[0][2])}" alt="${esc(p.name)} in ${esc(p.c[0][0])}" loading="lazy"><img class="alt" src="${img(altOf(p,0))}" alt="" loading="lazy"></div>
+  <h3 class="cond">${esc(p.name)}</h3>
+  <div class="meta"><span class="cn">${esc(p.c[0][0])}${p.c.length>1?` · ${p.c.length} colors`:""}</span><b>$${p.price}</b></div>
+  ${p.c.length>1?`<div class="chips" role="group" aria-label="Color">${chipsHTML(p,0)}</div>`:""}
+  <button type="button" class="add" data-open>${p.sizes.length>1?"Choose size":"Choose color"}</button>
+</article>`).join("");
+const sel={};P.forEach(p=>sel[p.id]=0);
+const swap=(im,src,alt)=>{if(calm){im.src=src;if(alt!=null)im.alt=alt;return}im.classList.add("swap");setTimeout(()=>{im.src=src;if(alt!=null)im.alt=alt;im.onload=()=>im.classList.remove("swap");setTimeout(()=>im.classList.remove("swap"),300)},160)};
+$("#grid").addEventListener("click",e=>{
+  const card=e.target.closest(".card");if(!card)return;const p=P.find(x=>x.id===card.dataset.id);
+  const ch=e.target.closest(".chip");
+  if(ch){const k=+ch.dataset.k;sel[p.id]=k;card.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===ch));
+    swap(card.querySelector(".main"),img(p.c[k][2]),`${p.name} in ${p.c[k][0]}`);card.querySelector(".alt").src=img(altOf(p,k));
+    card.querySelector(".cn").textContent=p.c[k][0]+(p.c.length>1?` · ${p.c.length} colors`:"");return}
+  if(e.target.closest("[data-open]"))openSheet(p);
+});
+$$(".shot").forEach(s=>s.addEventListener("pointermove",e=>{const r=s.getBoundingClientRect();s.style.setProperty("--cx",(e.clientX-r.left)+"px");s.style.setProperty("--cy",(e.clientY-r.top)+"px")}));
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.12});
+$$(".card").forEach((c,i)=>{c.style.transitionDelay=(i%4)*70+"ms";io.observe(c)});
+setTimeout(()=>$$(".card").forEach(c=>c.classList.add("in")),2500);
+
+/* segmented filter with FLIP */
+const seg=$("#seg"),pill=seg.querySelector(".pill");
+const movePill=b=>{pill.style.width=b.offsetWidth+"px";pill.style.transform=`translateX(${b.offsetLeft}px)`};
+requestAnimationFrame(()=>movePill(seg.querySelector("[aria-pressed=true]")));addEventListener("resize",()=>movePill(seg.querySelector("[aria-pressed=true]")));
+document.fonts&&document.fonts.ready.then(()=>movePill(seg.querySelector("[aria-pressed=true]")));
+seg.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  seg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));movePill(b);
+  const cards=$$(".card"),first=new Map(cards.map(c=>[c,c.getBoundingClientRect()]));
+  cards.forEach(c=>c.hidden=!(b.dataset.f==="all"||c.dataset.cat===b.dataset.f));
+  if(calm)return;
+  cards.filter(c=>!c.hidden).forEach(c=>{const a=first.get(c),z=c.getBoundingClientRect();
+    if(a.width){c.animate([{transform:`translate(${a.left-z.left}px,${a.top-z.top}px)`},{transform:"none"}],{duration:450,easing:"cubic-bezier(.16,1,.3,1)"})}
+    else c.animate([{opacity:0,transform:"scale(.96)"},{opacity:1,transform:"none"}],{duration:350,easing:"cubic-bezier(.16,1,.3,1)"})});
+});
+$("#hats").removeAttribute("id");document.querySelector('a[href="#hats"]').addEventListener("click",e=>{e.preventDefault();seg.querySelector('[data-f=hat]').click();$("#drop").scrollIntoView({behavior:calm?"auto":"smooth"})});
+
+/* bottom sheet */
+let cur=null,qty=1,size=null,lastFocus=null;
+const sheet=$("#sheet"),scrim=$("#scrim");
+const digits=n=>[...n].map(()=>`<span class="num" aria-hidden="true"><span class="d">${[..."0123456789"].map(x=>`<span>${x}</span>`).join("")}</span></span>`).join("");
+const setTotal=()=>{const t=String(cur.price*qty),el=$("#total");
+  if(el.dataset.len!=t.length){el.innerHTML=`<span aria-hidden="true">$</span>${digits(t)}<span class="sr">$${t}</span>`;el.dataset.len=t.length;el.offsetWidth}
+  el.querySelectorAll(".d").forEach((d,i)=>d.style.transform=`translateY(-${t[i]*1.2}em)`);el.querySelector(".sr").textContent="$"+t};
+const setBuy=()=>{const b=$("#buy");b.setAttribute("aria-disabled",!size);b.firstChild.textContent=size?"Buy now \u00b7 ":"Pick a size \u00b7 "};
+function paintSheet(){const k=sel[cur.id],c=cur.c[k];
+  $("#shColor").textContent=c[0];$("#shChips").innerHTML=cur.c.length>1?chipsHTML(cur,k):`<span style="color:var(--mute)">${esc(c[0])}</span>`;
+}
+function openSheet(p){cur=p;qty=1;size=p.sizes.length===1?p.sizes[0]:null;lastFocus=document.activeElement;
+  const k=sel[p.id];$("#shImg").src=img(p.c[k][2]);$("#shImg").alt=`${p.name} in ${p.c[k][0]}`;
+  $("#shName").textContent=p.name;$("#shDesc").textContent=p.desc;paintSheet();
+  $("#shSizes").innerHTML=p.sizes.map(s=>`<button type="button" aria-pressed="${s===size}">${esc(s)}</button>`).join("");
+  $("#shSizeNote").textContent=p.sizes.length===1?"Adjustable":"Size chart at checkout";
+  $("#qty").textContent=1;$("#total").dataset.len="";setTotal();setBuy();
+  sheet.inert=false;$(".page").inert=true;bar.inert=true;bar.classList.remove("show");sheet.classList.add("on");scrim.classList.add("on");document.documentElement.style.overflow="hidden";setTimeout(()=>$("#shX").focus(),60)}
+function closeSheet(){sheet.classList.remove("on");scrim.classList.remove("on");sheet.inert=true;$(".page").inert=false;document.documentElement.style.overflow="";onScroll();lastFocus&&lastFocus.focus&&lastFocus.focus()}
+$("#shX").onclick=closeSheet;scrim.onclick=closeSheet;
+addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("on"))closeSheet()});
+$("#shChips").addEventListener("click",e=>{const ch=e.target.closest(".chip");if(!ch)return;const k=+ch.dataset.k;sel[cur.id]=k;$$("#shChips .chip").forEach(c=>c.setAttribute("aria-pressed",+c.dataset.k===k));$("#shColor").textContent=cur.c[k][0];swap($("#shImg"),img(cur.c[k][2]),`${cur.name} in ${cur.c[k][0]}`);
+  const card=$(`.card[data-id="${cur.id}"]`);card.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",+c.dataset.k===k));swap(card.querySelector(".main"),img(cur.c[k][2]),`${cur.name} in ${cur.c[k][0]}`);card.querySelector(".alt").src=img(altOf(cur,k));card.querySelector(".cn").textContent=cur.c[k][0]+` · ${cur.c.length} colors`});
+$("#shSizes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;size=b.textContent;$$("#shSizes button").forEach(x=>x.setAttribute("aria-pressed",x===b));setBuy()});
+$("#qMinus").onclick=()=>{qty=Math.max(1,qty-1);$("#qty").textContent=qty;setTotal()};
+$("#qPlus").onclick=()=>{qty=Math.min(9,qty+1);$("#qty").textContent=qty;setTotal()};
+let tt;const toast=h=>{const t=$("#toast");t.innerHTML=h;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),3200)};
+$("#buy").onclick=()=>{
+  if(!size){toast("Pick a size first.");if(!calm)$("#shSizes").animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:300});return}
+  const url=SHOP[cur.id];
+  if(url){location.href=url;return}
+  toast(`<b>Preview.</b> ${esc(cur.name)}, ${esc(cur.c[sel[cur.id]][0])}, ${esc(size)}. This button will open checkout once the shop is live.`);
+};
+
+/* stacking cards: earlier cards shrink as the next one arrives */
+const scs=$$(".sc");
+const stackFx=()=>{if(calm)return;scs.forEach((c,i)=>{const nx=scs[i+1];if(!nx){c.style.transform="";return}
+  const d=nx.getBoundingClientRect().top-c.getBoundingClientRect().top, h=c.offsetHeight, p=Math.min(1,Math.max(0,1-d/h));
+  c.style.transform=`scale(${1-p*.06})`;c.style.filter=`brightness(${1-p*.15})`})};
+
+/* scroll text reveal */
+const say=$("#say");
+const SAY=["Nobody warns you that dad life gets lonely. Then one Saturday you're on a boat with three guys you met on a Tuesday.","This is the hat you were wearing."];
+say.innerHTML=SAY.map((t,j)=>t.split(" ").map(w=>`<span${j?' class="o"':''}>${esc(w)}</span>`).join(" ")).join(" ");
+const words=[...say.querySelectorAll("span")];
+const sayFx=()=>{const r=say.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle("on",i<n||calm))};
+
+/* nav, buy bar, footer height */
+const nav=$("#nav"),bar=$("#buybar"),hero=$(".hero"),drop=$("#drop"),foot=$("#footer");
+const setFoot=()=>document.documentElement.style.setProperty("--footH",foot.offsetHeight+"px");
+const onScroll=()=>{nav.classList.toggle("solid",scrollY>20);
+  const hb=hero.getBoundingClientRect().bottom, dr=drop.getBoundingClientRect();
+  bar.classList.toggle("show",hb<0&&!(dr.top<innerHeight*.6&&dr.bottom>innerHeight*.4)&&!sheet.classList.contains("on"));bar.inert=!bar.classList.contains("show");
+  stackFx();sayFx()};
+let raf;addEventListener("scroll",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(onScroll)},{passive:true});
+addEventListener("resize",onScroll);new ResizeObserver(setFoot).observe(foot);setFoot();onScroll();
+if(Object.keys(SHOP).length)$("#pv").textContent="Checkout by Fourthwall.";
+})();
+</script>
+</body>
+</html>
