@@ -120,6 +120,14 @@ h2{font-size:clamp(52px,8vw,112px);margin:0}
 .panel .tag.show{transform:scale(1)}
 .panel:not(.open) .tag .full{display:none}
 .panel.open{flex:5}
+.panel.make{background:var(--blaze)}
+.panel.make::after{background:radial-gradient(circle at 70% 20%,rgba(255,255,255,.18),transparent 60%)}
+.panel.make .plus{position:absolute;z-index:2;top:22px;left:50%;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;background:#fff;color:var(--blaze);display:grid;place-items:center;transition:transform .5s var(--spring),left .6s var(--ease)}
+.panel.make .plus svg{width:26px;height:26px}
+.panel.make.open .plus{left:22px;transform:rotate(90deg)}
+.panel.make:hover .plus{transform:translateX(-50%) scale(1.1)}
+.panel.make.open:hover .plus{transform:rotate(180deg) scale(1.1)}
+.panel.make .lab em{background:var(--ink);color:#fff}
 .panel.open img{transform:scale(1.06);filter:saturate(1.05)}
 .panel.open .vt{opacity:0}
 .panel.open .lab{opacity:1;transform:none;transition-delay:.25s}
@@ -540,13 +548,17 @@ $("acc").innerHTML=Object.entries(KINDS).map(([k,v],i)=>`<button class="panel${i
   <img src="${U(v.p,1100)}" alt="" loading="lazy">
   <span class="tag" data-tag="${k}"></span>
   <span class="vt">${v.n}</span>
-  <span class="lab"><b>${v.n}</b><span>${v.d}</span><em>See meetups</em></span></button>`).join("");
+  <span class="lab"><b>${v.n}</b><span>${v.d}</span><em>See meetups</em></span></button>`).join("")+
+  `<button class="panel make" data-host data-kind="other" aria-label="Create your own event">
+  <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+  <span class="vt">Create your own</span>
+  <span class="lab"><b>Create your own</b><span>Got something that isn't on the list? Post it. Disc golf, a car meet, a trivia night, a boat day. If you're into it, someone else is too.</span><em>Host a meetup</em></span></button>`;
 const panels=[...document.querySelectorAll(".panel")];
 const openPanel=p=>{panels.forEach(x=>x.classList.toggle("open",x===p))};
 panels.forEach(p=>{
   if(fine)p.addEventListener("pointerenter",()=>openPanel(p));
   p.addEventListener("focus",()=>openPanel(p));
-  p.addEventListener("click",()=>{if(!fine&&!p.classList.contains("open")&&innerWidth>760){openPanel(p);return}setFilter(p.dataset.k);$("calendar").scrollIntoView({behavior:calm?"auto":"smooth"})});
+  p.addEventListener("click",()=>{if(p.matches("[data-host]"))return;if(!fine&&!p.classList.contains("open")&&innerWidth>760){openPanel(p);return}setFilter(p.dataset.k);$("calendar").scrollIntoView({behavior:calm?"auto":"smooth"})});
 });
 
 /* ---------- host form controls ---------- */
