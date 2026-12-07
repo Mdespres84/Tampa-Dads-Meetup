@@ -285,6 +285,13 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .dlg p{margin:0;color:var(--mute)}
 .toast{position:fixed;z-index:60;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 60px));visibility:hidden;background:var(--ink);color:#fff;border-radius:999px;padding:14px 22px;font-weight:650;display:flex;gap:10px;align-items:center;transition:transform .45s var(--spring);box-shadow:0 20px 40px -16px rgba(0,0,0,.5);max-width:calc(100% - 32px)}
 .toast.show{transform:translate(-50%,0);visibility:visible}
+.toast button{border:0;background:var(--blaze);color:#fff;font-weight:750;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;margin-left:6px;white-space:nowrap}
+.sharebtn{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);transition:transform .25s var(--spring)}
+.sharebtn:hover{transform:scale(1.1)}
+.sharebtn:active{transform:scale(.88)}
+.sharebtn svg{width:20px;height:20px}
+.card.hl{animation:hl 1.3s var(--ease) 3}
+@keyframes hl{0%,100%{box-shadow:0 0 0 0 rgba(240,90,26,0)}35%{box-shadow:0 0 0 6px rgba(240,90,26,.95)}}
 .toast i{width:10px;height:10px;border-radius:50%;background:var(--blaze);flex:none}
 .flyer{position:fixed;z-index:70;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;pointer-events:none;box-shadow:0 6px 14px rgba(0,0,0,.3)}
 
@@ -440,7 +447,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
   <button class="btn btn-ink" type="button" id="orgLock" hidden>Lock organizer tools</button>
 </div>
 
-<div class="toast" id="toast" role="status"><i></i><span id="toastT"></span></div>
+<div class="toast" id="toast" role="status"><i></i><span id="toastT"></span><button type="button" id="toastBtn" hidden></button></div>
 
 <script>
 {
@@ -469,6 +476,7 @@ const K=k=>KINDS[k]||KINDS.other;
 const I_CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 const I_PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>';
 const I_WIFI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>';
+const I_SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
 const I_CK='<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 /* ---------- nav, magnetic buttons, statement reveal ---------- */
@@ -594,11 +602,24 @@ const rpc=(fn,a)=>api("/rpc/"+fn,{method:"POST",body:JSON.stringify(a)});
 
 async function load(){
   try{const [e,r]=await Promise.all([api("/events?select=id,title,kind,date,time,place,address,notes,host,created_at&order=date.asc"),api("/rsvps?select=id,event_id,name,created_at&order=created_at.asc")]);
-    events=e||[];rsvps=r||[];loaded=true;for(const id of Object.keys(myRsvps))if(!rsvps.some(x=>x.id===id))delete myRsvps[id];store.set("td-mine",myRsvps);render()}
+    events=e||[];rsvps=r||[];loaded=true;for(const id of Object.keys(myRsvps))if(!rsvps.some(x=>x.id===id))delete myRsvps[id];store.set("td-mine",myRsvps);render();focusShared()}
   catch(err){if(!loaded)$("list").innerHTML=`<div class="empty"><img src="${U(KINDS.fishing.p,900)}" alt=""><div><h3 class="cond">Can't reach the calendar</h3><p>Check your connection and refresh. If it keeps happening, try again in a few minutes.</p></div></div>`}}
 
 /* ---------- toast ---------- */
-let tt=0;function toast(msg){$("toastT").textContent=msg;$("toast").classList.add("show");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("show"),2800)}
+let tt=0;function toast(msg,action){$("toastT").textContent=msg;const b=$("toastBtn");b.hidden=!action;if(action){b.textContent=action.label;b.onclick=()=>{$("toast").classList.remove("show");action.fn()}}$("toast").classList.add("show");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("show"),action?6000:3000)}
+
+/* ---------- share links ---------- */
+const linkFor=id=>location.origin+"/e/"+id;
+async function share(id){const ev=events.find(e=>e.id===id),url=linkFor(id);
+  const d=ev?day(ev.date):null,text=ev?`${ev.title}, ${DOW[d.getDay()]} ${MON[d.getMonth()]} ${d.getDate()}${ev.time?" at "+ev.time:""}. Tap I'm in:`:"";
+  if(navigator.share&&!fine){try{await navigator.share({title:ev?ev.title:"Tampa Dads meetup",text,url});return}catch(e){if(e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(url);toast("Link copied. Paste it in a text or the group chat.")}catch(e){toast(url)}}
+let deep=(location.pathname.match(/^\/e\/([0-9a-f-]{36})/i)||[])[1]||null;
+function focusShared(){if(!deep)return;const id=deep;deep=null;const ev=events.find(e=>e.id===id);
+  if(!ev){toast("That meetup isn't on the calendar anymore. Here's what's coming up.");return}
+  filter="all";render();let c=document.querySelector(`#list [data-id="${CSS.escape(id)}"]`);
+  if(!c){$("pastWrap").open=true;c=document.querySelector(`#past [data-id="${CSS.escape(id)}"]`)}
+  if(c)setTimeout(()=>{c.scrollIntoView({behavior:calm?"auto":"smooth",block:"center"});c.classList.add("hl")},calm?0:600)}
 
 /* ---------- split-flap ---------- */
 function flapHTML(){return '<span class="flap"><span class="t"><i>0</i></span><span class="b"><i>0</i></span><span class="ft"><i>0</i></span><span class="fb"><i>0</i></span></span>'}
@@ -626,7 +647,7 @@ function card(ev,{feat=false,past=false}={}){
   else if(pass)act+=`<button class="tlink red" data-del="${esc(ev.id)}">Remove</button>`;
   const names=going.length?`<p class="names">${going.map(r=>esc(r.name)+(pass?`<button data-kick="${esc(r.id)}" aria-label="Remove ${esc(r.name)}">×</button>`:"")).join(", ")}</p>`:"";
   return `<article class="card${feat?" feat":""}" style="--k:${k.c}" data-id="${esc(ev.id)}">
-    <div class="pic"><img src="${U(k.p,feat?1400:800)}" alt="" loading="lazy"><div class="badge"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div><span class="kchip">${k.n}</span></div>
+    <div class="pic"><img src="${U(k.p,feat?1400:800)}" alt="" loading="lazy"><div class="badge"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div><span class="kchip">${k.n}</span><button class="sharebtn" data-share="${esc(ev.id)}" aria-label="Share this meetup">${I_SHARE}</button></div>
     <div class="body">
       ${feat?`<span class="nextlab">Next up · ${DOW[d.getDay()]}</span>`:""}
       <h3>${esc(ev.title)}</h3>
@@ -681,7 +702,7 @@ async function rsvp(evId){
   c?.querySelector(".inbtn")?.classList.add("squash");
   try{const [row]=await api("/rsvps?select=id,event_id,name,created_at",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({event_id:evId,name:myName,token})});
     rsvps=rsvps.filter(r=>r!==temp);delete myRsvps.tmp;rsvps.push(row);myRsvps[row.id]=token;store.set("td-mine",myRsvps);busy=false;
-    const ev=events.find(e=>e.id===evId);toast(`You're in for ${ev?.title||"it"}. See you there.`);setTimeout(render,750)}
+    const ev=events.find(e=>e.id===evId);toast(`You're in for ${ev?.title||"it"}. See you there.`,{label:"Invite a buddy",fn:()=>share(evId)});setTimeout(render,750)}
   catch(err){rsvps=rsvps.filter(r=>r!==temp);delete myRsvps.tmp;busy=false;render();toast(err.status===409?`Someone named ${myName} is already in. Tap Change and add your last initial.`:"Couldn't save that. Check your connection and try again.")}}
 
 /* ---------- overlays ---------- */
@@ -696,7 +717,8 @@ scrim.addEventListener("click",close);addEventListener("keydown",e=>{if(e.key===
  [$("grab"),$("sheetHead")].forEach(h=>h.addEventListener("pointerdown",down));addEventListener("pointermove",move);addEventListener("pointerup",up)}
 
 document.addEventListener("click",async e=>{
-  const t=e.target.closest("[data-host],[data-close],[data-in],[data-out],[data-cancel],[data-del],[data-kick],[data-f],[data-rename]");if(!t)return;
+  const t=e.target.closest("[data-share],[data-host],[data-close],[data-in],[data-out],[data-cancel],[data-del],[data-kick],[data-f],[data-rename]");if(!t)return;
+  if(t.matches("[data-share]")){share(t.dataset.share);return}
   if(t.matches("[data-host]")){$("h-host").value=myName;$("h-msg").textContent="";if(t.dataset.kind){const r=document.querySelector(`[name=kind][value="${t.dataset.kind}"]`);if(r)r.checked=true}open($("sheet"),"h-title");return}
   if(t.matches("[data-close]")){close();return}
   if(t.matches("[data-f]")){setFilter(t.dataset.f);return}
@@ -724,7 +746,7 @@ $("hostForm").addEventListener("submit",async e=>{
     const id=await rpc("create_event",{p_title:v("h-title"),p_kind:kind,p_date:date,p_time:v("h-time"),p_place:v("h-place"),p_address:v("h-addr"),p_notes:v("h-notes"),p_host:myName,p_token:token});
     myEvents[id]=token;store.set("td-hosted",myEvents);e.target.reset();$("h-time").value="7:00 PM";segSet("0");close();filter="all";await load();
     const c=document.querySelector(`[data-id="${CSS.escape(id)}"]`);if(c){c.scrollIntoView({behavior:calm?"auto":"smooth",block:"center"});c.animate([{transform:"scale(.9)",opacity:0},{transform:"scale(1.03)",opacity:1},{transform:"scale(1)"}],{duration:650,easing:"cubic-bezier(.34,1.56,.64,1)"})}
-    toast("Posted. Share the link so the guys see it.")}
+    toast("Posted. Send the link so the guys see it.",{label:"Share",fn:()=>share(id)})}
   catch(err){msg.textContent=/date/.test(err.message)?"Pick a date from today on.":/too many/.test(err.message)?"Lots of meetups posted today already. Try again tomorrow.":"Couldn't post that. Check your connection and try again."}
   finally{btn.disabled=false;btn.textContent="Post meetup"}});
 
