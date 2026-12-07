@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tampa Dads Meetups</title>
-<meta name="description" content="Poker nights, fishing, climbing, kayaking, group rides, gaming, cigars and a cold one. Meetups hosted by dads from the Dads Supporting Dads group in Tampa.">
+<meta name="description" content="Poker nights, fishing, climbing, kayaking, group rides, gaming, cigars and a cold one. Meetups hosted by dads in Tampa.">
 <meta property="og:title" content="Tampa Dads Meetups">
 <meta property="og:description" content="Dads need friends too. Host a meetup or tap I'm in.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1526625361769-ab16cb89b155?auto=format&fit=crop&w=1200&h=630&q=75">
@@ -335,7 +335,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
     <h1 class="cond"><span class="ln"><span>Dads need</span></span><span class="ln"><span>friends too.</span></span></h1>
     <div class="row">
       <div>
-        <p>Poker nights, dawn fishing, the climbing wall, a paddle through the mangroves, a cigar and a cold one. Meetups hosted by dads from the Dads Supporting Dads group.</p>
+        <p>Poker nights, dawn fishing, the climbing wall, a paddle through the mangroves, a cigar and a cold one. Meetups hosted by local dads, for local dads.</p>
         <div class="ctas">
           <button class="btn btn-blaze mag" data-host><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="roll"><span data-t="Host a meetup">Host a meetup</span></span></button>
           <a class="btn btn-line" href="#calendar"><span class="roll"><span data-t="See what's on">See what's on</span></span></a>
@@ -390,7 +390,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 
 <footer id="footer"><div class="wrap">
   <p class="big cond">Tampa<br><span>Dads.</span></p>
-  <div class="row"><span>Built for the Dads Supporting Dads group. Free, forever.</span><button type="button" id="orgOpen">Organizer login</button></div>
+  <div class="row"><span>Built by Tampa dads. Free, forever.</span><button type="button" id="orgOpen">Organizer login</button></div>
 </div></footer>
 
 <div class="scrim" id="scrim"></div>
@@ -583,7 +583,7 @@ const rpc=(fn,a)=>api("/rpc/"+fn,{method:"POST",body:JSON.stringify(a)});
 async function load(){
   try{const [e,r]=await Promise.all([api("/events?select=id,title,kind,date,time,place,address,notes,host,created_at&order=date.asc"),api("/rsvps?select=id,event_id,name,created_at&order=created_at.asc")]);
     events=e||[];rsvps=r||[];loaded=true;for(const id of Object.keys(myRsvps))if(!rsvps.some(x=>x.id===id))delete myRsvps[id];store.set("td-mine",myRsvps);render()}
-  catch(err){if(!loaded)$("list").innerHTML=`<div class="empty"><img src="${U(KINDS.fishing.p,900)}" alt=""><div><h3 class="cond">Can't reach the calendar</h3><p>Check your connection and refresh. If it keeps happening, post in the Facebook group.</p></div></div>`}}
+  catch(err){if(!loaded)$("list").innerHTML=`<div class="empty"><img src="${U(KINDS.fishing.p,900)}" alt=""><div><h3 class="cond">Can't reach the calendar</h3><p>Check your connection and refresh. If it keeps happening, try again in a few minutes.</p></div></div>`}}
 
 /* ---------- toast ---------- */
 let tt=0;function toast(msg){$("toastT").textContent=msg;$("toast").classList.add("show");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("show"),2800)}
@@ -712,7 +712,7 @@ $("hostForm").addEventListener("submit",async e=>{
     const id=await rpc("create_event",{p_title:v("h-title"),p_kind:kind,p_date:date,p_time:v("h-time"),p_place:v("h-place"),p_address:v("h-addr"),p_notes:v("h-notes"),p_host:myName,p_token:token});
     myEvents[id]=token;store.set("td-hosted",myEvents);e.target.reset();$("h-time").value="7:00 PM";segSet("0");close();filter="all";await load();
     const c=document.querySelector(`[data-id="${CSS.escape(id)}"]`);if(c){c.scrollIntoView({behavior:calm?"auto":"smooth",block:"center"});c.animate([{transform:"scale(.9)",opacity:0},{transform:"scale(1.03)",opacity:1},{transform:"scale(1)"}],{duration:650,easing:"cubic-bezier(.34,1.56,.64,1)"})}
-    toast("Posted. Share the link in the Facebook group so the guys see it.")}
+    toast("Posted. Share the link so the guys see it.")}
   catch(err){msg.textContent=/date/.test(err.message)?"Pick a date from today on.":/too many/.test(err.message)?"Lots of meetups posted today already. Try again tomorrow.":"Couldn't post that. Check your connection and try again."}
   finally{btn.disabled=false;btn.textContent="Post meetup"}});
 
