@@ -244,6 +244,8 @@ footer{position:fixed;z-index:1;left:0;right:0;bottom:0;background:var(--gulf);c
 footer .big{font-size:clamp(70px,15vw,230px);line-height:.82;margin:0 0 30px;color:#fff}
 footer .big span{color:var(--blaze)}
 footer .row{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:space-between;align-items:center;color:rgba(255,255,255,.7);font-size:15px}
+footer .merch{color:rgba(255,255,255,.7);padding:8px 0}
+footer .merch:hover{color:#fff}
 footer button{border:0;background:none;color:rgba(255,255,255,.7);cursor:pointer;text-decoration:underline;padding:8px 0}
 
 /* sheet (drawer on desktop, bottom sheet on phone) */
@@ -361,6 +363,7 @@ nav .links+.acct{margin-left:0}
     <a href="#activities"><span class="roll"><span data-t="Activities">Activities</span></span></a>
     <a href="#calendar"><span class="roll"><span data-t="Meetups">Meetups</span></span></a>
     <a href="#how"><span class="roll"><span data-t="How it works">How it works</span></span></a>
+    <a href="/merch.html"><span class="roll"><span data-t="Merch">Merch</span></span></a>
   </div>
   <button class="btn acct" id="acctBtn" type="button" data-acct><span class="av" id="acctAv"></span><span class="nm" id="acctNm">Join free</span></button>
   <button class="btn btn-blaze" data-host><span class="roll"><span data-t="Host a meetup">Host a meetup</span></span><span class="short">Host</span></button>
@@ -428,7 +431,7 @@ nav .links+.acct{margin-left:0}
 
 <footer id="footer"><div class="wrap">
   <p class="big cond">Tampa<br><span>Dads.</span></p>
-  <div class="row"><span>Built by Tampa dads. Free, forever.</span></div>
+  <div class="row"><span>Built by Tampa dads. Free, forever.</span><a class="merch" href="/merch.html">Merch</a></div>
 </div></footer>
 
 <div class="scrim" id="scrim"></div>

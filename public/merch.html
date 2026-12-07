@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merch · Tampa Dads</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315191c'/%3E%3Cpath d='M14 44l12-20 8 12 6-8 10 16z' fill='%23f05a1a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--blaze:#f05a1a;--gulf:#0f2f38;--ink:#15191c;--stone:#eeece6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Archivo,system-ui,sans-serif;background:var(--gulf);color:#fff;min-height:100vh;display:flex;flex-direction:column}
+.wrap{width:min(1100px,100% - 40px);margin:0 auto}
+.cond{font-stretch:68%;font-weight:850;text-transform:uppercase;letter-spacing:-.01em}
+header{padding:22px 0}
+header a{color:rgba(255,255,255,.75);text-decoration:none;font-weight:600}
+header a:hover{color:#fff}
+main{flex:1;padding:20px 0 60px}
+.logo{width:min(420px,80vw);height:auto;display:block;margin:10px 0 34px}
+h1{font-size:clamp(54px,10vw,120px);line-height:.85;margin:0 0 18px}
+h1 span{color:var(--blaze)}
+p{font-size:18px;line-height:1.5;color:rgba(255,255,255,.8);max-width:560px;margin:0 0 30px}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.row img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;background:var(--stone)}
+@media(max-width:700px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/">&larr; Tampa Dads</a></div></header>
+<main><div class="wrap">
+  <img class="logo" src="/merch/logo.svg" alt="Tampa Dads Meetups patch logo">
+  <h1 class="cond">Merch is<br><span>almost here.</span></h1>
+  <p>Hats, shirts, a zip-up and a polo, each made when you order it and shipped to your door.</p>
+  <div class="row">
+    <img src="/merch/hat-trucker-logo_front.webp" alt="Tampa Dads logo trucker hat">
+    <img src="/merch/tee-friends_front.webp" alt="Dads Need Friends Too tee">
+    <img src="/merch/tee-making_front.webp" alt="Out Here Making Dad Friends tee">
+    <img src="/merch/polo_front.webp" alt="Tampa Dads polo">
+  </div>
+</div></main>
+</body>
+</html>
