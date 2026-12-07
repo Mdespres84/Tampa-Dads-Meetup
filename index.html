@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tampa Dads Meetups</title>
+<meta name="description" content="Poker nights, fishing, climbing, kayaking, group rides, gaming, cigars and cold ones. Meetups for local dads from the Dads Supporting Dads group.">
+<meta property="og:title" content="Tampa Dads Meetups">
+<meta property="og:description" content="Poker, fishing, climbing, kayaking, rides, gaming, a cold one. See what's next and tap I'm in.">
+<meta property="og:image" content="https://tampa-dads-meetup.pages.dev/og.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1c1033">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1033'/%3E%3Ccircle cx='32' cy='38' r='18' fill='%23ffb347'/%3E%3Crect y='40' width='64' height='24' fill='%231c1033'/%3E%3Crect x='10' y='44' width='44' height='3' rx='1.5' fill='%23ff6b4a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Concept: Bayshore Boulevard at golden hour. The whole site is one Tampa evening:
+   a living sunset scene up top (kayaker, cyclist on the balustrade, pelican, UT minarets),
+   a marquee of everything the crew does, and meetups printed as tickets to that evening.
+   Palette: twilight plum ground, sunset gold, coral, flamingo pink, bay teal. Shrikhand + Rubik. */
+:root{
+  --plum:#1c1033;--plum2:#291849;--plum3:#3a2462;
+  --cream:#fff1e0;--mute:#c4b2e0;
+  --sun:#ffb347;--coral:#ff6b4a;--pink:#ff4f8b;--teal:#31c6b4;
+  --line:rgba(255,241,224,.14);
+  --g:max(5vw,16px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--plum);overflow-x:clip}
+body{margin:0;background:var(--plum);color:var(--cream);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--sun)}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(var(--g),env(safe-area-inset-left));padding-right:max(var(--g),env(safe-area-inset-right))}
+.display{font-family:Shrikhand,Georgia,serif;font-weight:400;letter-spacing:.005em}
+
+/* HERO */
+.hero{position:relative;height:min(94svh,860px);min-height:600px;overflow:hidden;isolation:isolate}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(28,16,51,.62),rgba(28,16,51,.25) 45%,transparent 70%);pointer-events:none}
+.hero .copy{padding-top:calc(env(safe-area-inset-top) + clamp(28px,6vh,72px))}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--cream);background:rgba(28,16,51,.45);backdrop-filter:blur(6px);padding:8px 14px 8px 10px;border-radius:999px;text-decoration:none}
+.brand i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 50% 70%,var(--sun) 55%,var(--coral))}
+h1{font-size:clamp(52px,9.5vw,128px);line-height:.92;margin:22px 0 18px;max-width:9.5ch;text-shadow:0 4px 0 rgba(28,16,51,.35)}
+h1 span{display:block}
+.lede{font-size:clamp(18px,2.1vw,22px);max-width:30em;margin:0 0 26px;font-weight:500;text-shadow:0 1px 12px rgba(28,16,51,.6)}
+.cta{display:inline-flex;align-items:center;gap:12px;background:var(--cream);color:var(--plum);font-weight:800;font-size:18px;padding:16px 26px;border-radius:999px;text-decoration:none;box-shadow:0 6px 0 var(--coral);transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--coral)}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 var(--coral)}
+.cta b{font-family:Shrikhand,serif;font-weight:400;color:var(--coral);font-size:20px}
+
+/* scene motion */
+@keyframes drift{from{transform:translateX(-220px)}to{transform:translateX(1660px)}}
+@keyframes ride{from{transform:translateX(1600px)}to{transform:translateX(-200px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(4px) rotate(1.5deg)}}
+@keyframes spin{to{transform:rotate(-360deg)}}
+@keyframes glide{0%{transform:translate(-160px,40px)}50%{transform:translate(720px,-10px)}100%{transform:translate(1640px,30px)}}
+@keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
+@keyframes shimmer{0%,100%{opacity:.25;transform:translateX(-14px)}50%{opacity:.85;transform:translateX(14px)}}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
+@keyframes sunrise{from{transform:translateY(60px)}to{transform:translateY(0)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+.k-drift{animation:drift 34s linear infinite}
+.k-bob{animation:bob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.k-ride{animation:ride 21s linear infinite}
+.k-spin{animation:spin .9s linear infinite;transform-box:fill-box;transform-origin:center}
+.k-glide{animation:glide 26s linear infinite}
+.k-flap{animation:flap 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.k-shim{animation:shimmer 3.2s ease-in-out infinite}
+.k-tw{animation:twinkle 3s ease-in-out infinite}
+.k-sun{animation:sunrise 2.4s cubic-bezier(.2,.7,.2,1) both}
+.k-sway{animation:sway 6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+
+/* MARQUEE */
+.marquee{background:var(--sun);color:var(--plum);overflow:hidden;border-block:3px solid var(--plum);transform:rotate(-1.2deg);margin:-26px -10px 0;position:relative;z-index:2}
+.marquee .track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{font-family:Shrikhand,serif;font-size:clamp(22px,3vw,32px);padding:12px 22px;white-space:nowrap;display:flex;align-items:center;gap:22px}
+.marquee span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--coral);display:block}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding-block:clamp(56px,8vw,104px)}
+h2{font-size:clamp(34px,5vw,54px);line-height:1;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 32px;max-width:40em}
+
+/* name bar */
+.me{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 26px;padding:14px 16px;border-radius:16px;background:var(--plum2);border:1px solid var(--line)}
+.me label{font-weight:700}
+.me input{flex:1 1 220px}
+.me small{color:var(--mute);font-size:14px;flex-basis:100%}
+input,select,textarea{background:var(--plum);color:var(--cream);border:2px solid var(--plum3);border-radius:12px;padding:11px 14px;font-size:16px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sun)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--sun) 50%),linear-gradient(135deg,var(--sun) 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+/* TICKETS */
+.ticket{--c:var(--coral);position:relative;display:grid;grid-template-columns:150px minmax(0,1fr);background:var(--cream);color:var(--plum);border-radius:22px;margin-bottom:22px;filter:drop-shadow(0 10px 0 rgba(0,0,0,.25))}
+.ticket::before,.ticket::after{content:"";position:absolute;left:150px;width:30px;height:30px;border-radius:50%;background:var(--plum);transform:translateX(-50%)}
+.ticket::before{top:-15px}.ticket::after{bottom:-15px}
+.stub{background:var(--c);color:var(--plum);border-radius:22px 0 0 22px;padding:22px 12px;text-align:center;display:flex;flex-direction:column;justify-content:center;border-right:3px dashed var(--plum)}
+.stub .m{font-weight:800;font-size:15px;letter-spacing:.06em}
+.stub .d{font-family:Shrikhand,serif;font-size:62px;line-height:1}
+.stub .w{font-weight:700;font-size:15px}
+.tbody{padding:24px 26px 22px}
+.kind{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--plum);padding:5px 12px 5px 8px;border-radius:999px;margin-bottom:10px}
+.kind svg{width:20px;height:20px}
+.ticket h3{font-family:Shrikhand,serif;font-weight:400;font-size:clamp(26px,3.4vw,36px);line-height:1.05;margin:0 0 8px}
+.where{margin:0 0 6px;font-weight:600}
+.where a{color:var(--plum);text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:3px}
+.notes{margin:8px 0 0;color:#4a3a63;white-space:pre-wrap}
+.count{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.count div{background:var(--plum);color:var(--cream);border-radius:12px;padding:8px 12px;min-width:74px;text-align:center}
+.count b{display:block;font-family:Shrikhand,serif;font-weight:400;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.count small{font-size:13px;color:var(--mute)}
+.now{font-family:Shrikhand,serif;font-size:28px;color:var(--coral);margin:16px 0 4px}
+.rsvp{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:18px;padding-top:18px;border-top:2px dashed rgba(28,16,51,.18)}
+.go{position:relative;border:0;cursor:pointer;background:var(--plum);color:var(--cream);font-weight:800;font-size:18px;padding:14px 26px;border-radius:999px;box-shadow:0 5px 0 var(--c);transition:transform .12s,box-shadow .12s}
+.go:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--c)}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 var(--c)}
+.go.in{background:var(--c);color:var(--plum);box-shadow:0 5px 0 var(--plum)}
+.go:disabled{opacity:.6;cursor:default}
+.bail{background:none;border:0;color:#4a3a63;text-decoration:underline;cursor:pointer;font-weight:600;padding:8px 4px}
+.tally{font-weight:700}
+.tally b{font-family:Shrikhand,serif;font-weight:400;font-size:26px;color:var(--c);display:inline-block}
+.tally b.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.7)}100%{transform:scale(1)}}
+.crew{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding:0;list-style:none}
+.crew li{background:var(--plum);color:var(--cream);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;display:flex;align-items:center;gap:6px;animation:chip .4s cubic-bezier(.2,1.5,.4,1) both}
+.crew li.mine{background:var(--c);color:var(--plum)}
+.crew button{background:none;border:0;color:inherit;cursor:pointer;font-size:16px;line-height:1;padding:0 2px;opacity:.7}
+@keyframes chip{from{transform:scale(.4);opacity:0}}
+.msg{flex-basis:100%;margin:0;font-weight:600;color:#a3261c;font-size:15px}
+.msg:empty{display:none}
+.admin-x{margin-left:auto;background:none;border:2px solid rgba(28,16,51,.2);color:var(--plum);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+.ticket.big .stub .d{font-size:84px}
+.ticket.big h3{font-size:clamp(30px,4.4vw,48px)}
+
+.empty{border:3px dashed var(--plum3);border-radius:22px;padding:42px 26px;text-align:center}
+.empty p{margin:6px 0}
+.empty .display{font-size:32px;color:var(--sun)}
+.loading{color:var(--mute)}
+details.past{margin-top:30px}
+details.past summary{cursor:pointer;font-weight:700;color:var(--mute);padding:8px 0}
+details.past .ticket{opacity:.7;filter:none}
+
+/* HOW */
+.how{background:var(--plum2);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.step{padding:24px;border-radius:20px;background:var(--plum)}
+.step svg{width:56px;height:56px;margin-bottom:10px}
+.step h3{font-family:Shrikhand,serif;font-weight:400;font-size:26px;margin:0 0 6px;color:var(--sun)}
+.step p{margin:0;color:var(--mute)}
+
+/* ORGANIZER */
+.org{border:2px solid var(--plum3);border-radius:22px;padding:24px;margin-top:10px}
+.org form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.org label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.org .full{grid-column:1/-1}
+.org .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{border:0;cursor:pointer;background:var(--sun);color:var(--plum);font-weight:800;padding:13px 22px;border-radius:999px;font-size:16px}
+.btn.ghost{background:none;color:var(--cream);border:2px solid var(--plum3)}
+.ok{color:var(--teal);font-weight:600}
+.bad{color:var(--pink);font-weight:600}
+
+footer{padding-block:40px calc(40px + env(safe-area-inset-bottom));color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer button{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;padding:8px 0}
+
+.confetti{position:fixed;width:10px;height:10px;border-radius:2px;pointer-events:none;z-index:50}
+
+@media(max-width:760px){
+  .ticket{grid-template-columns:minmax(0,1fr)}
+  .ticket::before,.ticket::after{display:none}
+  .stub{border-radius:22px 22px 0 0;border-right:0;border-bottom:3px dashed var(--plum);flex-direction:row;gap:12px;align-items:baseline;justify-content:flex-start;padding:14px 20px}
+  .stub .d,.ticket.big .stub .d{font-size:40px}
+  .tbody{padding:20px}
+  .count{gap:8px}.count div{flex:1 1 0;min-width:0;padding:8px 4px}.count b{font-size:24px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .org form{grid-template-columns:minmax(0,1fr)}
+  .hero{min-height:640px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1c1033"/><stop offset=".32" stop-color="#4a1f5e"/><stop offset=".55" stop-color="#b23a6a"/><stop offset=".72" stop-color="#ff6b4a"/><stop offset=".8" stop-color="#ffb347"/>
+      </linearGradient>
+      <linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ff7a3d"/></linearGradient>
+      <linearGradient id="bay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2f6e"/><stop offset=".5" stop-color="#3d1f5c"/><stop offset="1" stop-color="#25153f"/></linearGradient>
+      <mask id="sunStripes">
+        <rect width="1440" height="800" fill="#fff"/>
+        <g fill="#000"><rect x="0" y="470" width="1440" height="5"/><rect x="0" y="490" width="1440" height="7"/><rect x="0" y="512" width="1440" height="9"/><rect x="0" y="535" width="1440" height="11"/></g>
+      </mask>
+      <pattern id="balusters" width="28" height="56" patternUnits="userSpaceOnUse">
+        <path d="M8 0h12v6c-4 2-5 6-5 10s3 8 4 14-2 12-4 14v12H13V44c-2-2-5-8-4-14s4-10 4-14-1-8-5-10z" fill="#140b26"/>
+      </pattern>
+    </defs>
+
+    <rect width="1440" height="800" fill="url(#sky)"/>
+    <g fill="#fff1e0">
+      <circle class="k-tw" cx="140" cy="70" r="2"/><circle class="k-tw" style="animation-delay:1s" cx="420" cy="40" r="1.6"/><circle class="k-tw" style="animation-delay:2s" cx="610" cy="110" r="1.8"/>
+      <circle class="k-tw" style="animation-delay:.5s" cx="1180" cy="60" r="2"/><circle class="k-tw" style="animation-delay:1.6s" cx="1340" cy="130" r="1.5"/><circle class="k-tw" style="animation-delay:2.4s" cx="900" cy="34" r="1.6"/>
+    </g>
+
+    <g class="k-sun"><circle cx="820" cy="560" r="170" fill="url(#sunG)" mask="url(#sunStripes)"/></g>
+
+    <!-- pelican -->
+    <g class="k-glide"><g class="k-flap"><path d="M0 0c14-12 26-12 34-2 8-10 20-10 34 2-12-4-24-2-34 8-10-10-22-12-34-8z" fill="#2a1442"/></g></g>
+
+    <!-- skyline: downtown towers, the 'beer can', UT minarets -->
+    <g fill="#3a1c4f">
+      <rect x="900" y="452" width="40" height="128"/><rect x="944" y="420" width="34" height="160"/><path d="M944 420l17-22 17 22z"/>
+      <rect x="982" y="470" width="30" height="110"/><rect x="1016" y="404" width="44" height="176"/>
+      <rect x="1064" y="440" width="36" height="140"/><rect x="1104" y="380" width="30" height="200"/><path d="M1104 380l15-18 15 18z"/>
+      <rect x="1138" y="430" width="46" height="150"/><rect x="1186" y="460" width="38" height="120"/>
+      <rect x="1230" y="436" width="54" height="144" rx="27"/><rect x="1288" y="478" width="40" height="102"/><rect x="1332" y="500" width="70" height="80"/>
+      <rect x="250" y="520" width="260" height="60"/>
+      <g><rect x="276" y="470" width="10" height="60"/><path d="M271 472c0-14 10-20 10-30 0 10 10 16 10 30z"/><rect x="279.5" y="428" width="3" height="16"/></g>
+      <g><rect x="340" y="450" width="12" height="80"/><path d="M334 452c0-16 12-24 12-36 0 12 12 20 12 36z"/><rect x="344.5" y="400" width="3" height="18"/></g>
+      <g><rect x="410" y="456" width="12" height="74"/><path d="M404 458c0-16 12-24 12-36 0 12 12 20 12 36z"/><rect x="414.5" y="406" width="3" height="18"/></g>
+      <g><rect x="472" y="474" width="10" height="56"/><path d="M467 476c0-14 10-20 10-30 0 10 10 16 10 30z"/><rect x="475.5" y="432" width="3" height="16"/></g>
+    </g>
+
+    <rect y="578" width="1440" height="120" fill="url(#bay)"/>
+    <g fill="#ffd27a">
+      <rect class="k-shim" x="700" y="592" width="240" height="4" rx="2"/>
+      <rect class="k-shim" style="animation-delay:.6s" x="730" y="610" width="180" height="4" rx="2"/>
+      <rect class="k-shim" style="animation-delay:1.2s" x="760" y="630" width="120" height="4" rx="2"/>
+      <rect class="k-shim" style="animation-delay:1.8s" x="790" y="652" width="60" height="4" rx="2"/>
+    </g>
+
+    <!-- kayaker -->
+    <g class="k-drift"><g class="k-bob">
+      <path d="M0 640c20 6 70 6 92 0-10 8-80 8-92 0z" fill="#140b26"/>
+      <circle cx="46" cy="616" r="7" fill="#140b26"/><path d="M40 624h12l3 14H37z" fill="#140b26"/>
+      <path d="M20 608l56 24" stroke="#140b26" stroke-width="3" stroke-linecap="round"/>
+      <path d="M16 604l8 8M72 628l10 6" stroke="#140b26" stroke-width="7" stroke-linecap="round"/>
+    </g></g>
+
+    <!-- Bayshore balustrade -->
+    <rect y="684" width="1440" height="70" fill="#2e1848"/>
+    <rect y="684" width="1440" height="10" fill="#140b26"/>
+    <rect y="694" width="1440" height="56" fill="url(#balusters)"/>
+    <rect y="746" width="1440" height="8" fill="#140b26"/>
+    <rect y="754" width="1440" height="46" fill="#120a22"/>
+
+    <!-- cyclist on the sidewalk -->
+    <g class="k-ride">
+      <g transform="translate(0 712)">
+        <g class="k-spin"><circle cx="18" cy="60" r="18" fill="none" stroke="#fff1e0" stroke-width="3"/><path d="M18 42v36M0 60h36" stroke="#fff1e0" stroke-width="1.5"/></g>
+        <g class="k-spin"><circle cx="84" cy="60" r="18" fill="none" stroke="#fff1e0" stroke-width="3"/><path d="M84 42v36M66 60h36" stroke="#fff1e0" stroke-width="1.5"/></g>
+        <path d="M18 60l22-26h34l10 26M40 34l12 26 22-26M52 60" fill="none" stroke="#fff1e0" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="36" cy="-8" r="8" fill="#fff1e0"/>
+        <path d="M38 0c4 10 10 18 14 34M40 6l-14 18M46 18l10 16" stroke="#fff1e0" stroke-width="6" stroke-linecap="round" fill="none"/>
+      </g>
+    </g>
+
+    <!-- palm -->
+    <g class="k-sway">
+      <path d="M88 800C96 720 108 640 132 566" stroke="#120a22" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <g fill="none" stroke="#120a22" stroke-width="12" stroke-linecap="round">
+        <path d="M132 566c-30-24-76-22-104 4"/><path d="M132 566c-12-34-46-52-82-50"/><path d="M132 566c24-30 66-38 102-20"/>
+        <path d="M132 566c38-8 74 12 90 44"/><path d="M132 566c-40 0-70 24-80 58"/><path d="M132 566c6-38 32-62 64-70"/>
+      </g>
+    </g>
+  </svg>
+
+  <div class="wrap copy">
+    <a class="brand" href="#next"><i></i>Dads Supporting Dads · Tampa</a>
+    <h1 class="display"><span>Tampa</span><span>Dads</span><span>Meetups</span></h1>
+    <p class="lede">Poker nights, fishing, climbing, kayaking, group rides, gaming, a cigar and a cold one. Get out of the house and hang with dads who get it.</p>
+    <a class="cta" href="#next">See what's next <b>↓</b></a>
+  </div>
+</header>
+
+<div class="marquee" aria-label="Things we do">
+  <div class="track" id="marq"></div>
+</div>
+
+<main>
+  <section id="next">
+    <div class="wrap">
+      <h2 class="display">What's next</h2>
+      <p class="sub">Tap "I'm in" so the host knows who's coming. No account, no app. Just your name.</p>
+
+      <div class="me">
+        <label for="who">Your name</label>
+        <input id="who" maxlength="40" placeholder="How the guys know you, like Mike D." autocomplete="name">
+        <small>Saved on this phone so you only type it once.</small>
+      </div>
+
+      <div id="list"><p class="loading">Loading meetups…</p></div>
+      <details class="past" id="pastWrap" hidden><summary id="pastSum">Past meetups</summary><div id="past"></div></details>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2 class="display">How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <svg viewBox="0 0 56 56" fill="none" stroke="#ffb347" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="40" height="36" rx="6"/><path d="M8 22h40M18 6v10M38 6v10"/><circle cx="28" cy="35" r="5" fill="#ff6b4a" stroke="none"/></svg>
+          <h3>Pick one</h3><p>Something on the list you're into. Poker, the water, the wall, the bike, the couch with a controller.</p>
+        </div>
+        <div class="step">
+          <svg viewBox="0 0 56 56" fill="none" stroke="#ffb347" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 28l7 7 14-15"/><circle cx="28" cy="28" r="20"/></svg>
+          <h3>Tap I'm in</h3><p>Your name shows on the ticket so the host can plan. Plans change? Tap "Can't make it."</p>
+        </div>
+        <div class="step">
+          <svg viewBox="0 0 56 56" fill="none" stroke="#ffb347" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 46c4-10 10-14 18-14s14 4 18 14"/><circle cx="20" cy="18" r="7"/><circle cx="38" cy="18" r="7"/></svg>
+          <h3>Show up</h3><p>No dues, no agenda. Each meetup says if kids are welcome or it's dads only.</p>
+        </div>
+      </div>
+      <p class="sub" style="margin:28px 0 0">Got an idea for a meetup? Post it in the Dads Supporting Dads Facebook group and an organizer will put it up here.</p>
+    </div>
+  </section>
+
+  <section id="organizer" hidden>
+    <div class="wrap">
+      <h2 class="display">Organizer</h2>
+      <div class="org" id="orgLogin">
+        <form id="loginForm" class="row" style="display:flex">
+          <label style="flex:1 1 260px">Organizer passcode<input id="pass" type="password" autocomplete="current-password" required></label>
+          <button class="btn" type="submit" style="align-self:end">Unlock</button>
+          <span id="loginMsg" style="flex-basis:100%"></span>
+        </form>
+      </div>
+      <div class="org" id="orgTools" hidden>
+        <form id="addForm">
+          <label class="full">What<input id="f-title" required maxlength="80" placeholder="Poker night, kayak paddle, group ride…"></label>
+          <label>Type<select id="f-kind"></select></label>
+          <label>Date<input id="f-date" type="date" required></label>
+          <label>Time<select id="f-time"></select></label>
+          <label>Place<input id="f-place" required maxlength="80" placeholder="Park, bar, boat ramp, or Online"></label>
+          <label class="full">Address<input id="f-addr" maxlength="120" placeholder="Leave blank and Directions will search the place name"></label>
+          <label class="full">Details<textarea id="f-notes" rows="3" maxlength="600" placeholder="Parking, what to bring, kids welcome or dads only…"></textarea></label>
+          <div class="full row"><button class="btn" type="submit" id="f-go">Post meetup</button><button class="btn ghost" type="button" id="logout">Lock</button><span id="f-msg"></span></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Made by and for dads in the Dads Supporting Dads Facebook group.</span>
+    <button type="button" id="orgOpen">Organizer login</button>
+  </div>
+</footer>
+
+<script>
+{
+const SB="https://kurlodkqnhvldqtnrjmw.supabase.co/rest/v1";
+const KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1cmxvZGtxbmh2bGRxdG5yam13Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTQwNjksImV4cCI6MjExMjIzMDA2OX0.ZGhZJfR50p2gYZzLM_1Zcjo0nQ0Y0kj-LQVNXkImd5I";
+const H={apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const KINDS={
+  poker:["Poker night","#ff4f8b",'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>'],
+  gaming:["Gaming","#31c6b4",'<path d="M6 8h12a4 4 0 0 1 4 4l-1 4a3 3 0 0 1-5 1l-1-1H9l-1 1a3 3 0 0 1-5-1l-1-4a4 4 0 0 1 4-4z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="12" r=".8" fill="currentColor"/>'],
+  fishing:["Fishing","#31c6b4",'<path d="M14 3v11a4 4 0 1 1-8 0v-1"/><path d="M6 13l-2 2"/><circle cx="14" cy="3" r="1"/>'],
+  climbing:["Climbing","#ff6b4a",'<path d="M3 20l6-10 4 5 3-4 5 9z"/><circle cx="16" cy="5" r="2"/>'],
+  kayaking:["Kayaking","#31c6b4",'<path d="M2 16c6 3 14 3 20 0"/><path d="M5 5l14 14"/><path d="M3 3l3 3M18 18l3 3" stroke-width="3"/>'],
+  biking:["Group ride","#ffb347",'<circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-7h6l2 7M10 9l3 7 3-7"/>'],
+  drinks:["Cigars and drinks","#ffb347",'<path d="M7 4h10l-1 16H8z"/><path d="M7.5 9h9"/>'],
+  cookout:["Cookout","#ff6b4a",'<path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-4 3-5 0 2 1 3 2 3 0-3-1-5 0-8z"/>'],
+  other:["Hangout","#c4b2e0",'<path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3.2-5.4 3.2 1.3-6-4.5-4 6-.6z"/>']
+};
+const kindOf=k=>KINDS[k]||KINDS.other;
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${kindOf(k)[2]}</svg>`;
+
+// marquee
+{const items=["Poker night","Fishing","Climbing","Kayaking","Group rides","Online gaming","Cigars and a cold one","Cookouts","Whatever's next"];
+ const row=items.map(t=>`<span>${t}</span>`).join("");$("marq").innerHTML=row+row;}
+
+// form selects
+$("f-kind").innerHTML=Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("");
+{const o=['<option value="">Time TBD</option>'];for(let m=360;m<1440;m+=15){const h=Math.floor(m/60),mm=m%60,lab=`${h%12||12}:${String(mm).padStart(2,"0")} ${h<12?"AM":"PM"}`;o.push(`<option${m===1140?" selected":""}>${lab}</option>`)}$("f-time").innerHTML=o.join("")}
+
+const M=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],W=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const parseDay=s=>{const[y,m,d]=String(s).split("-").map(Number);return new Date(y,m-1,d)};
+const startOf=ev=>{const d=parseDay(ev.date),t=/^(\d+):(\d+)\s*(AM|PM)$/i.exec(ev.time||"");if(t){let h=+t[1]%12;if(/pm/i.test(t[3]))h+=12;d.setHours(h,+t[2])}return d};
+const todayStr=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`};
+const online=ev=>/online|discord|xbox|psn|playstation|steam|zoom/i.test((ev.place||"")+" "+(ev.address||""));
+
+let events=[],rsvps=[],mine=store.get("td-mine",{}),pass=store.get("td-org",""),busy=false,loaded=false;
+$("who").value=store.get("td-name","");
+$("who").addEventListener("input",()=>store.set("td-name",$("who").value.trim()));
+
+async function api(path,opt={}){
+  const r=await fetch(SB+path,{...opt,headers:{...H,...(opt.headers||{})}});
+  const txt=await r.text();let body=null;try{body=txt?JSON.parse(txt):null}catch(e){}
+  if(!r.ok){const e=new Error(body?.message||r.statusText);e.status=r.status;e.code=body?.code;throw e}
+  return body;
+}
+const rpc=(fn,args)=>api("/rpc/"+fn,{method:"POST",body:JSON.stringify(args)});
+
+async function load(){
+  try{
+    const [e,r]=await Promise.all([api("/events?select=*&order=date.asc"),api("/rsvps?select=id,event_id,name,created_at&order=created_at.asc")]);
+    events=e||[];rsvps=r||[];loaded=true;
+    for(const id of Object.keys(mine))if(!rsvps.some(x=>x.id===id))delete mine[id];
+    store.set("td-mine",mine);render();
+  }catch(err){if(!loaded)$("list").innerHTML=`<div class="empty"><p class="display">Can't reach the meetup list</p><p>Check your connection and refresh. If it keeps happening, post in the Facebook group.</p></div>`}
+}
+
+function ticket(ev,{big=false,past=false}={}){
+  const [kl,kc]=kindOf(ev.kind),d=parseDay(ev.date),going=rsvps.filter(r=>r.event_id===ev.id);
+  const myId=going.find(r=>mine[r.id])?.id;
+  const q=encodeURIComponent([ev.place,ev.address].filter(Boolean).join(", "));
+  const place=online(ev)?esc(ev.place):`<a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${esc(ev.place)}${ev.address?", "+esc(ev.address):""}</a>`;
+  const crew=going.map(r=>`<li class="${mine[r.id]?"mine":""}">${esc(r.name)}${pass?`<button data-kick="${esc(r.id)}" aria-label="Remove ${esc(r.name)}">×</button>`:""}</li>`).join("");
+  const action=past?"":(myId
+    ?`<button class="go in" data-out="${esc(myId)}" ${busy?"disabled":""}>You're in</button><button class="bail" data-out="${esc(myId)}">Can't make it</button>`
+    :`<button class="go" data-in="${esc(ev.id)}" ${busy?"disabled":""}>I'm in</button>`);
+  return `<article class="ticket${big?" big":""}" style="--c:${kc}" data-id="${esc(ev.id)}">
+    <div class="stub"><span class="m">${M[d.getMonth()]}</span><span class="d">${d.getDate()}</span><span class="w">${W[d.getDay()]}</span></div>
+    <div class="tbody">
+      <span class="kind">${icon(ev.kind)}${kl}</span>
+      <h3>${esc(ev.title)}</h3>
+      <p class="where">${esc(ev.time||"Time TBD")} at ${place}</p>
+      ${ev.notes?`<p class="notes">${esc(ev.notes)}</p>`:""}
+      ${big?`<div class="cd" data-start="${startOf(ev).getTime()}"></div>`:""}
+      <div class="rsvp">
+        ${action}
+        <span class="tally"><b>${going.length}</b> ${going.length===1?"dad":"dads"} ${past?"went":"going"}</span>
+        ${pass?`<button class="admin-x" data-del="${esc(ev.id)}">Remove meetup</button>`:""}
+        <p class="msg"></p>
+      </div>
+      ${going.length?`<ul class="crew">${crew}</ul>`:""}
+    </div></article>`;
+}
+
+function render(){
+  const t=todayStr(),up=events.filter(e=>e.date>=t),past=events.filter(e=>e.date<t).reverse();
+  $("list").innerHTML=up.length?up.map((e,i)=>ticket(e,{big:i===0})).join(""):
+    `<div class="empty"><p class="display">Nothing on the calendar yet</p><p>${pass?"Post the first meetup in the organizer tools below.":"Check back soon, or drop an idea in the Facebook group."}</p></div>`;
+  $("pastWrap").hidden=!past.length;$("pastSum").textContent=`Past meetups (${past.length})`;
+  $("past").innerHTML=past.map(e=>ticket(e,{past:true})).join("");
+  tick();
+}
+
+function tick(){
+  document.querySelectorAll(".cd").forEach(el=>{
+    const ms=+el.dataset.start-Date.now();
+    if(ms<=0){el.innerHTML=`<p class="now">Happening today</p>`;return}
+    const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+    const cell=(v,l)=>`<div><b>${String(v).padStart(2,"0")}</b><small>${l}</small></div>`;
+    el.innerHTML=`<div class="count">${cell(d,d===1?"day":"days")}${cell(h,"hrs")}${cell(m,"min")}${cell(s,"sec")}</div>`;
+  });
+}
+setInterval(tick,1000);
+
+function burst(btn,color){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const r=btn.getBoundingClientRect(),cols=[color,"#ffb347","#ff4f8b","#31c6b4","#fff1e0"];
+  for(let i=0;i<26;i++){
+    const p=document.createElement("span");p.className="confetti";p.style.background=cols[i%cols.length];
+    p.style.left=r.left+r.width/2+"px";p.style.top=r.top+r.height/2+"px";document.body.appendChild(p);
+    const a=Math.random()*Math.PI*2,v=80+Math.random()*140;
+    p.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v-60}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:900+Math.random()*500,easing:"cubic-bezier(.1,.7,.3,1)"}).onfinish=()=>p.remove();
+  }
+}
+const setMsg=(id,t)=>{const el=document.querySelector(`[data-id="${id}"] .msg`);if(el)el.textContent=t};
+
+document.addEventListener("click",async e=>{
+  const bIn=e.target.closest("[data-in]"),bOut=e.target.closest("[data-out]"),bDel=e.target.closest("[data-del]"),bKick=e.target.closest("[data-kick]");
+  if(bIn&&!busy){
+    const evId=bIn.dataset.in,name=$("who").value.trim();
+    if(!name){$("who").focus();setMsg(evId,"Type your name up top first so the guys know who's coming.");return}
+    const token=crypto.randomUUID()+crypto.randomUUID().slice(0,8),color=getComputedStyle(bIn.closest(".ticket")).getPropertyValue("--c");
+    busy=true;bIn.disabled=true;
+    try{
+      const [row]=await api("/rsvps?select=id,event_id,name,created_at",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({event_id:evId,name,token})});
+      mine[row.id]=token;store.set("td-mine",mine);rsvps.push(row);busy=false;render();
+      const t=document.querySelector(`[data-id="${evId}"]`);
+      if(t){burst(t.querySelector(".go"),color);t.querySelector(".tally b").classList.add("pop")}
+    }catch(err){busy=false;render();setMsg(evId,err.status===409?`Someone named ${name} is already in. Add your last initial.`:"Couldn't save that. Check your connection and try again.")}
+  }
+  if(bOut&&!busy){
+    const id=bOut.dataset.out,evId=rsvps.find(r=>r.id===id)?.event_id;busy=true;
+    try{await rpc("remove_my_rsvp",{p_id:id,p_token:mine[id]});delete mine[id];store.set("td-mine",mine);rsvps=rsvps.filter(r=>r.id!==id);busy=false;render()}
+    catch(err){busy=false;render();setMsg(evId,"Couldn't take you off. Try again.")}
+  }
+  if(bDel){
+    if(bDel.dataset.sure!=="1"){bDel.dataset.sure="1";bDel.textContent="Tap again to remove";return}
+    const ok=await rpc("delete_event",{p_pass:pass,p_id:bDel.dataset.del}).catch(()=>false);
+    if(ok){events=events.filter(v=>v.id!==bDel.dataset.del);render()}else lockOut();
+  }
+  if(bKick){
+    const ok=await rpc("delete_rsvp_admin",{p_pass:pass,p_id:bKick.dataset.kick}).catch(()=>false);
+    if(ok){rsvps=rsvps.filter(r=>r.id!==bKick.dataset.kick);render()}else lockOut();
+  }
+});
+
+// organizer
+function showOrg(){$("organizer").hidden=false;$("orgLogin").hidden=!!pass;$("orgTools").hidden=!pass}
+function lockOut(){pass="";store.set("td-org","");showOrg();$("loginMsg").innerHTML='<span class="bad">Passcode no longer works. Enter it again.</span>';render()}
+$("orgOpen").addEventListener("click",()=>{showOrg();$("organizer").scrollIntoView({behavior:"smooth"});setTimeout(()=>(pass?$("f-title"):$("pass")).focus(),400)});
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();const p=$("pass").value;$("loginMsg").textContent="Checking…";
+  const ok=await rpc("check_organizer",{p_pass:p}).catch(()=>false);
+  if(ok){pass=p;store.set("td-org",p);$("pass").value="";$("loginMsg").textContent="";showOrg();render()}
+  else $("loginMsg").innerHTML='<span class="bad">That passcode didn\'t work. Too many wrong tries locks it for 15 minutes.</span>';
+});
+$("logout").addEventListener("click",()=>{pass="";store.set("td-org","");$("organizer").hidden=true;render()});
+$("addForm").addEventListener("submit",async e=>{
+  e.preventDefault();const v=k=>$("f-"+k).value.trim();
+  $("f-go").disabled=true;$("f-msg").textContent="Posting…";
+  try{
+    const id=await rpc("add_event",{p_pass:pass,p_title:v("title"),p_kind:v("kind"),p_date:v("date"),p_time:v("time"),p_place:v("place"),p_address:v("addr"),p_notes:v("notes")});
+    if(!id){lockOut();return}
+    e.target.reset();$("f-time").value="7:00 PM";$("f-msg").innerHTML='<span class="ok">Posted. It\'s on the list above.</span>';await load();
+  }catch(err){$("f-msg").innerHTML='<span class="bad">Couldn\'t post that. Check the date and try again.</span>'}
+  finally{$("f-go").disabled=false}
+});
+if(pass||location.hash==="#organizer")showOrg();
+
+load();
+setInterval(()=>{if(!document.hidden&&!busy)load()},30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+}
+</script>
+</body>
+</html>
