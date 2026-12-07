@@ -285,6 +285,17 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .dlg p{margin:0;color:var(--mute)}
 .toast{position:fixed;z-index:60;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 60px));visibility:hidden;background:var(--ink);color:#fff;border-radius:999px;padding:14px 22px;font-weight:650;display:flex;gap:10px;align-items:center;transition:transform .45s var(--spring);box-shadow:0 20px 40px -16px rgba(0,0,0,.5);max-width:calc(100% - 32px)}
 .toast.show{transform:translate(-50%,0);visibility:visible}
+.acct{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;min-height:46px;padding:0 18px;font-size:15px;margin-left:auto}
+nav .links{margin-left:auto}
+nav .links+.acct{margin-left:0}
+.acct .av{display:none;width:30px;height:30px;border-radius:50%;place-items:center;font-size:12px;font-weight:800;color:#fff}
+.short{display:none}
+.adm{display:inline-block;background:var(--ink);color:#fff;font-size:12px;font-weight:750;border-radius:999px;padding:3px 9px;margin-left:4px;vertical-align:middle}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--stone);border-radius:14px;padding:4px;gap:4px}
+.tabs button{border:0;background:none;border-radius:10px;min-height:44px;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.dlg form input{min-height:50px}
+.dlg .tlink{justify-self:start;padding-left:0}
 .toast button{border:0;background:var(--blaze);color:#fff;font-weight:750;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;margin-left:6px;white-space:nowrap}
 .sharebtn{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);transition:transform .25s var(--spring)}
 .sharebtn:hover{transform:scale(1.1)}
@@ -298,7 +309,14 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 @media(max-width:1000px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
   nav .links{display:none}
-  nav .btn{margin-left:auto}
+  nav .btn{margin-left:0}
+  nav .acct{margin-left:auto;padding:0 14px}
+  nav .wrap{gap:10px}
+  nav .btn-blaze .roll{display:none}
+  nav .btn-blaze .short{display:inline}
+  .acct.in .nm{display:none}
+  .acct.in{padding:0 8px 0 8px}
+  .acct.in .av{display:grid}
   .live div{padding:12px 16px}
   .live b{font-size:32px}
   .acc{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-inline:calc(-1*var(--g));padding-inline:var(--g);scrollbar-width:none}
@@ -340,7 +358,8 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
     <a href="#calendar"><span class="roll"><span data-t="Meetups">Meetups</span></span></a>
     <a href="#how"><span class="roll"><span data-t="How it works">How it works</span></span></a>
   </div>
-  <button class="btn btn-blaze" data-host><span class="roll"><span data-t="Host a meetup">Host a meetup</span></span></button>
+  <button class="btn acct" id="acctBtn" type="button" data-acct><span class="av" id="acctAv"></span><span class="nm" id="acctNm">Join free</span></button>
+  <button class="btn btn-blaze" data-host><span class="roll"><span data-t="Host a meetup">Host a meetup</span></span><span class="short">Host</span></button>
 </div></nav>
 
 <div class="page" id="page">
@@ -350,7 +369,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
     <h1 class="cond"><span class="ln"><span>Dads need</span></span><span class="ln"><span>friends too.</span></span></h1>
     <div class="row">
       <div>
-        <p>Poker nights, dawn fishing, the climbing wall, mountain bike trails, a paddle through the mangroves, a cigar and a cold one. Meetups hosted by local dads, for local dads.</p>
+        <p>Poker nights, dawn fishing, the climbing wall, mountain bike trails, a paddle through the mangroves, a night under the stars, a Lightning game, a cigar and a cold one. Meetups hosted by local dads, for local dads.</p>
         <div class="ctas">
           <button class="btn btn-blaze mag" data-host><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="roll"><span data-t="Host a meetup">Host a meetup</span></span></button>
           <a class="btn btn-line" href="#calendar"><span class="roll"><span data-t="See what's on">See what's on</span></span></a>
@@ -405,7 +424,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 
 <footer id="footer"><div class="wrap">
   <p class="big cond">Tampa<br><span>Dads.</span></p>
-  <div class="row"><span>Built by Tampa dads. Free, forever.</span><button type="button" id="orgOpen">Organizer login</button></div>
+  <div class="row"><span>Built by Tampa dads. Free, forever.</span></div>
 </div></footer>
 
 <div class="scrim" id="scrim"></div>
@@ -414,7 +433,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
   <div class="grab" id="grab"></div>
   <header id="sheetHead"><h2 class="cond" id="sheetT">Host a meetup</h2><button class="x" type="button" data-close aria-label="Close">×</button></header>
   <form id="hostForm" novalidate>
-    <label class="f">What's the plan<input id="h-title" maxlength="80" placeholder="Poker night, sunrise paddle, Alafia trail ride…"></label>
+    <label class="f">What's the plan<input id="h-title" maxlength="80" placeholder="Poker night, Lightning game, Alafia trail ride…"></label>
     <div class="f">What kind<div class="kpick" id="kpick"></div></div>
     <div class="f">When
       <div class="seg" id="seg"><span class="pill" id="segPill"></span>
@@ -422,10 +441,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
       </div>
       <input id="h-date" type="date" hidden>
     </div>
-    <div class="two">
-      <label class="f">Time<select id="h-time"></select></label>
-      <label class="f">Your name<input id="h-host" maxlength="40" placeholder="Mike D." autocomplete="name"></label>
-    </div>
+    <label class="f">Time<select id="h-time"></select></label>
     <label class="f">Where<input id="h-place" maxlength="80" placeholder="A bar, a park, a boat ramp, your garage, or Online"></label>
     <label class="f">Address <small>Optional. Leave blank and Directions searches the place name.</small><input id="h-addr" maxlength="120" placeholder="Street, city"></label>
     <label class="f">Details <small>Optional</small><textarea id="h-notes" rows="3" maxlength="600" placeholder="What to bring, parking, kids welcome or dads only…"></textarea></label>
@@ -434,19 +450,33 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
   </form>
 </aside>
 
-<div class="dlg" id="nameDlg" role="dialog" aria-modal="true" aria-labelledby="nameT">
-  <h2 class="cond" id="nameT">What do the guys call you?</h2>
-  <p>Shows on the meetup so the host knows who's coming. Saved on this phone.</p>
-  <form id="nameForm" style="display:grid;gap:12px"><input id="nameIn" maxlength="40" placeholder="Like Mike D." autocomplete="name"><button class="btn btn-blaze" type="submit">I'm in</button></form>
+<div class="dlg" id="authDlg" role="dialog" aria-modal="true" aria-labelledby="authT">
+  <h2 class="cond" id="authT">Join free</h2>
+  <p id="authP">Membership is free. It keeps out spam and lets hosts know who's coming.</p>
+  <div class="tabs" id="authTabs"><button type="button" data-mode="join" aria-pressed="true">Join</button><button type="button" data-mode="signin" aria-pressed="false">Sign in</button></div>
+  <form id="authForm" style="display:grid;gap:12px" novalidate>
+    <input id="a-name" maxlength="40" placeholder="Your name, like Mike D." autocomplete="name">
+    <input id="a-email" type="email" placeholder="Email" autocomplete="email">
+    <input id="a-pass" type="password" placeholder="Password, 6 or more characters" autocomplete="new-password">
+    <button class="btn btn-blaze" type="submit" id="a-go">Join free</button>
+    <p class="formmsg" id="a-msg"></p>
+    <button type="button" class="tlink" id="a-forgot" hidden>Forgot password?</button>
+  </form>
 </div>
 
-<div class="dlg" id="orgDlg" role="dialog" aria-modal="true" aria-labelledby="orgT">
-  <h2 class="cond" id="orgT">Organizer</h2>
-  <p id="orgP">Unlock to remove any meetup or RSVP.</p>
-  <form id="orgForm" style="display:grid;gap:12px"><input id="orgPass" type="password" placeholder="Passcode" autocomplete="current-password"><button class="btn btn-ink" type="submit">Unlock</button><p id="orgMsg" style="margin:0"></p></form>
-  <button class="btn btn-ink" type="button" id="orgLock" hidden>Lock organizer tools</button>
+<div class="dlg" id="acctDlg" role="dialog" aria-modal="true" aria-labelledby="acctT">
+  <h2 class="cond" id="acctT">Your account</h2>
+  <p id="acctP"></p>
+  <form id="nameForm" style="display:grid;gap:10px" novalidate><label class="f">Name the guys see<input id="nameIn" maxlength="40" autocomplete="name"></label><button class="btn btn-ink" type="submit">Save name</button><p class="formmsg" id="nameMsg"></p></form>
+  <button class="btn" type="button" id="signOut" style="box-shadow:inset 0 0 0 1.5px var(--line);background:#fff">Sign out</button>
 </div>
 
+<div class="dlg" id="pwDlg" role="dialog" aria-modal="true" aria-labelledby="pwT">
+  <h2 class="cond" id="pwT">Set a new password</h2>
+  <form id="pwForm" style="display:grid;gap:12px" novalidate><input id="pwIn" type="password" placeholder="New password, 6 or more characters" autocomplete="new-password"><button class="btn btn-blaze" type="submit">Save password</button><p class="formmsg" id="pwMsg"></p></form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <div class="toast" id="toast" role="status"><i></i><span id="toastT"></span><button type="button" id="toastBtn" hidden></button></div>
 
 <script>
@@ -469,6 +499,8 @@ const KINDS={
   biking:  {n:"Bike rides",    c:"#3a4248",p:"1627044185459-09e6dbc39444",d:"Mountain bike trail rides at Alafia, Balm-Boyette and Croom, plus road rides down Bayshore. No one gets dropped."},
   gaming:  {n:"Gaming",        c:"#262a40",p:"1493711662062-fa541adb3fc8",d:"Online squads after the kids are asleep."},
   drinks:  {n:"Cigars and drinks",c:"#3e2a1c",p:"1637248990333-e66e027538f4",d:"A cigar, a cold one, and conversation."},
+  camping: {n:"Camping",       c:"#2e3a24",p:"1631635589499-afd87d52bf64",d:"Overnights at Hillsborough River, Fort De Soto and Alafia. Tents, hammocks, a fire and the stars."},
+  sports:  {n:"Sporting events",c:"#1f3048",p:"1563299796-b729d0af54a5",d:"Lightning, Bucs and Rays games, college ball, or the big game at a bar together."},
   cookout: {n:"Cookout",       c:"#4a2a1a",p:"1534177616072-ef7dc120449d",d:"Grills, smokers and too much food."},
   other:   {n:"Hangout",       c:"#2a2a2a",p:"1545427635-67b6df49ef47",d:"Bonfires, trivia, whatever's next."}
 };
@@ -575,9 +607,9 @@ $("kpick").innerHTML=Object.entries(KINDS).map(([k,v],i)=>`<label style="--k:${v
 const ymd=t=>`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
 $("h-date").min=ymd(new Date());
 let segVal="0";
-function segSet(v){segVal=v;const bs=[...$("seg").querySelectorAll("button")];bs.forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===v));
+function segSet(v,quiet){segVal=v;const bs=[...$("seg").querySelectorAll("button")];bs.forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===v));
   const b=bs.find(b=>b.dataset.d===v);$("segPill").style.width=b.offsetWidth+"px";$("segPill").style.transform=`translateX(${b.offsetLeft-4}px)`;
-  $("h-date").hidden=v!=="pick";if(v==="pick")setTimeout(()=>{$("h-date").focus();try{$("h-date").showPicker()}catch(e){}},50)}
+  $("h-date").hidden=v!=="pick";if(v==="pick"&&!quiet)setTimeout(()=>{$("h-date").focus();try{$("h-date").showPicker()}catch(e){}},50)}
 $("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)segSet(b.dataset.d)});
 function pickedDate(){const t=new Date();if(segVal==="0")return ymd(t);if(segVal==="1"){t.setDate(t.getDate()+1);return ymd(t)}
   if(segVal==="sat"){t.setDate(t.getDate()+(6-t.getDay()+7)%7);return ymd(t)}return $("h-date").value}
@@ -591,18 +623,19 @@ const initials=n=>String(n).trim().split(/\s+/).map(w=>w[0]).join("").slice(0,2)
 const FACE=["#f05a1a","#0f2f38","#5b6b3a","#8a5a2b","#3a4a6b","#a3261c"];
 const faceColor=n=>FACE[[...String(n)].reduce((a,c)=>a+c.charCodeAt(0),0)%FACE.length];
 
-let events=[],rsvps=[],busy=false,loaded=false,pendingIn=null;
-let myRsvps=store.get("td-mine",{}),myEvents=store.get("td-hosted",{}),pass=store.get("td-org",""),myName=store.get("td-name","");
+let events=[],rsvps=[],busy=false,loaded=false,pending=null,editing=null;
+let session=null,me=null;
+const sbc=window.supabase?window.supabase.createClient("https://kurlodkqnhvldqtnrjmw.supabase.co",KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 
 async function api(path,opt={}){
-  const r=await fetch(SB+path,{...opt,headers:{...HDR,...(opt.headers||{})}});
+  const r=await fetch(SB+path,{...opt,headers:{...HDR,Authorization:"Bearer "+(session?.access_token||KEY),...(opt.headers||{})}});
   const t=await r.text();let b=null;try{b=t?JSON.parse(t):null}catch(e){}
   if(!r.ok){const e=new Error(b?.message||r.statusText);e.status=r.status;throw e}return b}
 const rpc=(fn,a)=>api("/rpc/"+fn,{method:"POST",body:JSON.stringify(a)});
 
 async function load(){
-  try{const [e,r]=await Promise.all([api("/events?select=id,title,kind,date,time,place,address,notes,host,created_at&order=date.asc"),api("/rsvps?select=id,event_id,name,created_at&order=created_at.asc")]);
-    events=e||[];rsvps=r||[];loaded=true;for(const id of Object.keys(myRsvps))if(!rsvps.some(x=>x.id===id))delete myRsvps[id];store.set("td-mine",myRsvps);render();focusShared()}
+  try{const [e,r]=await Promise.all([api("/events?select=id,title,kind,date,time,place,address,notes,host,owner,created_at&order=date.asc"),api("/rsvps?select=id,event_id,name,user_id,created_at&order=created_at.asc")]);
+    events=e||[];rsvps=r||[];loaded=true;render();focusShared()}
   catch(err){if(!loaded)$("list").innerHTML=`<div class="empty"><img src="${U(KINDS.fishing.p,900)}" alt=""><div><h3 class="cond">Can't reach the calendar</h3><p>Check your connection and refresh. If it keeps happening, try again in a few minutes.</p></div></div>`}}
 
 /* ---------- toast ---------- */
@@ -637,15 +670,15 @@ setInterval(tick,1000);
 
 /* ---------- render with FLIP ---------- */
 function card(ev,{feat=false,past=false}={}){
-  const k=K(ev.kind),d=day(ev.date),going=rsvps.filter(r=>r.event_id===ev.id),mine=going.find(r=>myRsvps[r.id]),isHost=!!myEvents[ev.id];
+  const k=K(ev.kind),d=day(ev.date),going=rsvps.filter(r=>r.event_id===ev.id),mine=me?going.find(r=>r.user_id===me.id):null,isHost=!!(me&&ev.owner===me.id),canManage=!!(me&&(isHost||me.is_admin));
   const q=encodeURIComponent([ev.place,ev.address].filter(Boolean).join(", "));
   const where=online(ev)?`<span>${I_WIFI}${esc(ev.place)}</span>`:`<a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${I_PIN}${esc(ev.place)}${ev.address?", "+esc(ev.address):""}</a>`;
   const faces=going.slice(0,5).map(r=>`<i style="background:${faceColor(r.name)}">${esc(initials(r.name))}</i>`).join("");
   let act="";
   if(!past)act=mine?`<button class="btn inbtn on" data-out="${esc(mine.id)}">${I_CK}You're in</button>`:`<button class="btn btn-ink inbtn" data-in="${esc(ev.id)}">${I_CK.replace('class="ck"','class="ck" style="display:none"')}I'm in</button>`;
-  if(isHost&&!past)act+=`<button class="tlink red" data-cancel="${esc(ev.id)}">Cancel</button>`;
-  else if(pass)act+=`<button class="tlink red" data-del="${esc(ev.id)}">Remove</button>`;
-  const names=going.length?`<p class="names">${going.map(r=>esc(r.name)+(pass?`<button data-kick="${esc(r.id)}" aria-label="Remove ${esc(r.name)}">×</button>`:"")).join(", ")}</p>`:"";
+  if(canManage&&!past)act+=`<button class="tlink" data-edit="${esc(ev.id)}">Edit</button>`;
+  if(canManage)act+=`<button class="tlink red" data-del="${esc(ev.id)}">Remove</button>`;
+  const names=going.length?`<p class="names">${going.map(r=>esc(r.name)+(me?.is_admin?`<button data-kick="${esc(r.id)}" aria-label="Remove ${esc(r.name)}">×</button>`:"")).join(", ")}</p>`:"";
   return `<article class="card${feat?" feat":""}" style="--k:${k.c}" data-id="${esc(ev.id)}">
     <div class="pic"><img src="${U(k.p,feat?1400:800)}" alt="" loading="lazy"><div class="badge"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div><span class="kchip">${k.n}</span><button class="sharebtn" data-share="${esc(ev.id)}" aria-label="Share this meetup">${I_SHARE}</button></div>
     <div class="body">
@@ -671,7 +704,7 @@ function render(flip=false){
   $("list").innerHTML=up.length?up.map((e,i)=>card(e,{feat:i===0})).join(""):
     `<div class="empty"><img src="${U(K(fk).p,900)}" alt=""><div><h3 class="cond">${filter==="all"?"Nothing on the calendar yet":"No "+esc(K(filter).n.toLowerCase())+" yet"}</h3><p>Be the dad who gets it started. Post it and the guys will tap in.</p><button class="btn btn-blaze" data-host data-kind="${filter==="all"?"":filter}">Host ${filter==="all"?"the first meetup":"one"}</button></div></div>`;
   $("pastWrap").hidden=!past.length;$("pastSum").textContent=`Past meetups (${past.length})`;$("past").innerHTML=past.map(e=>card(e,{past:true})).join("");
-  $("whobar").innerHTML=myName?`Tapping in as <b>${esc(myName)}</b><button data-rename>Change</button>`:"";
+  $("whobar").innerHTML=me?`Signed in as <b>${esc(me.display_name)}</b>${me.is_admin?'<span class="adm">Superadmin</span>':""}<button data-acct>Account</button>`:`<button data-acct>Join free</button> to tap in or host.`;
   countTo($("sUp"),upAll.length);countTo($("sIn"),new Set(rsvps.filter(r=>upAll.some(e=>e.id===r.event_id)).map(r=>r.name.toLowerCase())).size);
   tick();
   if(fine&&!calm)document.querySelectorAll("#list .card .pic").forEach(tilt);
@@ -694,16 +727,16 @@ function arc(from,to,name){
 async function rsvp(evId){
   busy=true;const btn=document.querySelector(`[data-in="${CSS.escape(evId)}"]`),from=btn?.getBoundingClientRect();
   btn?.classList.add("squash");
-  const token=crypto.randomUUID()+crypto.randomUUID().slice(0,8),temp={id:"tmp",event_id:evId,name:myName};
-  rsvps.push(temp);myRsvps.tmp=token;render();
+  const myName=me.display_name,temp={id:"tmp",event_id:evId,name:myName,user_id:me.id};
+  rsvps.push(temp);render();
   const c=document.querySelector(`[data-id="${CSS.escape(evId)}"]`),to=(c?.querySelector(".faces i:last-child")||c?.querySelector(".count"))?.getBoundingClientRect();
   const face=c?.querySelector(".faces i:last-child");if(face&&!calm)face.style.opacity="0";
   arc(from,to,myName).then(()=>{if(face){face.style.opacity="";face.animate([{transform:"scale(1.6)"},{transform:"scale(1)"}],{duration:420,easing:"cubic-bezier(.34,1.56,.64,1)"})}c?.querySelector(".count b")?.classList.add("bump")});
   c?.querySelector(".inbtn")?.classList.add("squash");
-  try{const [row]=await api("/rsvps?select=id,event_id,name,created_at",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({event_id:evId,name:myName,token})});
-    rsvps=rsvps.filter(r=>r!==temp);delete myRsvps.tmp;rsvps.push(row);myRsvps[row.id]=token;store.set("td-mine",myRsvps);busy=false;
+  try{const [row]=await api("/rsvps?select=id,event_id,name,user_id,created_at",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({event_id:evId})});
+    rsvps=rsvps.filter(r=>r!==temp);rsvps.push(row);busy=false;
     const ev=events.find(e=>e.id===evId);toast(`You're in for ${ev?.title||"it"}. See you there.`,{label:"Invite a buddy",fn:()=>share(evId)});setTimeout(render,750)}
-  catch(err){rsvps=rsvps.filter(r=>r!==temp);delete myRsvps.tmp;busy=false;render();toast(err.status===409?`Someone named ${myName} is already in. Tap Change and add your last initial.`:"Couldn't save that. Check your connection and try again.")}}
+  catch(err){rsvps=rsvps.filter(r=>r!==temp);busy=false;if(err.status===409){load();toast("You're already in for this one.")}else{render();toast(err.status===401||err.status===403?"Sign in again to tap in.":"Couldn't save that. Check your connection and try again.")}}}
 
 /* ---------- overlays ---------- */
 const scrim=$("scrim");let openEl=null,lastFocus=null;
@@ -716,50 +749,108 @@ scrim.addEventListener("click",close);addEventListener("keydown",e=>{if(e.key===
  const up=()=>{if(y0===null)return;y0=null;s.style.transition="";if(dy>120)close();else s.style.transform=""};
  [$("grab"),$("sheetHead")].forEach(h=>h.addEventListener("pointerdown",down));addEventListener("pointermove",move);addEventListener("pointerup",up)}
 
+/* ---------- membership ---------- */
+function requireMember(fn,why){if(me){fn();return}pending=fn;openAuth("join",why)}
+let authMode="join";
+function setAuthMode(m){authMode=m;$("authTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===m));
+  $("a-name").hidden=m!=="join";$("a-go").textContent=m==="join"?"Join free":"Sign in";$("authT").textContent=m==="join"?"Join free":"Welcome back";
+  $("a-pass").autocomplete=m==="join"?"new-password":"current-password";$("a-forgot").hidden=m!=="signin";$("a-msg").textContent=""}
+function openAuth(m,why){if(!sbc){toast("Sign-in isn't loading right now. Refresh and try again.");return}setAuthMode(m);$("authP").textContent=why||"Membership is free. It keeps out spam and lets hosts know who's coming.";open($("authDlg"),m==="join"?"a-name":"a-email")}
+$("authTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setAuthMode(b.dataset.mode)});
+async function refreshMe(){
+  if(!session){me=null;return}
+  try{const [p]=await api(`/profiles?select=id,display_name,is_admin&id=eq.${session.user.id}`);me=p||{id:session.user.id,display_name:session.user.user_metadata?.name||"Dad",is_admin:false}}
+  catch(e){me={id:session.user.id,display_name:session.user.user_metadata?.name||"Dad",is_admin:false}}}
+function updateAcct(){const n=me?me.display_name:"";$("acctNm").textContent=me?n.split(" ")[0]:"Join free";$("acctAv").textContent=me?initials(n):"";$("acctAv").style.background=me?faceColor(n):"";$("acctBtn").classList.toggle("in",!!me)}
+$("authForm").addEventListener("submit",async e=>{
+  e.preventDefault();const msg=$("a-msg"),name=$("a-name").value.trim(),email=$("a-email").value.trim(),pw=$("a-pass").value,go=$("a-go");
+  if(authMode==="join"&&!name){msg.textContent="Add the name the guys know you by.";$("a-name").focus();return}
+  if(!/^\S+@\S+\.\S+$/.test(email)){msg.textContent="Add a valid email.";$("a-email").focus();return}
+  if(pw.length<6){msg.textContent="Password needs 6 or more characters.";$("a-pass").focus();return}
+  go.disabled=true;msg.textContent="";
+  try{
+    if(authMode==="join"){
+      const {data,error}=await sbc.auth.signUp({email,password:pw,options:{data:{name},emailRedirectTo:location.origin}});
+      if(error)throw error;
+      if(!data.session){msg.textContent="Almost there. Check your email for a confirmation link, then come back and sign in.";return}
+      toast(`Welcome to the crew, ${name.split(" ")[0]}.`)
+    }else{
+      const {error}=await sbc.auth.signInWithPassword({email,password:pw});if(error)throw error;
+    }
+    $("a-pass").value="";close();
+  }catch(err){const m=String(err.message||"");
+    msg.textContent=/already registered|already exists/i.test(m)?"That email already has an account. Tap Sign in.":/invalid login/i.test(m)?"That email and password don't match.":/confirm/i.test(m)?"Confirm your email first. Check your inbox for the link.":/rate|seconds/i.test(m)?"Too many tries. Wait a minute and try again.":"Couldn't do that right now. Try again in a minute."}
+  finally{go.disabled=false}});
+$("a-forgot").addEventListener("click",async()=>{const email=$("a-email").value.trim();if(!/^\S+@\S+\.\S+$/.test(email)){$("a-msg").textContent="Type your email above first.";$("a-email").focus();return}
+  const {error}=await sbc.auth.resetPasswordForEmail(email,{redirectTo:location.origin});$("a-msg").textContent=error?"Couldn't send that. Try again in a minute.":"Check your email for a reset link."});
+$("pwForm").addEventListener("submit",async e=>{e.preventDefault();const pw=$("pwIn").value;if(pw.length<6){$("pwMsg").textContent="Password needs 6 or more characters.";return}
+  const {error}=await sbc.auth.updateUser({password:pw});if(error){$("pwMsg").textContent="Couldn't save that. Try again.";return}$("pwIn").value="";close();toast("Password saved. You're signed in.")});
+$("nameForm").addEventListener("submit",async e=>{e.preventDefault();const n=$("nameIn").value.trim();if(!n){$("nameMsg").textContent="Add a name.";return}
+  try{const [p]=await api(`/profiles?id=eq.${me.id}&select=id,display_name,is_admin`,{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({display_name:n})});if(p)me=p;updateAcct();render();close();toast("Name saved. New RSVPs and meetups will use it.")}
+  catch(err){$("nameMsg").textContent="Couldn't save that. Try again."}});
+$("signOut").addEventListener("click",async()=>{await sbc?.auth.signOut();close();toast("Signed out.")});
+function openAcct(){if(!me){openAuth("join");return}$("acctP").innerHTML=`${esc(session.user.email)}${me.is_admin?' <span class="adm">Superadmin</span>':""}`;$("nameIn").value=me.display_name;$("nameMsg").textContent="";open($("acctDlg"),"nameIn")}
+
+/* ---------- host / edit ---------- */
+function openHost(kind){editing=null;$("hostForm").reset();$("h-time").value="7:00 PM";segSet("0",true);$("sheetT").textContent="Host a meetup";$("h-go").textContent="Post meetup";$("h-msg").textContent="";
+  if(kind){const r=document.querySelector(`[name=kind][value="${kind}"]`);if(r)r.checked=true}open($("sheet"),"h-title")}
+function openEdit(id){const ev=events.find(e=>e.id===id);if(!ev)return;editing=id;$("hostForm").reset();
+  $("h-title").value=ev.title;const r=document.querySelector(`[name=kind][value="${ev.kind}"]`);if(r)r.checked=true;
+  $("h-date").value=ev.date;const ts=$("h-time");if(ev.time&&![...ts.options].some(o=>o.value===ev.time))ts.add(new Option(ev.time,ev.time));ts.value=ev.time||"";
+  $("h-place").value=ev.place||"";$("h-addr").value=ev.address||"";$("h-notes").value=ev.notes||"";
+  $("sheetT").textContent="Edit meetup";$("h-go").textContent="Save changes";$("h-msg").textContent="";open($("sheet"),"h-title");setTimeout(()=>segSet("pick",true),60)}
+
 document.addEventListener("click",async e=>{
-  const t=e.target.closest("[data-share],[data-host],[data-close],[data-in],[data-out],[data-cancel],[data-del],[data-kick],[data-f],[data-rename]");if(!t)return;
+  const t=e.target.closest("[data-share],[data-host],[data-close],[data-in],[data-out],[data-edit],[data-del],[data-kick],[data-f],[data-acct]");if(!t)return;
   if(t.matches("[data-share]")){share(t.dataset.share);return}
-  if(t.matches("[data-host]")){$("h-host").value=myName;$("h-msg").textContent="";if(t.dataset.kind){const r=document.querySelector(`[name=kind][value="${t.dataset.kind}"]`);if(r)r.checked=true}open($("sheet"),"h-title");return}
+  if(t.matches("[data-acct]")){openAcct();return}
+  if(t.matches("[data-host]")){const k=t.dataset.kind;requireMember(()=>openHost(k),"Membership is free. Join to post a meetup.");return}
   if(t.matches("[data-close]")){close();return}
   if(t.matches("[data-f]")){setFilter(t.dataset.f);return}
-  if(t.matches("[data-rename]")){$("nameIn").value=myName;pendingIn=null;open($("nameDlg"),"nameIn");return}
-  if(t.matches("[data-in]")&&!busy){if(!myName){pendingIn=t.dataset.in;$("nameIn").value="";open($("nameDlg"),"nameIn");return}rsvp(t.dataset.in);return}
+  if(t.matches("[data-in]")&&!busy){const id=t.dataset.in;requireMember(()=>rsvp(id),"Membership is free. Join to tap in.");return}
+  if(t.matches("[data-edit]")){openEdit(t.dataset.edit);return}
   if(t.matches("[data-out]")&&!busy){const id=t.dataset.out;busy=true;
-    try{await rpc("remove_my_rsvp",{p_id:id,p_token:myRsvps[id]});delete myRsvps[id];store.set("td-mine",myRsvps);rsvps=rsvps.filter(r=>r.id!==id);busy=false;render();toast("Got it. You're off the list.")}
+    try{const rows=await api(`/rsvps?id=eq.${id}&select=id`,{method:"DELETE",headers:{Prefer:"return=representation"}});if(!rows?.length)throw new Error("none");rsvps=rsvps.filter(r=>r.id!==id);busy=false;render();toast("Got it. You're off the list.")}
     catch(err){busy=false;toast("Couldn't take you off. Try again.")}return}
-  if(t.matches("[data-cancel],[data-del]")){if(t.dataset.sure!=="1"){t.dataset.sure="1";t.textContent="Tap to confirm";return}
-    const id=t.dataset.cancel||t.dataset.del;
-    const ok=t.dataset.cancel?await rpc("delete_my_event",{p_id:id,p_token:myEvents[id]}).catch(()=>false):await rpc("delete_event",{p_pass:pass,p_id:id}).catch(()=>false);
-    if(ok){events=events.filter(v=>v.id!==id);delete myEvents[id];store.set("td-hosted",myEvents);render(true);toast("Meetup removed.")}else{toast("Couldn't remove it.");if(t.dataset.del)lockOut()}return}
-  if(t.matches("[data-kick]")){const ok=await rpc("delete_rsvp_admin",{p_pass:pass,p_id:t.dataset.kick}).catch(()=>false);if(ok){rsvps=rsvps.filter(r=>r.id!==t.dataset.kick);render()}else lockOut()}
+  if(t.matches("[data-del]")){if(t.dataset.sure!=="1"){t.dataset.sure="1";t.textContent="Tap to confirm";return}
+    const id=t.dataset.del;
+    try{const rows=await api(`/events?id=eq.${id}&select=id`,{method:"DELETE",headers:{Prefer:"return=representation"}});if(!rows?.length)throw new Error("none");events=events.filter(v=>v.id!==id);rsvps=rsvps.filter(r=>r.event_id!==id);render(true);toast("Meetup removed.")}
+    catch(err){toast("Couldn't remove it.")}return}
+  if(t.matches("[data-kick]")){const id=t.dataset.kick;
+    try{const rows=await api(`/rsvps?id=eq.${id}&select=id`,{method:"DELETE",headers:{Prefer:"return=representation"}});if(!rows?.length)throw new Error("none");rsvps=rsvps.filter(r=>r.id!==id);render();toast("RSVP removed.")}
+    catch(err){toast("Couldn't remove that RSVP.")}}
 });
-$("nameForm").addEventListener("submit",e=>{e.preventDefault();const n=$("nameIn").value.trim();if(!n){$("nameIn").focus();return}myName=n;store.set("td-name",n);close();render();if(pendingIn){const id=pendingIn;pendingIn=null;setTimeout(()=>rsvp(id),380)}});
 
 $("hostForm").addEventListener("submit",async e=>{
-  e.preventDefault();const v=id=>$(id).value.trim(),msg=$("h-msg");
-  const need=[["h-title","Give it a name, like Poker night."],["h-place","Add where it is."],["h-host","Add your name so the guys know who's hosting."]];
+  e.preventDefault();if(!me){openAuth("join","Membership is free. Join to post a meetup.");return}
+  const v=id=>$(id).value.trim(),msg=$("h-msg");
+  const need=[["h-title","Give it a name, like Poker night."],["h-place","Add where it is."]];
   for(const [id,m] of need)if(!v(id)){msg.textContent=m;$(id).focus();$(id).animate([{transform:"translateX(0)"},{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],{duration:300});return}
   const date=pickedDate();if(!date){msg.textContent="Pick a date.";return}
-  myName=v("h-host");store.set("td-name",myName);
-  const kind=document.querySelector("[name=kind]:checked")?.value||"other",btn=$("h-go");btn.disabled=true;msg.textContent="";btn.textContent="Posting…";
-  try{const token=crypto.randomUUID()+crypto.randomUUID();
-    const id=await rpc("create_event",{p_title:v("h-title"),p_kind:kind,p_date:date,p_time:v("h-time"),p_place:v("h-place"),p_address:v("h-addr"),p_notes:v("h-notes"),p_host:myName,p_token:token});
-    myEvents[id]=token;store.set("td-hosted",myEvents);e.target.reset();$("h-time").value="7:00 PM";segSet("0");close();filter="all";await load();
+  const body={title:v("h-title"),kind:document.querySelector("[name=kind]:checked")?.value||"other",date,time:v("h-time")||null,place:v("h-place"),address:v("h-addr")||null,notes:v("h-notes")||null};
+  const btn=$("h-go"),label=btn.textContent,wasEdit=!!editing;btn.disabled=true;msg.textContent="";btn.textContent=wasEdit?"Saving…":"Posting…";
+  try{
+    let id=editing;
+    if(wasEdit){const rows=await api(`/events?id=eq.${id}&select=id`,{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify(body)});if(!rows?.length)throw new Error("not allowed")}
+    else{const [row]=await api("/events?select=id",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify(body)});id=row.id}
+    editing=null;e.target.reset();$("h-time").value="7:00 PM";segSet("0",true);close();filter="all";await load();
     const c=document.querySelector(`[data-id="${CSS.escape(id)}"]`);if(c){c.scrollIntoView({behavior:calm?"auto":"smooth",block:"center"});c.animate([{transform:"scale(.9)",opacity:0},{transform:"scale(1.03)",opacity:1},{transform:"scale(1)"}],{duration:650,easing:"cubic-bezier(.34,1.56,.64,1)"})}
-    toast("Posted. Send the link so the guys see it.",{label:"Share",fn:()=>share(id)})}
-  catch(err){msg.textContent=/date/.test(err.message)?"Pick a date from today on.":/too many/.test(err.message)?"Lots of meetups posted today already. Try again tomorrow.":"Couldn't post that. Check your connection and try again."}
-  finally{btn.disabled=false;btn.textContent="Post meetup"}});
+    toast(wasEdit?"Changes saved.":"Posted. Send the link so the guys see it.",{label:"Share",fn:()=>share(id)})}
+  catch(err){msg.textContent=/date/.test(err.message)?"Pick a date from today on.":/too many/.test(err.message)?"That's 5 meetups posted today. Try again tomorrow.":/not allowed|members|401|JWT/i.test(err.message)?"You can only change meetups you posted.":"Couldn't save that. Check your connection and try again."}
+  finally{btn.disabled=false;btn.textContent=label}});
 
-/* organizer */
-function orgView(){$("orgForm").hidden=!!pass;$("orgLock").hidden=!pass;$("orgP").textContent=pass?"Unlocked. Every meetup shows Remove, and each RSVP name has an ×.":"Unlock to remove any meetup or RSVP."}
-function lockOut(){pass="";store.set("td-org","");render()}
-$("orgOpen").addEventListener("click",()=>{orgView();$("orgMsg").textContent="";open($("orgDlg"),pass?"orgLock":"orgPass")});
-$("orgForm").addEventListener("submit",async e=>{e.preventDefault();$("orgMsg").textContent="Checking…";const p=$("orgPass").value;
-  const ok=await rpc("check_organizer",{p_pass:p}).catch(()=>false);
-  if(ok){pass=p;store.set("td-org",p);$("orgPass").value="";close();render();toast("Organizer tools unlocked.")}else $("orgMsg").textContent="That passcode didn't work. Too many wrong tries locks it for 15 minutes."});
-$("orgLock").addEventListener("click",()=>{lockOut();close();toast("Organizer tools locked.")});
-
-load();
+/* ---------- start ---------- */
+(async()=>{
+  if(sbc){
+    sbc.auth.onAuthStateChange((ev,s)=>{
+      const was=session?.user?.id;session=s;
+      if(ev==="PASSWORD_RECOVERY"){setTimeout(()=>open($("pwDlg"),"pwIn"),300)}
+      if((s?.user?.id||null)!==(was||null)||ev==="SIGNED_IN"){refreshMe().then(()=>{updateAcct();render();if(me&&pending){const fn=pending;pending=null;setTimeout(fn,350)}})}
+    });
+    try{const {data}=await sbc.auth.getSession();session=data.session;await refreshMe()}catch(e){}
+  }
+  updateAcct();load();
+})();
 setInterval(()=>{if(!document.hidden&&!busy&&!openEl)load()},30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 }
