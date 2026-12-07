@@ -367,7 +367,7 @@ nav .links+.acct{margin-left:0}
     <a href="#calendar"><span class="roll"><span data-t="Meetups">Meetups</span></span></a>
     <a href="#how"><span class="roll"><span data-t="How it works">How it works</span></span></a>
   </div>
-  <button class="btn acct" id="acctBtn" type="button" data-acct><span class="av" id="acctAv"></span><span class="nm" id="acctNm">Join free</span></button>
+  <button class="btn acct" id="acctBtn" type="button" data-acct><span class="av" id="acctAv"></span><span class="nm" id="acctNm">Sign in</span></button>
   <button class="btn btn-blaze" data-host><span class="roll"><span data-t="Host a meetup">Host a meetup</span></span><span class="short">Host</span></button>
 </div></nav>
 
@@ -776,7 +776,7 @@ async function refreshMe(){
   if(!session){me=null;return}
   try{const [p]=await api(`/profiles?select=id,display_name,is_admin&id=eq.${session.user.id}`);me=p||{id:session.user.id,display_name:session.user.user_metadata?.name||"Dad",is_admin:false}}
   catch(e){me={id:session.user.id,display_name:session.user.user_metadata?.name||"Dad",is_admin:false}}}
-function updateAcct(){const n=me?me.display_name:"";$("acctNm").textContent=me?n.split(" ")[0]:"Join free";$("acctAv").textContent=me?initials(n):"";$("acctAv").style.background=me?faceColor(n):"";$("acctBtn").classList.toggle("in",!!me)}
+function updateAcct(){const n=me?me.display_name:"";$("acctNm").textContent=me?n.split(" ")[0]:"Sign in";$("acctAv").textContent=me?initials(n):"";$("acctAv").style.background=me?faceColor(n):"";$("acctBtn").classList.toggle("in",!!me)}
 $("authForm").addEventListener("submit",async e=>{
   e.preventDefault();const msg=$("a-msg"),name=$("a-name").value.trim(),email=$("a-email").value.trim(),pw=$("a-pass").value,go=$("a-go");
   if(authMode==="join"&&!name){msg.textContent="Add the name the guys know you by.";$("a-name").focus();return}
@@ -804,7 +804,7 @@ $("nameForm").addEventListener("submit",async e=>{e.preventDefault();const n=$("
   try{const [p]=await api(`/profiles?id=eq.${me.id}&select=id,display_name,is_admin`,{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({display_name:n})});if(p)me=p;updateAcct();render();close();toast("Name saved. New RSVPs and meetups will use it.")}
   catch(err){$("nameMsg").textContent="Couldn't save that. Try again."}});
 $("signOut").addEventListener("click",async()=>{await sbc?.auth.signOut();close();toast("Signed out.")});
-function openAcct(){if(!me){openAuth("join");return}$("acctP").innerHTML=`${esc(session.user.email)}${me.is_admin?' <span class="adm">Superadmin</span>':""}`;$("nameIn").value=me.display_name;$("nameMsg").textContent="";open($("acctDlg"),"nameIn")}
+function openAcct(m){if(!me){openAuth(m||"join");return}$("acctP").innerHTML=`${esc(session.user.email)}${me.is_admin?' <span class="adm">Superadmin</span>':""}`;$("nameIn").value=me.display_name;$("nameMsg").textContent="";open($("acctDlg"),"nameIn")}
 
 function resetEyes(){document.querySelectorAll("[data-eye]").forEach(b=>{b.previousElementSibling.type="password";b.textContent="Show";b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","Show password")})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-eye]");if(!b)return;const i=b.previousElementSibling,show=i.type==="password";
@@ -828,7 +828,7 @@ function openEdit(id){const ev=events.find(e=>e.id===id);if(!ev)return;editing=i
 document.addEventListener("click",async e=>{
   const t=e.target.closest("[data-share],[data-host],[data-close],[data-in],[data-out],[data-edit],[data-del],[data-kick],[data-f],[data-acct]");if(!t)return;
   if(t.matches("[data-share]")){share(t.dataset.share);return}
-  if(t.matches("[data-acct]")){openAcct();return}
+  if(t.matches("[data-acct]")){openAcct(t.id==="acctBtn"?"signin":"join");return}
   if(t.matches("[data-host]")){const k=t.dataset.kind;requireMember(()=>openHost(k),"Membership is free. Join to post a meetup.");return}
   if(t.matches("[data-close]")){close();return}
   if(t.matches("[data-f]")){setFilter(t.dataset.f);return}
