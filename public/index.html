@@ -373,7 +373,7 @@ nav .links+.acct{margin-left:0}
     <h1 class="cond"><span class="ln"><span>Dads need</span></span><span class="ln"><span>friends too.</span></span></h1>
     <div class="row">
       <div>
-        <p>Poker nights, dawn fishing, the climbing wall, mountain bike trails, a paddle through the mangroves, a night under the stars, a Lightning game, a cigar and a cold one. Meetups hosted by local dads, for local dads.</p>
+        <p>Poker nights, dawn fishing, the climbing wall, mountain bike trails, a paddle through the mangroves, a night under the stars, a Lightning game, a cars and coffee, a cigar and a cold one. Meetups hosted by local dads, for local dads.</p>
         <div class="ctas">
           <button class="btn btn-blaze mag" data-host><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="roll"><span data-t="Host a meetup">Host a meetup</span></span></button>
           <a class="btn btn-line" href="#calendar"><span class="roll"><span data-t="See what's on">See what's on</span></span></a>
@@ -505,6 +505,7 @@ const KINDS={
   drinks:  {n:"Cigars and drinks",c:"#3e2a1c",p:"1637248990333-e66e027538f4",d:"A cigar, a cold one, and conversation."},
   camping: {n:"Camping",       c:"#2e3a24",p:"1631635589499-afd87d52bf64",d:"Overnights at Hillsborough River, Fort De Soto and Alafia. Tents, hammocks, a fire and the stars."},
   sports:  {n:"Sporting events",c:"#1f3048",p:"1563299796-b729d0af54a5",d:"Lightning, Bucs and Rays games, college ball, or the big game at a bar together."},
+  cars:    {n:"Car meets",     c:"#2a2d33",p:"1588287960086-c4a332155b15",d:"Cars and coffee, car shows, track days and drift nights. Bring the project car or just come look."},
   cookout: {n:"Cookout",       c:"#4a2a1a",p:"1534177616072-ef7dc120449d",d:"Grills, smokers and too much food."},
   other:   {n:"Hangout",       c:"#2a2a2a",p:"1545427635-67b6df49ef47",d:"Bonfires, trivia, whatever's next."}
 };
@@ -596,7 +597,7 @@ $("acc").innerHTML=Object.entries(KINDS).map(([k,v],i)=>`<button class="panel${i
   `<button class="panel make" data-host data-kind="other" aria-label="Create your own event">
   <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
   <span class="vt">Create your own</span>
-  <span class="lab"><b>Create your own</b><span>Got something that isn't on the list? Post it. Disc golf, a car meet, a trivia night, a boat day. If you're into it, someone else is too.</span><em>Host a meetup</em></span></button>`;
+  <span class="lab"><b>Create your own</b><span>Got something that isn't on the list? Post it. Disc golf, pickleball, a trivia night, a boat day. If you're into it, someone else is too.</span><em>Host a meetup</em></span></button>`;
 const panels=[...document.querySelectorAll(".panel")];
 const openPanel=p=>{panels.forEach(x=>x.classList.toggle("open",x===p))};
 panels.forEach(p=>{
