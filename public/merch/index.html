@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shop · Tampa Dads Meetups</title>
-<meta name="description" content="Drop 01 from Tampa Dads Meetups: stitched hats, tees, a zip-up and a polo. Made when you order.">
+<title>Shop · Tampa Dads Meetup</title>
+<meta name="description" content="Drop 01 from Tampa Dads Meetup: tees, hats, a polo and a zip-up. Made when you order, sold through our Fourthwall shop.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/logo-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.fourthwall.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
 /* Direction: the main site's own system. White and stone ground, charcoal ink, one blaze-orange
    accent like a safety tag. The products carry the colour. No teal.
    Effects (named): curved wipe, split-flap, holographic card, magnetic button, text roll, ribbon,
    segmented control + FLIP filter, hover image reveal, chips with blur swap, stacking cards,
-   scroll text reveal, bottom sheet, stepper, rolling numbers, toast, accordion, reveal footer.
+   scroll text reveal, toast, accordion, reveal footer. Products mirror the Fourthwall shop.
    Motion: ease-out in and out, 150-450ms, press scales to .97, no hover effects on touch. */
 :root{
   --white:#fff;--stone:#eeece6;--sand:#e4ded2;--ink:#15191c;--ink2:#3b4246;--mute:#5c6468;--line:#dcd9d1;
@@ -84,9 +85,9 @@ nav .btn{min-height:46px;padding:0 22px;font-size:15px;background:var(--ink);box
 .trust svg{width:18px;height:18px;color:var(--blaze)}
 .stage{position:relative;aspect-ratio:1/1.02;clip-path:ellipse(0% 0% at 70% 60%);animation:wipe 1.3s var(--out) .15s forwards}
 @keyframes wipe{to{clip-path:ellipse(100% 100% at 50% 50%)}}
-.holo{position:absolute;inset:4% 6% 6%;border-radius:34px;background:var(--white);transform-style:preserve-3d;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--out);box-shadow:0 40px 80px -30px rgba(21,25,28,.45)}
+.holo{position:absolute;inset:4% 10% 6%;border-radius:34px;overflow:hidden;background:#0e0e0e;transform-style:preserve-3d;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--out);box-shadow:0 40px 80px -30px rgba(21,25,28,.45)}
 .holo.live{transition:transform .08s linear}
-.holo img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;transform:translateZ(40px)}
+.holo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateZ(40px)}
 .holo::after{content:"";position:absolute;inset:0;transform:translateZ(41px);border-radius:inherit;pointer-events:none;mix-blend-mode:soft-light;opacity:var(--ho,0);transition:opacity .4s;
   background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.9),transparent 45%),
   linear-gradient(115deg,transparent 20%,rgba(240,90,26,.35) 38%,rgba(255,226,170,.4) 48%,rgba(255,255,255,.3) 58%,transparent 75%);background-size:100% 100%,220% 220%;background-position:0 0,var(--bx,50%) 50%}
@@ -119,22 +120,24 @@ section{padding:clamp(56px,8vw,110px) 0}
 .card{background:var(--stone);border-radius:24px;padding:12px 12px 16px;display:flex;flex-direction:column;position:relative;opacity:0;transform:translateY(24px);transition:opacity .6s var(--out),transform .6s var(--out)}
 .card.in{opacity:1;transform:none}
 .card[hidden]{display:none}
-.shot{position:relative;aspect-ratio:1/1.05;border-radius:16px;overflow:hidden;cursor:pointer;background:var(--white)}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6%;transition:opacity .35s var(--ease),filter .35s var(--ease),transform .6s var(--out)}
+.shot{position:relative;display:block;aspect-ratio:3/4;border-radius:16px;overflow:hidden;cursor:pointer;background:#0e0e0e}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s var(--ease),filter .35s var(--ease),transform .6s var(--out)}
 .shot .alt{clip-path:circle(0% at var(--cx,50%) var(--cy,50%));transition:clip-path .6s var(--out)}
 @media(hover:hover){.shot:hover .alt{clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}.shot:hover img{transform:scale(1.03)}}
 .shot img.swap{opacity:0;filter:blur(8px)}
 .badge{position:absolute;left:10px;top:10px;z-index:2;background:var(--ink);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:5px 10px}
 .badge.hot{background:var(--blaze);color:var(--ink)}
 .card h3{font-size:clamp(22px,2vw,28px);margin:14px 4px 2px}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 4px 12px;color:var(--mute);font-size:14px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 4px 4px;color:var(--mute);font-size:14px}
+.fine{margin:0 4px 12px;color:var(--mute);font-size:13px;line-height:1.4}
+.more{font-size:13px;color:var(--mute);align-self:center;margin-left:2px}
 .meta b{color:var(--ink);font-size:17px}
 .chips{display:flex;gap:6px;margin:0 4px 14px;flex-wrap:wrap}
 .chip{position:relative;width:30px;height:30px;border-radius:50%;border:0;padding:0;background:none;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .2s}
 .chip i{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
 .chip[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
 .chip::before{content:"";position:absolute;width:44px;height:44px}
-.add{margin-top:auto;border:0;border-radius:999px;min-height:48px;font-weight:750;background:var(--white);box-shadow:inset 0 0 0 2px var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s var(--ease),background .2s,color .2s}
+.add{margin-top:auto;border:0;border-radius:999px;min-height:48px;font-weight:750;background:var(--white);box-shadow:inset 0 0 0 2px var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink);transition:transform .18s var(--ease),background .2s,color .2s}
 .add:active{transform:scale(.97)}
 @media(hover:hover){.add:hover{background:var(--ink);color:#fff}}
 
@@ -150,7 +153,8 @@ section{padding:clamp(56px,8vw,110px) 0}
 .sc h3{font-size:clamp(44px,5.6vw,84px);margin:14px 0}
 .sc p{font-size:18px;max-width:420px;margin:0;opacity:.88}
 .sc .art{position:relative}
-.sc .art img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain}
+.sc .art{background:#0e0e0e}
+.sc .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){.sc{grid-template-columns:minmax(0,1fr);min-height:0}.sc .art{height:190px;order:-1}}
 
 /* scroll text reveal */
@@ -197,36 +201,6 @@ footer a{text-decoration:none}
 .buybar small{display:block;color:rgba(255,255,255,.65);font-size:13px}
 .buybar .btn{min-height:48px;padding:0 24px;font-size:19px}
 
-/* bottom sheet */
-.scrim{position:fixed;inset:0;z-index:40;background:rgba(21,25,28,.5);opacity:0;pointer-events:none;transition:opacity .3s}
-.scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;z-index:41;left:0;right:0;bottom:0;max-height:92svh;overflow:auto;background:var(--white);border-radius:28px 28px 0 0;padding:10px 22px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .45s var(--out);overscroll-behavior:contain}
-.sheet.on{transform:none}
-.grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:4px auto 14px}
-.sheet .top{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}
-.sheet .top .im{background:var(--stone);border-radius:18px;aspect-ratio:1}
-.sheet .top img{width:100%;height:100%;object-fit:contain;padding:8%;transition:opacity .3s,filter .3s}
-.sheet h3{font-size:34px;margin:0 0 6px}
-.sheet .top>div:last-child{padding-right:48px}
-.sheet .desc{margin:0;color:var(--mute);font-size:15px}
-.lab{font-weight:700;font-size:14px;margin:20px 0 8px;display:flex;justify-content:space-between}
-.lab span{color:var(--mute);font-weight:500}
-.sizes{display:flex;flex-wrap:wrap;gap:8px}
-.sizes button{min-width:56px;min-height:46px;border-radius:14px;border:0;background:var(--stone);font-weight:700;transition:background .2s,color .2s,transform .18s var(--ease)}
-.sizes button:active{transform:scale(.97)}
-.sizes button[aria-pressed=true]{background:var(--ink);color:#fff}
-.buyrow{display:flex;gap:12px;align-items:center;margin-top:22px}
-.step{display:flex;align-items:center;background:var(--stone);border-radius:999px;height:58px}
-.step button{width:48px;height:58px;border:0;background:none;font-size:22px;font-weight:700}
-.step output{min-width:22px;text-align:center;font-weight:800}
-.buyrow .btn{flex:1}
-.buyrow .btn[aria-disabled=true]{background:var(--ink2);box-shadow:none}
-.num{display:inline-flex;overflow:hidden;height:1.2em;line-height:1.2em;vertical-align:bottom}
-.num .d{display:flex;flex-direction:column;transition:transform .5s var(--out)}
-.assure{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mute)}
-@media(min-width:760px){.sheet{left:auto;top:0;width:460px;max-height:none;border-radius:28px 0 0 28px;padding:28px;transform:translateX(105%)}.grab{display:none}.sheet .top{grid-template-columns:minmax(0,1fr)}.sheet .top .im{aspect-ratio:1/1}}
-.x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--stone);font-size:22px;line-height:1}
-
 /* toast */
 .toast{position:fixed;left:50%;top:calc(84px + env(safe-area-inset-top));z-index:60;transform:translate(-50%,-30px) scale(.96);opacity:0;background:var(--ink);color:#fff;border-radius:16px;padding:12px 18px;font-size:15px;max-width:min(92vw,440px);box-shadow:0 18px 40px -16px rgba(0,0,0,.5);transition:transform .4s var(--out),opacity .3s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -237,7 +211,7 @@ footer a{text-decoration:none}
 </head>
 <body>
 <nav id="nav"><div class="wrap">
-  <a class="logo cond" href="./" aria-label="Tampa Dads shop, top"><img src="img/logo-icon.svg" alt="">Tampa Dads</a>
+  <a class="logo cond" href="./" aria-label="Tampa Dads Meetup shop, top"><img src="img/logo-icon.svg" alt="">Tampa Dads</a>
   <div class="links">
     <a href="#drop"><span class="roll"><span data-t="The drop">The drop</span></span></a>
     <a href="#why"><span class="roll"><span data-t="Why it's good">Why it's good</span></span></a>
@@ -253,20 +227,20 @@ footer a{text-decoration:none}
     <div>
       <div class="flap" id="flap" role="img" aria-label="Drop 01"></div>
       <h1 class="cond"><span class="ln"><span>Gear for</span></span><span class="ln"><span>dads who</span></span><span class="ln"><span><em>show up.</em></span></span></h1>
-      <p class="lede">Stitched hats, tees, a polo and a zip-up for cold mornings on the water. Made when you order, for the dads of Tampa Dads Meetups.</p>
+      <p class="lede">Tees with the line on the back, logo hats, a polo and a zip-up for cold mornings on the water. Made when you order, for the dads of Tampa Dads Meetup.</p>
       <div class="cta">
         <a class="btn btn-blaze mag" href="#drop"><span class="roll"><span data-t="Shop the drop">Shop the drop</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="txt" href="#hats">See the hats</a>
       </div>
       <ul class="trust">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Embroidered hats</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Sizes XS to 5XL</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Made to order</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Misprints replaced free</li>
       </ul>
     </div>
     <div class="stage">
-      <div class="price-tag"><small>Hats from</small><b>$30</b></div>
-      <div class="holo" id="holo"><img src="img/hat-trucker-logo_front-black.webp" alt="Black Tampa Dads trucker hat with the patch logo stitched beside the name" fetchpriority="high"></div>
+      <div class="price-tag"><small>Tees from</small><b>$23</b></div>
+      <div class="holo" id="holo"><img src="https://cdn.fourthwall.com/customizations/sh_f8a5a552-5358-4cde-a4c0-36ff6dc524bf/c5c58935-54fb-48b3-a4b0-a26e4b62d8aa.webp" alt="Back of the black Dads Need Friends Too tee" fetchpriority="high"></div>
     </div>
   </div>
 </header>
@@ -276,7 +250,7 @@ footer a{text-decoration:none}
 <section id="drop">
   <div class="wrap">
     <div class="sh">
-      <div><h2 class="cond">Drop 01</h2><p>Eight pieces. Tap a color to see it, then pick yours.</p></div>
+      <div><h2 class="cond">Drop 01</h2><p>Nine pieces. Tap a color to see it, then pick your size on our Fourthwall shop.</p></div>
       <div class="seg" role="group" aria-label="Filter" id="seg">
         <span class="pill"></span>
         <button type="button" data-f="all" aria-pressed="true">All</button>
@@ -293,9 +267,9 @@ footer a{text-decoration:none}
   <div class="wrap">
     <div class="sh"><h2 class="cond">Why it's good</h2></div>
     <div class="stack" id="stack">
-      <article class="sc" style="--i:0"><div class="txt"><span class="n">01 / The hats</span><h3 class="cond">Stitched, not stuck on.</h3><p>The patch logo is embroidered into every hat, not printed on.</p></div><div class="art"><img src="img/hat-baseball_front.webp" alt="Black baseball cap with stitched logo" loading="lazy"></div></article>
-      <article class="sc" style="--i:1"><div class="txt"><span class="n">02 / The making</span><h3 class="cond">Made when you order.</h3><p>Nothing sits in a warehouse. Each piece is made for you, then shipped to your door. A misprint or damage is replaced free within 30 days.</p></div><div class="art"><img src="img/tee-friends_sand.webp" alt="Sand Dads Need Friends Too tee" loading="lazy"></div></article>
-      <article class="sc" style="--i:2"><div class="txt"><span class="n">03 / The point</span><h3 class="cond">Wear it to the next one.</h3><p>Someone at the boat ramp asks about your hat. Now you know a guy. That's the whole idea.</p></div><div class="art"><img src="img/zip_back.webp" alt="Charcoal zip-up with Come Home A Better Dad on the back" loading="lazy"></div></article>
+      <article class="sc" style="--i:0"><div class="txt"><span class="n">01 / The logo</span><h3 class="cond">Small up front.</h3><p>Every piece wears the sunset patch on the chest or the front. The tees and the zip-up save the big line for the back.</p></div><div class="art"><img src="https://cdn.fourthwall.com/customizations/sh_f8a5a552-5358-4cde-a4c0-36ff6dc524bf/f190425a-f07f-4f9c-b73f-5068a76ee535.webp" alt="Black baseball cap with the patch logo" loading="lazy"></div></article>
+      <article class="sc" style="--i:1"><div class="txt"><span class="n">02 / The making</span><h3 class="cond">Made when you order.</h3><p>Nothing sits in a warehouse. Each piece is made for you, then shipped to your door. A misprint or damage is replaced free within 30 days.</p></div><div class="art"><img src="https://cdn.fourthwall.com/customizations/sh_f8a5a552-5358-4cde-a4c0-36ff6dc524bf/e17879e1-2a2a-47c9-97d6-38d59d27b780.webp" alt="Back of the Heather Dust Dads Need Friends Too tee" loading="lazy"></div></article>
+      <article class="sc" style="--i:2"><div class="txt"><span class="n">03 / The point</span><h3 class="cond">Wear it to the next one.</h3><p>Someone at the boat ramp asks about your hat. Now you know a guy. That's the whole idea.</p></div><div class="art"><img src="https://cdn.fourthwall.com/customizations/sh_f8a5a552-5358-4cde-a4c0-36ff6dc524bf/ed681b16-d96a-4ea8-9785-07fed0d2a5b9.webp" alt="Back of the charcoal zip-up: Come Home A Better Dad" loading="lazy"></div></article>
     </div>
   </div>
 </section>
@@ -309,10 +283,10 @@ footer a{text-decoration:none}
     <div class="sh" style="display:block"><h2 class="cond">Good to know</h2><p>Straight answers before you buy.</p></div>
     <div>
       <details><summary>How long does it take to arrive?<i></i></summary><div class="a"><p>Each piece is made when you order, so plan on about 5 to 12 business days to your door. You'll see the exact shipping cost at checkout.</p></div></details>
-      <details><summary>What if it shows up wrong?<i></i></summary><div class="a"><p>If it's misprinted or damaged, it gets replaced free within 30 days. Because everything is made to order, there are no returns for a change of mind, so check the size chart at checkout first.</p></div></details>
-      <details><summary>How do the hats fit?<i></i></summary><div class="a"><p>All three hats adjust in the back, so one size fits most. The trucker and baseball cap are structured snapbacks; the dad hat is soft and unstructured.</p></div></details>
-      <details><summary>How do the shirts fit?<i></i></summary><div class="a"><p>Every shirt has a size chart at checkout. If you're between sizes and like room, go up one.</p></div></details>
-      <details><summary>Who's behind this?<i></i></summary><div class="a"><p>Tampa Dads Meetups, the free site where local dads host and join meetups: poker, paddles, trail rides, game nights. The shop is run with Fourthwall, which handles checkout, shipping and support.</p></div></details>
+      <details><summary>What if it shows up wrong?<i></i></summary><div class="a"><p>If it's misprinted or damaged, it gets replaced free within 30 days. Because everything is made to order, there are no returns for a change of mind, so check the size chart first.</p></div></details>
+      <details><summary>How do the hats fit?<i></i></summary><div class="a"><p>All three hats adjust in the back, so one size fits most. The trucker has a mesh back, the baseball cap is a structured snapback, and the dad hat is soft and unstructured.</p></div></details>
+      <details><summary>How do the shirts fit?<i></i></summary><div class="a"><p>Tees run XS to 5XL (Heather Dust and Natural stop at 4XL), the polo S to 5XL and the zip-up S to 2XL. Each product page has a size chart. Bigger sizes cost a few dollars more.</p></div></details>
+      <details><summary>Who's behind this?<i></i></summary><div class="a"><p>Tampa Dads Meetup, the free site where local dads host and join meetups: poker, paddles, trail rides, game nights. The shop runs on Fourthwall, which handles checkout, printing, shipping and support.</p></div></details>
     </div>
   </div>
 </section>
@@ -332,53 +306,43 @@ footer a{text-decoration:none}
   <div class="row"><span>Built by Tampa dads.</span><a href="/">Back to meetups</a><span id="pv">Preview. The shop isn't open yet.</span></div>
 </div></footer>
 
-<div class="buybar" id="buybar" inert><div><b>Drop 01</b><small>8 pieces, from $28</small></div><a class="btn btn-blaze" href="#drop">Shop</a></div>
+<div class="buybar" id="buybar" inert><div><b>Drop 01</b><small>9 pieces, from $23</small></div><a class="btn btn-blaze" href="#drop">Shop</a></div>
 
-<div class="scrim" id="scrim"></div>
-<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName" inert>
-  <div class="grab"></div>
-  <button class="x" type="button" id="shX" aria-label="Close">&times;</button>
-  <div class="top"><div class="im"><img id="shImg" alt=""></div><div><h3 class="cond" id="shName"></h3><p class="desc" id="shDesc"></p></div></div>
-  <div class="lab">Color <span id="shColor"></span></div>
-  <div class="chips" id="shChips" style="margin:0"></div>
-  <div class="lab">Size <span id="shSizeNote"></span></div>
-  <div class="sizes" id="shSizes" role="group" aria-label="Size"></div>
-  <div class="buyrow">
-    <div class="step"><button type="button" id="qMinus" aria-label="One fewer">&minus;</button><output id="qty">1</output><button type="button" id="qPlus" aria-label="One more">+</button></div>
-    <button class="btn btn-blaze" type="button" id="buy">Buy now &middot; <span id="total"></span></button>
-  </div>
-  <ul class="assure"><li>Secure checkout</li><li>Shipping shown at checkout</li><li>Misprints replaced free</li></ul>
-</aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (()=>{
-/* Paste the Fourthwall product links here once the store is open; empty means preview mode. */
-const SHOP = {};
+/* Mirrors the Fourthwall shop (tampa-dads-shop.fourthwall.com): same 9 products, names, colors and prices.
+   Photos are Fourthwall's own mockups. Set OPEN to true once the shop is live. */
+const OPEN = false;
+const STORE = "https://tampa-dads-shop.fourthwall.com/products/";
+const CDN = "https://cdn.fourthwall.com/customizations/sh_f8a5a552-5358-4cde-a4c0-36ff6dc524bf/";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const touch=!matchMedia("(hover:hover)").matches, calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const TEE=["S","M","L","XL","2XL","3XL"], HAT=["One size"];
+/* c: [color, swatch, main photo, hover photo]; a color with no photo of its own is listed in "also" */
 const P=[
- {id:"friends",cat:"tee",name:"Dads Need Friends Too tee",price:28,badge:"The headline",hot:1,desc:"The site's line, big on the chest.",sizes:TEE,
-  c:[["Black","#15191c","tee-friends_black"],["Sand","#d9d2c3","tee-friends_sand"],["Stone","#eeece6","tee-friends_front-stone"]]},
- {id:"trucker",cat:"hat",name:"Patch logo trucker",price:32,badge:"Stitched",desc:"Patch logo and name stitched side by side. Mesh back, snap to fit.",sizes:HAT,
-  c:[["Black","#15191c","hat-trucker-logo_front-black"],["Sand","#d9d2c3","hat-trucker-logo_sand"]]},
- {id:"making",cat:"tee",name:"Out Here Making Dad Friends tee",price:28,desc:"A little cocky, a lot true.",sizes:TEE,
-  c:[["Black","#15191c","tee-making_front"],["Sand","#d9d2c3","tee-making_sand"],["Stone","#eeece6","tee-making_front-stone"]]},
- {id:"cap",cat:"hat",name:"Patch logo baseball cap",price:32,badge:"Stitched",desc:"Same logo on a structured, higher-crown snapback.",sizes:HAT,
-  c:[["Black","#15191c","hat-baseball_front"],["Sand","#d9d2c3","hat-baseball_sand"]]},
- {id:"zip",cat:"layer",name:"Come Home a Better Dad zip-up",price:60,badge:"Back print",desc:"Logo on the chest, the line across the back. For cold mornings on the water.",sizes:TEE,
-  c:[["Charcoal","#2b2f33","zip_back","zip_front"]]},
- {id:"patch",cat:"tee",name:"Patch logo tee",price:28,desc:"The square sunset patch, big on the chest.",sizes:TEE,
-  c:[["Black","#15191c","tee-badge_black"],["Stone","#eeece6","tee-badge_stone"]]},
- {id:"dad",cat:"hat",name:"Patch logo dad hat",price:30,desc:"The soft, unstructured version of the logo hat.",sizes:HAT,
-  c:[["Black","#15191c","hat-dad_front"],["Khaki","#d9d2c3","hat-dad_front-stone"]]},
- {id:"polo",cat:"tee",name:"Patch logo polo",price:40,desc:"Clean chest logo. Golf, a nice dinner, the kid's recital.",sizes:TEE,
-  c:[["Black","#15191c","polo_black"],["Stone","#eeece6","polo_front-stone"]]}
+ {slug:"dads-need-friends-too-tee",cat:"tee",name:"Dads Need Friends Too tee",price:30,top:38,sizes:"XS to 5XL",badge:"The headline",hot:1,
+  c:[["Black","#151515","c5c58935-54fb-48b3-a4b0-a26e4b62d8aa","02851ea5-98be-49d0-a808-b5aa4e37fc80"],["Heather Dust","#e2d8d0","e17879e1-2a2a-47c9-97d6-38d59d27b780","1c634d5f-fe19-4e93-ab9e-18e15ffcd44f"]],also:["Natural"]},
+ {slug:"out-here-making-dad-friends-tee",cat:"tee",name:"Out Here Making Dad Friends tee",price:30,top:38,sizes:"XS to 5XL",badge:"Back print",
+  c:[["Black","#151515","1703552a-e447-4a16-a09f-26b75fbe5330","2a65a39d-ef46-4647-9ba8-65c12efbe1a9"],["Heather Dust","#e2d8d0","4363e733-1a74-43af-a551-6ebdeca7d202","70eb5765-5350-4007-bacd-1c1c1e97f1df"]],also:["Natural"]},
+ {slug:"patch-logo-tee",cat:"tee",name:"Patch logo tee",price:30,top:38,sizes:"XS to 5XL",badge:"Back print",
+  c:[["Black","#151515","25259bfd-7b41-4556-8e61-ce2d77c215a8","6f42e5ea-3bd9-4081-9b39-87c67a5edc22"]],also:["Natural"]},
+ {slug:"basic-logo-tee",cat:"tee",name:"Basic logo tee",price:23,top:32,sizes:"XS to 5XL",badge:"Lowest price",
+  c:[["Black","#151515","b1d9664b-dcbc-4aa2-95ea-79dd3ee66969"]],also:["Natural","Heather Dust"]},
+ {slug:"patch-logo-trucker",cat:"hat",name:"Patch logo trucker",price:27,sizes:"One size, snap back",
+  c:[["Black","#24292f","eb6c2a29-2816-48e5-b8d8-162d90ff06d9","b5e7f900-bfa9-491d-b450-c21cb725d4d6"]]},
+ {slug:"patch-logo-baseball-cap",cat:"hat",name:"Patch logo baseball cap",price:25,sizes:"One size, snap back",
+  c:[["Black","#070707","f190425a-f07f-4f9c-b73f-5068a76ee535","ecc27753-4f98-4a4a-9444-0eedf3a69f00"]]},
+ {slug:"patch-logo-dad-hat",cat:"hat",name:"Patch logo dad hat",price:25,sizes:"One size, adjustable",
+  c:[["Black","#070707","6aea8300-d486-46de-b4e5-77cbb9803684","6d381a2c-f454-49ca-8cf0-3075faa8430b"],["Khaki","#fdddb2","a78bbcd8-e0e9-48f3-a7d2-ddc5d3f6982d","c9bf9691-8274-4fd1-93c3-e02d2bfbffd7"]]},
+ {slug:"patch-logo-polo",cat:"tee",name:"Patch logo polo",price:32,top:40,sizes:"S to 5XL",
+  c:[["Black","#0e0c0c","aeb5ac0f-6b6e-46d6-923d-ca92f4c07980","7a8bdedc-a44a-4493-8278-3c58da77a8df"],["Stone","#e9c899","5e082278-8518-4e5d-a34d-b19af1773dc1","cc09177b-049c-48e1-b6f3-33cf9471d3ad"]]},
+ {slug:"come-home-a-better-dad-zip-up",cat:"layer",name:"Come Home a Better Dad zip-up",price:55,top:57,sizes:"S to 2XL",badge:"Back print",
+  c:[["Charcoal Heather","#1c1f26","ed681b16-d96a-4ea8-9785-07fed0d2a5b9","6ede1cbe-d979-4618-b4fd-1203d0eb2c49"]]}
 ];
-const img=f=>`img/${f}.webp`;
-const altOf=(p,k)=>p.c[k][3]||(p.c[(k+1)%p.c.length]||p.c[k])[2];
+const img=f=>CDN+f+".webp";
+
 
 /* split-flap: DROP 01 */
 const word="DROP 01", CH="ABCDEFGHIJKLMNOPRSTUVWXYZ0123456789";
@@ -386,7 +350,7 @@ $("#flap").innerHTML=[...word].map(ch=>ch===" "?'<span class="gap"></span>':`<sp
 if(!calm)$$("#flap span:not(.gap)").forEach((el,i)=>{const fin=el.textContent;let n=0;const t=setInterval(()=>{el.textContent=CH[Math.random()*CH.length|0];if(++n>8+i*3){clearInterval(t);el.textContent=fin}},55)});
 
 /* ribbon */
-const sayings=["Dads need friends too","Out here making dad friends","Come home a better dad","Tampa Dads Meetups"];
+const sayings=["Dads need friends too","Out here making dad friends","Come home a better dad","Tampa Dads Meetup"];
 const once=sayings.map(s=>`<span class="cond">${esc(s)}</span>`).join("");
 $("#track").innerHTML=once+once;
 
@@ -406,26 +370,31 @@ if(!touch&&!calm)$$(".mag").forEach(b=>{
   b.addEventListener("pointerleave",()=>{b.style.removeProperty("--tx");b.style.removeProperty("--ty")});
 });
 
-/* product cards */
+/* product cards: each links to its Fourthwall product page, where size and checkout happen */
+const colorsOf=p=>[...p.c.map(c=>c[0]),...(p.also||[])];
 const chipsHTML=(p,sel)=>p.c.map((c,k)=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${k===sel}" aria-label="${esc(c[0])}" title="${esc(c[0])}"><i style="--c:${esc(c[1])}"></i></button>`).join("");
-$("#grid").innerHTML=P.map(p=>`
-<article class="card" data-id="${p.id}" data-cat="${p.cat}">
+$("#grid").innerHTML=P.map(p=>{const n=colorsOf(p).length,url=STORE+p.slug;return `
+<article class="card" data-slug="${p.slug}" data-cat="${p.cat}">
   ${p.badge?`<span class="badge${p.hot?" hot":""}">${esc(p.badge)}</span>`:""}
-  <div class="shot" data-open><img class="main" src="${img(p.c[0][2])}" alt="${esc(p.name)} in ${esc(p.c[0][0])}" loading="lazy"><img class="alt" src="${img(altOf(p,0))}" alt="" loading="lazy"></div>
+  <a class="shot" href="${url}" tabindex="-1" aria-hidden="true"><img class="main" src="${img(p.c[0][2])}" alt="" loading="lazy">${p.c[0][3]?`<img class="alt" src="${img(p.c[0][3])}" alt="" loading="lazy">`:""}</a>
   <h3 class="cond">${esc(p.name)}</h3>
-  <div class="meta"><span class="cn">${esc(p.c[0][0])}${p.c.length>1?` · ${p.c.length} colors`:""}</span><b>$${p.price}</b></div>
-  ${p.c.length>1?`<div class="chips" role="group" aria-label="Color">${chipsHTML(p,0)}</div>`:""}
-  <button type="button" class="add" data-open>${p.sizes.length>1?"Choose size":"Choose color"}</button>
-</article>`).join("");
-const sel={};P.forEach(p=>sel[p.id]=0);
-const swap=(im,src,alt)=>{if(calm){im.src=src;if(alt!=null)im.alt=alt;return}im.classList.add("swap");setTimeout(()=>{im.src=src;if(alt!=null)im.alt=alt;im.onload=()=>im.classList.remove("swap");setTimeout(()=>im.classList.remove("swap"),300)},160)};
+  <div class="meta"><span class="cn">${esc(p.c[0][0])}${n>1?` · ${n} colors`:""}</span><b>$${p.price}</b></div>
+  <p class="fine">${esc(p.sizes)}${p.top?`. Bigger sizes up to $${p.top}`:""}</p>
+  ${n>1?`<div class="chips" role="group" aria-label="Color">${chipsHTML(p,0)}${p.also?`<span class="more">+ ${esc(p.also.join(", "))}</span>`:""}</div>`:""}
+  <a class="add" href="${url}">Choose size on Fourthwall<span class="sr">: ${esc(p.name)}</span></a>
+</article>`}).join("");
+const swap=(im,src)=>{if(calm){im.src=src;return}im.classList.add("swap");setTimeout(()=>{im.src=src;im.onload=()=>im.classList.remove("swap");setTimeout(()=>im.classList.remove("swap"),300)},160)};
 $("#grid").addEventListener("click",e=>{
-  const card=e.target.closest(".card");if(!card)return;const p=P.find(x=>x.id===card.dataset.id);
-  const ch=e.target.closest(".chip");
-  if(ch){const k=+ch.dataset.k;sel[p.id]=k;card.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===ch));
-    swap(card.querySelector(".main"),img(p.c[k][2]),`${p.name} in ${p.c[k][0]}`);card.querySelector(".alt").src=img(altOf(p,k));
-    card.querySelector(".cn").textContent=p.c[k][0]+(p.c.length>1?` · ${p.c.length} colors`:"");return}
-  if(e.target.closest("[data-open]"))openSheet(p);
+  const ch=e.target.closest(".chip");if(!ch)return;
+  const card=ch.closest(".card"),p=P.find(x=>x.slug===card.dataset.slug),k=+ch.dataset.k,n=colorsOf(p).length;
+  card.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===ch));
+  swap(card.querySelector(".main"),img(p.c[k][2]));const alt=card.querySelector(".alt");if(alt&&p.c[k][3])alt.src=img(p.c[k][3]);
+  card.querySelector(".cn").textContent=p.c[k][0]+(n>1?` · ${n} colors`:"");
+});
+if(!OPEN)$("#grid").addEventListener("click",e=>{
+  if(!e.target.closest("a.shot,a.add"))return;e.preventDefault();
+  const p=P.find(x=>x.slug===e.target.closest(".card").dataset.slug);
+  toast(`<b>Preview.</b> ${esc(p.name)} opens on our Fourthwall shop once it's live.`);
 });
 $$(".shot").forEach(s=>s.addEventListener("pointermove",e=>{const r=s.getBoundingClientRect();s.style.setProperty("--cx",(e.clientX-r.left)+"px");s.style.setProperty("--cy",(e.clientY-r.top)+"px")}));
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.12});
@@ -449,39 +418,7 @@ seg.addEventListener("click",e=>{
 });
 $("#hats").removeAttribute("id");document.querySelector('a[href="#hats"]').addEventListener("click",e=>{e.preventDefault();seg.querySelector('[data-f=hat]').click();$("#drop").scrollIntoView({behavior:calm?"auto":"smooth"})});
 
-/* bottom sheet */
-let cur=null,qty=1,size=null,lastFocus=null;
-const sheet=$("#sheet"),scrim=$("#scrim");
-const digits=n=>[...n].map(()=>`<span class="num" aria-hidden="true"><span class="d">${[..."0123456789"].map(x=>`<span>${x}</span>`).join("")}</span></span>`).join("");
-const setTotal=()=>{const t=String(cur.price*qty),el=$("#total");
-  if(el.dataset.len!=t.length){el.innerHTML=`<span aria-hidden="true">$</span>${digits(t)}<span class="sr">$${t}</span>`;el.dataset.len=t.length;el.offsetWidth}
-  el.querySelectorAll(".d").forEach((d,i)=>d.style.transform=`translateY(-${t[i]*1.2}em)`);el.querySelector(".sr").textContent="$"+t};
-const setBuy=()=>{const b=$("#buy");b.setAttribute("aria-disabled",!size);b.firstChild.textContent=size?"Buy now \u00b7 ":"Pick a size \u00b7 "};
-function paintSheet(){const k=sel[cur.id],c=cur.c[k];
-  $("#shColor").textContent=c[0];$("#shChips").innerHTML=cur.c.length>1?chipsHTML(cur,k):`<span style="color:var(--mute)">${esc(c[0])}</span>`;
-}
-function openSheet(p){cur=p;qty=1;size=p.sizes.length===1?p.sizes[0]:null;lastFocus=document.activeElement;
-  const k=sel[p.id];$("#shImg").src=img(p.c[k][2]);$("#shImg").alt=`${p.name} in ${p.c[k][0]}`;
-  $("#shName").textContent=p.name;$("#shDesc").textContent=p.desc;paintSheet();
-  $("#shSizes").innerHTML=p.sizes.map(s=>`<button type="button" aria-pressed="${s===size}">${esc(s)}</button>`).join("");
-  $("#shSizeNote").textContent=p.sizes.length===1?"Adjustable":"Size chart at checkout";
-  $("#qty").textContent=1;$("#total").dataset.len="";setTotal();setBuy();
-  sheet.inert=false;$(".page").inert=true;bar.inert=true;bar.classList.remove("show");sheet.classList.add("on");scrim.classList.add("on");document.documentElement.style.overflow="hidden";setTimeout(()=>$("#shX").focus(),60)}
-function closeSheet(){sheet.classList.remove("on");scrim.classList.remove("on");sheet.inert=true;$(".page").inert=false;document.documentElement.style.overflow="";onScroll();lastFocus&&lastFocus.focus&&lastFocus.focus()}
-$("#shX").onclick=closeSheet;scrim.onclick=closeSheet;
-addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("on"))closeSheet()});
-$("#shChips").addEventListener("click",e=>{const ch=e.target.closest(".chip");if(!ch)return;const k=+ch.dataset.k;sel[cur.id]=k;$$("#shChips .chip").forEach(c=>c.setAttribute("aria-pressed",+c.dataset.k===k));$("#shColor").textContent=cur.c[k][0];swap($("#shImg"),img(cur.c[k][2]),`${cur.name} in ${cur.c[k][0]}`);
-  const card=$(`.card[data-id="${cur.id}"]`);card.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",+c.dataset.k===k));swap(card.querySelector(".main"),img(cur.c[k][2]),`${cur.name} in ${cur.c[k][0]}`);card.querySelector(".alt").src=img(altOf(cur,k));card.querySelector(".cn").textContent=cur.c[k][0]+` · ${cur.c.length} colors`});
-$("#shSizes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;size=b.textContent;$$("#shSizes button").forEach(x=>x.setAttribute("aria-pressed",x===b));setBuy()});
-$("#qMinus").onclick=()=>{qty=Math.max(1,qty-1);$("#qty").textContent=qty;setTotal()};
-$("#qPlus").onclick=()=>{qty=Math.min(9,qty+1);$("#qty").textContent=qty;setTotal()};
 let tt;const toast=h=>{const t=$("#toast");t.innerHTML=h;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),3200)};
-$("#buy").onclick=()=>{
-  if(!size){toast("Pick a size first.");if(!calm)$("#shSizes").animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:300});return}
-  const url=SHOP[cur.id];
-  if(url){location.href=url;return}
-  toast(`<b>Preview.</b> ${esc(cur.name)}, ${esc(cur.c[sel[cur.id]][0])}, ${esc(size)}. This button will open checkout once the shop is live.`);
-};
 
 /* stacking cards: earlier cards shrink as the next one arrives */
 const scs=$$(".sc");
@@ -501,11 +438,11 @@ const nav=$("#nav"),bar=$("#buybar"),hero=$(".hero"),drop=$("#drop"),foot=$("#fo
 const setFoot=()=>document.documentElement.style.setProperty("--footH",foot.offsetHeight+"px");
 const onScroll=()=>{nav.classList.toggle("solid",scrollY>20);
   const hb=hero.getBoundingClientRect().bottom, dr=drop.getBoundingClientRect();
-  bar.classList.toggle("show",hb<0&&!(dr.top<innerHeight*.6&&dr.bottom>innerHeight*.4)&&!sheet.classList.contains("on"));bar.inert=!bar.classList.contains("show");
+  bar.classList.toggle("show",hb<0&&!(dr.top<innerHeight*.6&&dr.bottom>innerHeight*.4));bar.inert=!bar.classList.contains("show");
   stackFx();sayFx()};
 let raf;addEventListener("scroll",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(onScroll)},{passive:true});
 addEventListener("resize",onScroll);new ResizeObserver(setFoot).observe(foot);setFoot();onScroll();
-if(Object.keys(SHOP).length)$("#pv").textContent="Checkout by Fourthwall.";
+if(OPEN)$("#pv").textContent="Checkout by Fourthwall.";
 })();
 </script>
 </body>
