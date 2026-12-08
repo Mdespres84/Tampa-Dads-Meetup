@@ -72,10 +72,10 @@ nav .btn{min-height:46px;padding:0 20px;font-size:15px}
 .short{display:none}
 
 /* preview strip */
-.demo{position:fixed;z-index:29;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:8px 8px 8px 16px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);white-space:nowrap;max-width:calc(100% - 24px)}
+.demo{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:6px 6px 6px 14px;font-size:13.5px;font-weight:600;margin-bottom:18px;max-width:100%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 .demo i{width:8px;height:8px;border-radius:50%;background:var(--blaze);flex:none}
 .demo span{overflow:hidden;text-overflow:ellipsis}
-.demo button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:13px}
+.demo button{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:13px}
 
 /* hero */
 .hero{position:relative;background:var(--ink);color:#fff;overflow:hidden}
@@ -83,7 +83,7 @@ nav .btn{min-height:46px;padding:0 20px;font-size:15px}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px);align-items:center;padding-top:clamp(116px,15vh,160px);padding-bottom:clamp(60px,9vh,100px)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:18px}
 .eyebrow svg{width:18px;height:18px;color:var(--blaze)}
-.hero h1{margin:0 0 22px;font-size:clamp(56px,8vw,124px)}
+.hero h1{margin:0 0 22px;font-size:clamp(56px,6.4vw,100px)}
 .hero h1 em{font-style:normal;color:var(--blaze)}
 .hero p{font-size:clamp(17px,1.6vw,20px);max-width:31em;margin:0 0 28px;color:rgba(255,255,255,.82)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
@@ -102,7 +102,7 @@ nav .btn{min-height:46px;padding:0 20px;font-size:15px}
 .streak svg{width:20px;height:20px}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:20px 0 16px}
 .week div{text-align:center;font-size:12px;color:var(--mute);font-weight:600}
-.week i{display:block;aspect-ratio:1;border-radius:10px;background:var(--stone);margin-bottom:5px;display:grid;place-items:center}
+.week i{display:block;aspect-ratio:1;max-height:48px;width:100%;border-radius:10px;background:var(--stone);margin-bottom:5px;display:grid;place-items:center}
 .week i.me{background:var(--ink)}
 .week i.both{background:var(--blaze)}
 .week i svg{width:16px;height:16px;color:#fff}
@@ -336,6 +336,7 @@ footer .row .sp{margin-left:auto}
 <header class="hero" id="top">
   <div class="wrap">
     <div>
+      <div class="demo" id="demo"><i></i><span>Preview with sample dads. Nothing is saved or sent.</span><button type="button" id="demoX" aria-label="Hide preview note">Got it</button></div><br>
       <div class="eyebrow"><svg><use href="#i-db"/></svg>Workout Buddies</div>
       <h1 class="cond">Find a dad<br>who trains<br><em>when you do.</em></h1>
       <p>Tell us where you train and when you're free. We match you with dads nearby on the same clock. Plan the workout, check in after, keep the streak alive. Miss a day and your buddy gets a nudge to come get you.</p>
@@ -408,7 +409,6 @@ footer .row .sp{margin-left:auto}
   <div class="row"><span>Built by Tampa dads. Free, forever.</span><a href="../index.html">Meetups</a><a href="/merch/">Merch</a><span data-social hidden></span><a class="sp" href="#" id="resetDemo">Reset this preview</a></div>
 </div></footer>
 
-<div class="demo" id="demo"><i></i><span>Preview with sample dads. Nothing is saved or sent.</span><button type="button" id="demoX" aria-label="Hide preview note">Got it</button></div>
 
 <div class="scrim" id="scrim"></div>
 <aside class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sheetT">
@@ -495,7 +495,7 @@ function renderMatches(){
   else if(S.filter==="time")list=list.filter(d=>d.slots.some(v=>S.me.slots.includes(v)));
   else if(S.filter.startsWith("t:"))list=list.filter(d=>d.types.includes(S.filter.slice(2)));
   list.sort((a,b)=>score(b).pct-score(a).pct);
-  const lock=S.joined?"":`<div class="lock"><div><b>You're seeing sample dads.</b><p>Answer 4 quick questions and these sort to your area, workouts and times. Members only, nothing public.</p></div><button class="btn btn-blaze" data-join>Set my times</button></div>`;
+  const lock=S.joined?"":`<div class="lock"><div><b>You're seeing sample dads.</b><p>Answer a few quick taps and these sort to your area, workouts and times. Members only, nothing public.</p></div><button class="btn btn-blaze" data-join>Set my times</button></div>`;
   $("grid").innerHTML=lock+(list.length?list.map(matchCard).join(""):`<div class="lock" style="background:#fff;color:var(--ink)"><div><b>No dads match that filter yet.</b><p style="color:var(--mute)">Try Best matches, or start a crew and let them find you.</p></div></div>`);
   $("crews").innerHTML=CREWS.map(c=>{const {pct,why}=score(c);const mine=S.crew===c.id;const full=c.members.length>=c.max;
     return `<article class="mcard crew">
@@ -549,6 +549,7 @@ function renderCrew(){
         </div>
       </div>
       <div class="week" style="margin-top:0">${days.map(d=>{const k=dkey(d);const m=S.checks.includes(k),t=theirs.includes(k);return `<div><i class="${m&&t?"both":m?"me":t?"me":""}" ${t&&!m?'style="background:#9aa2a6"':""}>${m||t?ico("ck"):""}</i>${d.toLocaleDateString("en-US",{weekday:"narrow"})}</div>`}).join("")}</div>
+      <p style="display:flex;gap:16px;flex-wrap:wrap;margin:-4px 0 18px;font-size:13px;color:var(--mute);font-weight:600"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--blaze);margin-right:6px"></i>Both went</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--ink);margin-right:6px"></i>You</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#9aa2a6;margin-right:6px"></i>${esc(first)}</span></p>
       <div class="next">
         <div class="when"><div class="date"><small>${pd.toLocaleDateString("en-US",{weekday:"short"})}</small><b>${pd.getDate()}</b></div><div><strong>${pd.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})} · ${esc(plan.what)}</strong><span>${esc(plan.where)} · ${esc(first)} is in</span></div></div>
         ${plan.note?`<span style="font-size:15px;color:rgba(255,255,255,.75)">${esc(plan.note)}</span>`:""}
@@ -659,7 +660,7 @@ document.addEventListener("click",e=>{
   if(t.matches("[data-next]")){
     if(JOIN[step].key==="pledge"){if(!$("pledge").checked){toast("Tick the public-place promise to finish.");return}draft.pledge=true;S.me=draft;S.joined=true;S.filter="best";closeSheet();render();toast("You're in. Here are your best matches.");setTimeout(()=>$("find").scrollIntoView({behavior:"smooth"}),300);return}
     step++;renderJoin();return}
-  if(t.dataset.req){if(!S.joined){openSheet("join");return}const d=DADS.find(x=>x.id===t.dataset.req);S.requested.push(d.id);render();toast(`Request sent to ${d.name}.`);
+  if(t.dataset.req){if(!S.joined){openSheet("join");return}const d=DADS.find(x=>x.id===t.dataset.req);S.requested.push(d.id);render();toast(`Request sent to ${d.name.split(" ")[0]}.`);
     setTimeout(()=>{if(!S.buddy){S.buddy=d.id;render();toast(`Preview: ${d.name.split(" ")[0]} said yes. You're buddies.`);setTimeout(()=>$("crew").scrollIntoView({behavior:"smooth"}),600)}},1800);return}
   if(t.dataset.crew){if(!S.joined){openSheet("join");return}const c=CREWS.find(x=>x.id===t.dataset.crew);t.disabled=true;t.textContent="Asked";toast(`Asked to join ${c.name}.`);
     setTimeout(()=>{S.crew=c.id;if(!S.buddy){}render();toast(`Preview: ${c.name} let you in.`);setTimeout(()=>$("crew").scrollIntoView({behavior:"smooth"}),600)},1800);return}
