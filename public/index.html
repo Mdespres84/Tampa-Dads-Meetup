@@ -456,7 +456,7 @@ nav .links+.acct{margin-left:0}
     <div class="sh"><h2 class="cond">How it works</h2></div>
     <div class="stack">
       <article class="sc" style="--i:0"><img src="https://images.unsplash.com/photo-1534177616072-ef7dc120449d?auto=format&fit=crop&w=1200&q=70" alt="A man grilling outdoors" loading="lazy"><div><span class="n">1</span><h3 class="cond">Someone hosts</h3><p>Any dad can post a meetup in 30 seconds. Poker at his place, a dawn paddle, a trail ride at Alafia, a game night online.</p></div></article>
-      <article class="sc" style="--i:1"><img src="https://images.unsplash.com/photo-1540634759006-203f597e1a34?auto=format&fit=crop&w=1200&q=70" alt="Four men sitting around a table" loading="lazy"><div><span class="n">2</span><h3 class="cond">Dads tap in</h3><p>No account, no app. Tap "I'm in" and your name lands on the meetup so the host can plan. Plans change? Tap again.</p></div></article>
+      <article class="sc" style="--i:1"><img src="https://images.unsplash.com/photo-1540634759006-203f597e1a34?auto=format&fit=crop&w=1200&q=70" alt="Four men sitting around a table" loading="lazy"><div><span class="n">2</span><h3 class="cond">Dads tap in</h3><p>Free to join, no app. Tap "I'm in" and your name lands on the meetup so the host can plan. Plans change? Tap again.</p></div></article>
       <article class="sc" style="--i:2"><img src="https://images.unsplash.com/photo-1545427635-67b6df49ef47?auto=format&fit=crop&w=1200&q=70" alt="Four friends silhouetted in front of a fire" loading="lazy"><div><span class="n">3</span><h3 class="cond">Show up</h3><p>No dues, no agenda. The host says if kids are welcome or it's dads only. Come as you are.</p></div></article>
     </div>
   </div>
@@ -754,7 +754,7 @@ function render(flip=false){
     `<div class="empty"><img src="${U(K(fk).p,900)}" alt=""><div><h3 class="cond">${filter==="all"?"Nothing on the calendar yet":filter==="online"?"No online meetups yet":"No "+esc(K(filter).n.toLowerCase())+" yet"}</h3><p>Be the dad who gets it started. Post it and the guys will tap in.</p><button class="btn btn-blaze" data-host data-kind="${filter==="all"?"":filter==="online"?"gaming":filter}">Host ${filter==="all"?"the first meetup":"one"}</button></div></div>`;
   $("pastWrap").hidden=!past.length;$("pastSum").textContent=`Past meetups (${past.length})`;$("past").innerHTML=past.map(e=>card(e,{past:true})).join("");
   $("whobar").innerHTML=me?`Signed in as <b>${esc(me.display_name)}</b>${me.is_admin?'<span class="adm">Superadmin</span>':""}<button data-acct>Account</button>`:`<button data-acct>Join free</button> to tap in or host.`;
-  countTo($("sUp"),upAll.length);countTo($("sIn"),new Set(rsvps.filter(r=>upAll.some(e=>e.id===r.event_id)).map(r=>r.name.toLowerCase())).size);
+  document.querySelector(".hero .live").style.display=upAll.length?"":"none";countTo($("sUp"),upAll.length);countTo($("sIn"),new Set(rsvps.filter(r=>upAll.some(e=>e.id===r.event_id)).map(r=>r.name.toLowerCase())).size);
   tick();document.dispatchEvent(new CustomEvent("tdm:render"));
   if(fine&&!calm)document.querySelectorAll("#list .card .pic").forEach(tilt);
   if(flip&&!calm)document.querySelectorAll("#list .card").forEach((c,i)=>{const a=first.get(c.dataset.id),b=c.getBoundingClientRect();
