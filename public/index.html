@@ -539,7 +539,7 @@ nav .links+.acct{margin-left:0}
 </div>
 
 <script src="/social.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/vendor/supabase-2.45.4.js"></script>
 <div class="toast" id="toast" role="status"><i></i><span id="toastT"></span><button type="button" id="toastBtn" hidden></button></div>
 
 <script>
@@ -569,7 +569,7 @@ const KINDS={
   cookout: {n:"Cookout",       c:"#4a2a1a",p:"1534177616072-ef7dc120449d",d:"Grills, smokers and too much food."},
   other:   {n:"Hangout",       c:"#2a2a2a",p:"1545427635-67b6df49ef47",d:"Bonfires, trivia, whatever's next."}
 };
-const K=k=>KINDS[k]||KINDS.other;
+const K=k=>Object.prototype.hasOwnProperty.call(KINDS,k)?KINDS[k]:KINDS.other;
 const I_CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 const I_PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>';
 const I_WIFI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>';
@@ -732,7 +732,7 @@ setInterval(tick,1000);
 function card(ev,{feat=false,past=false}={}){
   const k=K(ev.kind),d=day(ev.date),going=rsvps.filter(r=>r.event_id===ev.id),mine=me?going.find(r=>r.user_id===me.id):null,isHost=!!(me&&ev.owner===me.id),canManage=!!(me&&(isHost||me.is_admin));
   const q=encodeURIComponent([ev.place,ev.address].filter(Boolean).join(", "));
-  const joinLink=online(ev)?(ev.link&&/^https:\/\//i.test(ev.link)?`<a class="join" href="${esc(ev.link)}" target="_blank" rel="noopener">${I_LINK}Join link</a>`:(!me&&ev.is_online?`<button class="linkbtn" data-acct>${I_LINK}Join free to get the link</button>`:"")):"";
+  const joinLink=online(ev)?(ev.link&&/^https:\/\//i.test(ev.link)?`<a class="join" href="${esc(ev.link)}" target="_blank" rel="noopener noreferrer nofollow ugc">${I_LINK}Join link</a>`:(!me&&ev.is_online?`<button class="linkbtn" data-acct>${I_LINK}Join free to get the link</button>`:"")):"";
   const where=online(ev)?`<span>${I_WIFI}${esc(ev.place)}</span>${joinLink}`:`<a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${I_PIN}${esc(ev.place)}${ev.address?", "+esc(ev.address):""}</a>`;
   const faces=going.slice(0,5).map(r=>`<i style="background:${faceColor(r.name)}">${esc(initials(r.name))}</i>`).join("");
   let act="";
@@ -864,9 +864,9 @@ function setWhere(m){whereMode=m;$("whereTabs").querySelectorAll("button").forEa
 $("whereTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setWhere(b.dataset.where)});
 $("kpick").addEventListener("change",e=>{if(e.target.value==="gaming"&&!$("h-place").value.trim())setWhere("online")});
 function openHost(kind){editing=null;$("hostForm").reset();setWhere(kind==="gaming"?"online":"person");$("h-time").value="7:00 PM";segSet("0",true);$("sheetT").textContent="Host a meetup";$("h-go").textContent="Post meetup";$("h-msg").textContent="";
-  if(kind){const r=document.querySelector(`[name=kind][value="${kind}"]`);if(r)r.checked=true}open($("sheet"),"h-title")}
+  if(kind){const r=document.querySelector(`[name=kind][value="${CSS.escape(kind)}"]`);if(r)r.checked=true}open($("sheet"),"h-title")}
 function openEdit(id){const ev=events.find(e=>e.id===id);if(!ev)return;editing=id;$("hostForm").reset();
-  $("h-title").value=ev.title;const r=document.querySelector(`[name=kind][value="${ev.kind}"]`);if(r)r.checked=true;
+  $("h-title").value=ev.title;const r=document.querySelector(`[name=kind][value="${CSS.escape(ev.kind||"")}"]`);if(r)r.checked=true;
   $("h-date").value=ev.date;const ts=$("h-time");if(ev.time&&![...ts.options].some(o=>o.value===ev.time))ts.add(new Option(ev.time,ev.time));ts.value=ev.time||"";
   $("h-place").value=ev.place||"";$("h-addr").value=ev.address||"";$("h-notes").value=ev.notes||"";setWhere(online(ev)?"online":"person");$("h-link").value=ev.link||"";
   $("sheetT").textContent="Edit meetup";$("h-go").textContent="Save changes";$("h-msg").textContent="";open($("sheet"),"h-title");setTimeout(()=>segSet("pick",true),60)}
