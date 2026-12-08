@@ -338,6 +338,8 @@ nav .links{margin-left:auto}
 nav .links+.acct{margin-left:0}
 .acct .av{display:none;width:30px;height:30px;border-radius:50%;place-items:center;font-size:12px;font-weight:800;color:#fff}
 .short{display:none}
+.budlink{display:none;place-items:center;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;flex:none}
+.budlink svg{width:20px;height:20px}
 .adm{display:inline-block;background:var(--ink);color:#fff;font-size:12px;font-weight:750;border-radius:999px;padding:3px 9px;margin-left:4px;vertical-align:middle}
 .tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--stone);border-radius:14px;padding:4px;gap:4px}
 .tabs button{border:0;background:none;border-radius:10px;min-height:44px;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
@@ -367,6 +369,8 @@ nav .links+.acct{margin-left:0}
 @media(max-width:760px){
   nav .links{display:none}
   nav .btn{margin-left:0}
+  nav .budlink{display:grid;margin-left:auto}
+  nav .budlink+.acct{margin-left:0}
   nav .acct{margin-left:auto;padding:0 14px}
   nav .wrap{gap:10px}
   nav .btn-blaze .roll{display:none}
@@ -414,9 +418,11 @@ nav .links+.acct{margin-left:0}
     <a href="#activities"><span class="roll"><span data-t="Activities">Activities</span></span></a>
     <a href="#calendar"><span class="roll"><span data-t="Meetups">Meetups</span></span></a>
     <a href="#how"><span class="roll"><span data-t="How it works">How it works</span></span></a>
+    <a href="buddies/index.html"><span class="roll"><span data-t="Workout Buddies">Workout Buddies</span></span></a>
     <a href="/merch/"><span class="roll"><span data-t="Merch">Merch</span></span></a>
     <span data-social hidden></span>
   </div>
+  <a class="budlink" href="buddies/index.html" aria-label="Workout Buddies"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
   <button class="btn acct" id="acctBtn" type="button" data-acct><span class="av" id="acctAv"></span><span class="nm" id="acctNm">Sign in</span></button>
   <button class="btn btn-blaze" data-host><span class="roll"><span data-t="Host a meetup">Host a meetup</span></span><span class="short">Host</span></button>
 </div></nav>
@@ -484,7 +490,7 @@ nav .links+.acct{margin-left:0}
 
 <footer id="footer"><div class="wrap">
   <p class="big cond">Tampa<br><span>Dads.</span></p>
-  <div class="row"><span>Built by Tampa dads. Free, forever.</span><a class="merch" href="/merch/">Merch</a><span data-social hidden></span></div>
+  <div class="row"><span>Built by Tampa dads. Free, forever.</span><a class="merch" href="buddies/index.html">Workout Buddies</a><a class="merch" href="/merch/">Merch</a><span data-social hidden></span></div>
 </div></footer>
 
 <div class="scrim" id="scrim"></div>
