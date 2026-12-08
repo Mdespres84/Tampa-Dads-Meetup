@@ -41,7 +41,7 @@ img{display:block;max-width:100%}
 /* text roll */
 .roll{display:inline-block;overflow:hidden;height:1.25em;line-height:1.25em;vertical-align:top}
 .roll>span{display:block;transition:transform .42s var(--ease)}
-.roll>span::after{content:attr(data-t);display:block}
+.roll>span::after{content:attr(data-t);content:attr(data-t) / "";display:block}
 a:hover .roll>span,button:hover .roll>span,a:focus-visible .roll>span,button:focus-visible .roll>span{transform:translateY(-1.25em)}
 
 /* buttons */
@@ -746,7 +746,7 @@ function render(flip=false){
   const t=ymd(new Date()),upAll=events.filter(e=>e.date>=t),past=events.filter(e=>e.date<t).reverse();
   const counts={};upAll.forEach(e=>counts[e.kind]=(counts[e.kind]||0)+1);
   if(filter!=="all"&&!counts[filter]&&upAll.length)filter=filter;
-  $("chips").innerHTML=[`<button class="chip" data-f="all" aria-pressed="${filter==="all"}">All<b>${upAll.length}</b></button>`,`<button class="chip" data-f="online" aria-pressed="${filter==="online"}">Online${upAll.filter(online).length?`<b>${upAll.filter(online).length}</b>`:""}</button>`,...Object.keys(KINDS).map(k=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${K(k).n}${counts[k]?`<b>${counts[k]}</b>`:""}</button>`)].join("");
+  $("chips").innerHTML=[`<button class="chip" data-f="all" aria-pressed="${filter==="all"}">All<b><span class="sr">, </span>${upAll.length}</b></button>`,`<button class="chip" data-f="online" aria-pressed="${filter==="online"}">Online${upAll.filter(online).length?`<b><span class="sr">, </span>${upAll.filter(online).length}</b>`:""}</button>`,...Object.keys(KINDS).map(k=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${K(k).n}${counts[k]?`<b><span class="sr">, </span>${counts[k]}</b>`:""}</button>`)].join("");
   document.querySelectorAll("[data-tag]").forEach(s=>{const n=counts[s.dataset.tag]||0;s.innerHTML=n?`<span>${n}</span><span class="full"> coming up</span>`:"";s.classList.toggle("show",!!n)});
   const up=filter==="all"?upAll:filter==="online"?upAll.filter(online):upAll.filter(e=>e.kind===filter);
   const fk=filter==="all"?"fishing":filter==="online"?"gaming":filter;
