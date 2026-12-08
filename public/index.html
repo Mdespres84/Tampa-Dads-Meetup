@@ -226,6 +226,13 @@ h2{font-size:clamp(52px,8vw,112px);margin:0}
 @keyframes squash{0%{transform:scale(1)}25%{transform:scale(1.12,.82)}55%{transform:scale(.94,1.08)}100%{transform:scale(1)}}
 .tlink{border:0;background:none;color:var(--mute);font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:10px 6px}
 .tlink.red{color:var(--blaze2)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--ink2);text-align:left}
+.agree[hidden]{display:none}
+.agree input{width:20px;height:20px;padding:0;margin:1px 0 0;flex:none;accent-color:var(--blaze)}
+.agree a{color:var(--blaze2);font-weight:700}
+footer .legal{display:flex;flex-wrap:wrap;gap:4px 18px}
+footer .legal a{color:rgba(255,255,255,.7);padding:8px 0}
+footer .legal a:hover{color:#fff}
 .names{flex-basis:100%;margin:0;font-size:14px;color:var(--mute)}
 .names button{border:0;background:none;color:var(--blaze2);font-weight:800;cursor:pointer}
 
@@ -490,7 +497,7 @@ nav .links+.acct{margin-left:0}
 
 <footer id="footer"><div class="wrap">
   <p class="big cond">Tampa<br><span>Dads.</span></p>
-  <div class="row"><span>Built by Tampa dads. Free, forever.</span><a class="merch" href="buddies/index.html">Workout Buddies</a><a class="merch" href="/merch/">Merch</a><span data-social hidden></span></div>
+  <div class="row"><span>Built by Tampa dads. Free, forever.</span><a class="merch" href="buddies/index.html">Workout Buddies</a><a class="merch" href="/merch/">Merch</a><nav class="legal" aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/safety/">Meetup safety</a><a href="/guidelines/">Guidelines</a></nav><span data-social hidden></span></div>
 </div></footer>
 
 <div class="scrim" id="scrim"></div>
@@ -510,9 +517,9 @@ nav .links+.acct{margin-left:0}
     <label class="f">Time<select id="h-time"></select></label>
     <div class="f">Where<div class="tabs" id="whereTabs"><button type="button" data-where="person" aria-pressed="true">In person</button><button type="button" data-where="online" aria-pressed="false">Online</button></div></div>
     <label class="f"><span id="placeLbl">Place</span><input id="h-place" maxlength="80" placeholder="A bar, a park, a boat ramp, your garage"></label>
-    <label class="f" id="addrWrap">Address <small>Optional. Leave blank and Directions searches the place name.</small><input id="h-addr" maxlength="120" placeholder="Street, city"></label>
+    <label class="f" id="addrWrap">Address <small>Optional. Only signed-in members can see it. Leave blank and Directions searches the place name.</small><input id="h-addr" maxlength="120" placeholder="Street, city"></label>
     <label class="f" id="linkWrap" hidden>Join link <small>Optional. Only signed-in members can see it.</small><input id="h-link" type="url" inputmode="url" maxlength="300" placeholder="https://discord.gg/… or a Zoom link"></label>
-    <label class="f">Details <small>Optional</small><textarea id="h-notes" rows="3" maxlength="600" placeholder="What to bring, parking, kids welcome or dads only…"></textarea></label>
+    <label class="f">Details <small>Optional. Only signed-in members can see them.</small><textarea id="h-notes" rows="3" maxlength="600" placeholder="What to bring, parking, kids welcome or dads only…"></textarea></label>
     <p class="formmsg" id="h-msg"></p>
     <button class="btn btn-blaze" type="submit" id="h-go">Post meetup</button>
   </form>
@@ -526,6 +533,7 @@ nav .links+.acct{margin-left:0}
     <input id="a-name" maxlength="40" placeholder="Your name, like Mike D." autocomplete="name">
     <input id="a-email" type="email" placeholder="Email" autocomplete="email">
     <div class="pw"><input id="a-pass" type="password" placeholder="Password, 6 or more characters" autocomplete="new-password"><button type="button" class="eye" data-eye aria-label="Show password" aria-pressed="false">Show</button></div>
+    <label class="agree" id="a-agreeWrap"><input type="checkbox" id="a-agree"> <span>I'm 18 or older and I agree to the <a href="/terms/" target="_blank" rel="noopener">Terms</a>, <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/safety/" target="_blank" rel="noopener">Meetup Safety notice</a>.</span></label>
     <button class="btn btn-blaze" type="submit" id="a-go">Join free</button>
     <p class="formmsg" id="a-msg"></p>
     <button type="button" class="tlink" id="a-forgot" hidden>Forgot password?</button>
@@ -691,6 +699,7 @@ const faceColor=n=>FACE[[...String(n)].reduce((a,c)=>a+c.charCodeAt(0),0)%FACE.l
 
 let events=[],rsvps=[],busy=false,loaded=false,pending=null,editing=null;
 let session=null,me=null;
+const TERMS_V="2026-12-draft";
 const sbc=window.supabase?window.supabase.createClient("https://kurlodkqnhvldqtnrjmw.supabase.co",KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 
 async function api(path,opt={}){
@@ -700,7 +709,7 @@ async function api(path,opt={}){
 const rpc=(fn,a)=>api("/rpc/"+fn,{method:"POST",body:JSON.stringify(a)});
 
 async function load(){
-  try{const [e,r]=await Promise.all([api(`/events?select=id,title,kind,date,time,place,address,notes,host,owner,is_online${session?",link":""},created_at&order=date.asc`),api("/rsvps?select=id,event_id,name,user_id,created_at&order=created_at.asc")]);
+  try{const [e,r]=await Promise.all([api(`/events?select=id,title,kind,date,time,place,host,owner,is_online${session?",address,notes,link":""},created_at&order=date.asc`),api(`/rsvps?select=id,event_id${session?",name,user_id":""},created_at&order=created_at.asc`)]);
     events=e||[];rsvps=r||[];loaded=true;render();focusShared()}
   catch(err){if(!loaded)$("list").innerHTML=`<div class="empty"><img src="${U(KINDS.fishing.p,900)}" alt=""><div><h3 class="cond">Can't reach the calendar</h3><p>Check your connection and refresh. If it keeps happening, try again in a few minutes.</p></div></div>`}}
 
@@ -741,12 +750,12 @@ function card(ev,{feat=false,past=false}={}){
   const q=encodeURIComponent([ev.place,ev.address].filter(Boolean).join(", "));
   const joinLink=online(ev)?(ev.link&&/^https:\/\//i.test(ev.link)?`<a class="join" href="${esc(ev.link)}" target="_blank" rel="noopener noreferrer nofollow ugc">${I_LINK}Join link</a>`:(!me&&ev.is_online?`<button class="linkbtn" data-acct>${I_LINK}Join free to get the link</button>`:"")):"";
   const where=online(ev)?`<span>${I_WIFI}${esc(ev.place)}</span>${joinLink}`:`<a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${I_PIN}${esc(ev.place)}${ev.address?", "+esc(ev.address):""}</a>`;
-  const faces=going.slice(0,5).map(r=>`<i style="background:${faceColor(r.name)}">${esc(initials(r.name))}</i>`).join("");
+  const named=going.filter(r=>r.name),faces=named.slice(0,5).map(r=>`<i style="background:${faceColor(r.name)}">${esc(initials(r.name))}</i>`).join("");
   let act="";
   if(!past)act=mine?`<button class="btn inbtn on" data-out="${esc(mine.id)}">${I_CK}You're in</button>`:`<button class="btn btn-ink inbtn" data-in="${esc(ev.id)}">${I_CK.replace('class="ck"','class="ck" style="display:none"')}I'm in</button>`;
   if(canManage&&!past)act+=`<button class="tlink" data-edit="${esc(ev.id)}">Edit</button>`;
   if(canManage)act+=`<button class="tlink red" data-del="${esc(ev.id)}">Remove</button>`;
-  const names=going.length?`<p class="names">${going.map(r=>esc(r.name)+(me?.is_admin?`<button data-kick="${esc(r.id)}" aria-label="Remove ${esc(r.name)}">×</button>`:"")).join(", ")}</p>`:"";
+  const names=named.length?`<p class="names">${named.map(r=>esc(r.name)+(me?.is_admin?`<button data-kick="${esc(r.id)}" aria-label="Remove ${esc(r.name)}">×</button>`:"")).join(", ")}</p>`:"";
   return `<article class="card${feat?" feat":""}" style="--k:${k.c}" data-id="${esc(ev.id)}">
     <div class="pic"><img src="${U(k.p,feat?1400:800)}" alt="" loading="lazy"><div class="badge"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div><span class="kchip">${k.n}</span>${online(ev)?'<span class="onpill">Online</span>':""}<button class="sharebtn" data-share="${esc(ev.id)}" data-td-share aria-label="Share this meetup">${I_SHARE}</button></div>
     <div class="body">
@@ -754,9 +763,10 @@ function card(ev,{feat=false,past=false}={}){
       <h3>${esc(ev.title)}</h3>
       <div class="meta"><span>${I_CLOCK}${feat?"":DOW[d.getDay()]+", "}${esc(ev.time||"Time TBD")}</span>${where}</div>
       ${ev.notes?`<p class="notes">${esc(ev.notes)}</p>`:""}
+      ${!me&&!past&&!(online(ev)&&ev.is_online)?`<p class="meta"><button class="linkbtn" data-acct>${I_PIN}Join free to see the address, details and who's in</button></p>`:""}
       ${ev.host?`<p class="host">Hosted by <b>${esc(ev.host)}</b>${isHost?" (you)":""}</p>`:""}
       ${feat?`<div class="flaps" data-start="${startOf(ev).getTime()}"></div>`:""}
-      <div class="foot">${going.length?`<div class="faces">${faces}</div>`:""}<span class="count"><b>${going.length}</b> ${going.length===1?"dad":"dads"} ${past?"went":"in"}</span><div class="act">${act}</div>${names}</div>
+      <div class="foot">${named.length?`<div class="faces">${faces}</div>`:""}<span class="count"><b>${going.length}</b> ${going.length===1?"dad":"dads"} ${past?"went":"in"}</span><div class="act">${act}</div>${names}</div>
     </div></article>`}
 
 function setFilter(f){filter=f;render(true)}
@@ -773,7 +783,7 @@ function render(flip=false){
     `<div class="empty"><img src="${U(K(fk).p,900)}" alt=""><div><h3 class="cond">${filter==="all"?"Nothing on the calendar yet":filter==="online"?"No online meetups yet":"No "+esc(K(filter).n.toLowerCase())+" yet"}</h3><p>Be the dad who gets it started. Post it and the guys will tap in.</p><button class="btn btn-blaze" data-host data-kind="${filter==="all"?"":filter==="online"?"gaming":filter}">Host ${filter==="all"?"the first meetup":"one"}</button></div></div>`;
   $("pastWrap").hidden=!past.length;$("pastSum").textContent=`Past meetups (${past.length})`;$("past").innerHTML=past.map(e=>card(e,{past:true})).join("");
   $("whobar").innerHTML=me?`Signed in as <b>${esc(me.display_name)}</b>${me.is_admin?'<span class="adm">Superadmin</span>':""}<button data-acct>Account</button>`:`<button data-acct>Join free</button> to tap in or host.`;
-  document.querySelector(".hero .live").style.display=upAll.length?"":"none";countTo($("sUp"),upAll.length);countTo($("sIn"),new Set(rsvps.filter(r=>upAll.some(e=>e.id===r.event_id)).map(r=>r.name.toLowerCase())).size);
+  document.querySelector(".hero .live").style.display=upAll.length?"":"none";countTo($("sUp"),upAll.length);countTo($("sIn"),new Set(rsvps.filter(r=>upAll.some(e=>e.id===r.event_id)).map(r=>r.user_id||r.id)).size);
   tick();document.dispatchEvent(new CustomEvent("tdm:render"));
   if(fine&&!calm)document.querySelectorAll("#list .card .pic").forEach(tilt);
   if(flip&&!calm)document.querySelectorAll("#list .card").forEach((c,i)=>{const a=first.get(c.dataset.id),b=c.getBoundingClientRect();
@@ -821,7 +831,7 @@ scrim.addEventListener("click",close);addEventListener("keydown",e=>{if(e.key===
 function requireMember(fn,why){if(me){fn();return}pending=fn;openAuth("join",why)}
 let authMode="join";
 function setAuthMode(m){authMode=m;$("authTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===m));
-  $("a-name").hidden=m!=="join";$("a-go").textContent=m==="join"?"Join free":"Sign in";$("authT").textContent=m==="join"?"Join free":"Welcome back";
+  $("a-name").hidden=m!=="join";$("a-agreeWrap").hidden=m!=="join";$("a-go").textContent=m==="join"?"Join free":"Sign in";$("authT").textContent=m==="join"?"Join free":"Welcome back";
   $("a-pass").autocomplete=m==="join"?"new-password":"current-password";$("a-forgot").hidden=m!=="signin";$("a-msg").textContent=""}
 function openAuth(m,why){if(!sbc){toast("Sign-in isn't loading right now. Refresh and try again.");return}setAuthMode(m);$("authP").textContent=why||"Membership is free. It keeps out spam and lets hosts know who's coming.";open($("authDlg"),m==="join"?"a-name":"a-email")}
 $("authTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setAuthMode(b.dataset.mode)});
@@ -835,10 +845,11 @@ $("authForm").addEventListener("submit",async e=>{
   if(authMode==="join"&&!name){msg.textContent="Add the name the guys know you by.";$("a-name").focus();return}
   if(!/^\S+@\S+\.\S+$/.test(email)){msg.textContent="Add a valid email.";$("a-email").focus();return}
   if(pw.length<6){msg.textContent="Password needs 6 or more characters.";$("a-pass").focus();return}
+  if(authMode==="join"&&!$("a-agree").checked){msg.textContent="Tick the box to confirm you're 18+ and agree to the Terms.";$("a-agree").focus();return}
   go.disabled=true;msg.textContent="";
   try{
     if(authMode==="join"){
-      const {data,error}=await sbc.auth.signUp({email,password:pw,options:{data:{name},emailRedirectTo:location.origin}});
+      const {data,error}=await sbc.auth.signUp({email,password:pw,options:{data:{name,terms_version:TERMS_V,terms_accepted_at:new Date().toISOString()},emailRedirectTo:location.origin}});
       if(error)throw error;
       if(!data.session){msg.textContent="Almost there. Check your email for a confirmation link, then come back and sign in.";return}
       toast(`Welcome to the crew, ${name.split(" ")[0]}.`)
