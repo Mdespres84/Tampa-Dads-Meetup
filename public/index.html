@@ -579,10 +579,12 @@ if(fine&&!calm)document.querySelectorAll(".mag").forEach(b=>{
     let w=0;R.forEach(([t])=>{m.textContent=t;w=Math.max(w,m.offsetWidth)});m.remove();
     const avail=h1.clientWidth,base=parseFloat(getComputedStyle(h1).fontSize);reel.style.fontSize=Math.min(base,avail/w*100*.98)+"px"};
   (document.fonts?.ready||Promise.resolve()).then(fit);addEventListener("resize",fit);
-  const swap=t=>{if(calm){cur.textContent=t;return}nx.textContent=t;
-    cur.animate([{transform:"none"},{transform:"translateY(-105%)"}],{duration:520,easing:"cubic-bezier(.6,0,.4,1)",fill:"forwards"});
-    const a=nx.animate([{transform:"translateY(105%)"},{transform:"none"}],{duration:620,easing:"cubic-bezier(.34,1.56,.64,1)",fill:"forwards"});
-    a.onfinish=()=>{cur.textContent=t;cur.getAnimations().forEach(x=>x.cancel());a.cancel();nx.textContent=""}};
+  /* only cancel the swap's own animations: cancelling the CSS entrance would drop the line out of view */
+  let ca=null,na=null;
+  const swap=t=>{if(calm){cur.textContent=t;return}if(na){na.onfinish=null;ca.cancel();na.cancel()}nx.textContent=t;
+    ca=cur.animate([{transform:"none"},{transform:"translateY(-105%)"}],{duration:520,easing:"cubic-bezier(.6,0,.4,1)",fill:"forwards"});
+    na=nx.animate([{transform:"translateY(105%)"},{transform:"none"}],{duration:620,easing:"cubic-bezier(.34,1.56,.64,1)",fill:"forwards"});
+    na.onfinish=()=>{cur.textContent=t;ca.cancel();na.cancel();nx.textContent="";ca=na=null}};
   const go=d=>{i=(i+d+N)%N;place();swap(R[i][0]);arm()};
   const arm=()=>{clearTimeout(timer);if(calm||paused)return;const ms=i===0?FIRST:HOLD;t0=performance.now();bar.style.transition="none";bar.style.width="0";
     requestAnimationFrame(()=>{bar.style.transition=`width ${ms}ms linear`;bar.style.width="100%"});timer=setTimeout(()=>go(1),ms)};
