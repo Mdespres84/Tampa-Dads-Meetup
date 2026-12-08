@@ -153,9 +153,9 @@ section{padding:clamp(56px,8vw,110px) 0}
 .sc h3{font-size:clamp(44px,5.6vw,84px);margin:14px 0}
 .sc p{font-size:18px;max-width:420px;margin:0;opacity:.88}
 .sc .art{position:relative}
-.sc .art{background:#fff}
-.sc .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@media(max-width:760px){.sc{grid-template-columns:minmax(0,1fr);min-height:0}.sc .art{height:190px;order:-1}}
+.sc .art{background:#fff;margin:14px 14px 14px 0;border-radius:22px;overflow:hidden}
+.sc .art img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain}
+@media(max-width:760px){.sc{grid-template-columns:minmax(0,1fr);min-height:0}.sc .art{height:220px;order:-1;margin:12px 12px 0}}
 
 /* scroll text reveal */
 .say{background:var(--stone)}
