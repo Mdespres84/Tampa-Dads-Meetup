@@ -478,7 +478,7 @@ footer .big span{color:#fff;-webkit-text-stroke:0;text-shadow:6px 6px 0 var(--bl
 @keyframes wipeOut{from{transform:skewX(-14deg) translateX(0)}to{transform:skewX(-14deg) translateX(135%)}}
 @keyframes titleHit{0%{opacity:0;transform:scale(3.2) rotate(-6deg)}60%{opacity:1;transform:scale(.92) rotate(1deg)}100%{opacity:1;transform:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+@keyframes flash{0%{opacity:0}12%{opacity:.85}100%{opacity:0}}
 @keyframes thud{0%,100%{translate:0 0}20%{translate:-8px 5px}40%{translate:7px -4px}60%{translate:-4px 3px}80%{translate:2px -1px}}
 @keyframes spin{to{rotate:360deg}}
 
@@ -619,7 +619,7 @@ footer .big span{color:#fff;-webkit-text-stroke:0;text-shadow:6px 6px 0 var(--bl
 .lvl .wf{position:absolute;inset:0;background:#fff;opacity:0;animation:flash .45s .9s ease-out both}
 .lvl .ring2{position:absolute;left:50%;top:50%;width:160px;height:160px;margin:-80px;border:5px solid var(--blaze);border-radius:50%;opacity:0;animation:shock .9s .95s ease-out both}
 .lvl .ring2+.ring2{border-color:#fff;animation-delay:1.08s}
-@keyframes shock{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(4.5)}}
+@keyframes shock{0%{opacity:0;transform:scale(.5)}6%{opacity:1}100%{opacity:0;transform:scale(4.5)}}
 .lvl h3{margin:16px 0 0;font-size:clamp(56px,14vw,120px);font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.85;transform:skewX(-10deg);text-shadow:6px 6px 0 var(--blaze),-2px -2px 0 #000;opacity:0;animation:titleHit .5s 1.05s var(--spring) both}
 .lvl p{margin:6px 0 0;font-size:clamp(20px,5vw,30px);font-weight:900;font-stretch:68%;text-transform:uppercase;letter-spacing:.06em;color:var(--blaze);opacity:0;animation:fadeUp .4s 1.3s var(--ease) both}
 .lvl .bar{width:min(320px,70vw);height:14px;border:2.5px solid #fff;border-radius:3px;overflow:hidden;opacity:0;animation:fadeUp .3s 1.4s both}
