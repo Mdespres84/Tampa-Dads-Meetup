@@ -643,6 +643,7 @@ footer .big span{color:#fff;-webkit-text-stroke:0;text-shadow:6px 6px 0 var(--bl
 .fxlab button{border:2.5px solid var(--ink);border-radius:5px;background:var(--stone);font:inherit;font-weight:850;font-size:14px;padding:7px 11px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transform:skewX(-6deg)}
 .fxlab button:active{transform:skewX(-6deg) translate(3px,3px);box-shadow:none}
 .fxlab button.b{background:var(--blaze);color:#fff}
+.fxlab button[aria-pressed=true]{background:var(--ink);color:#fff}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
@@ -733,7 +734,7 @@ footer .big span{color:#fff;-webkit-text-stroke:0;text-shadow:6px 6px 0 var(--bl
 <section id="crew">
   <div class="wrap">
     <div class="sh"><h2 class="cond">My crew</h2><p>Your buddy, your week, your streak. This is the screen the reminders bring you back to.</p></div>
-    <div class="fxlab" aria-label="Try the effects (preview only)"><span>Try the effects</span><button type="button" class="b" data-fxk="checkin">Check-in</button><button type="button" data-fxk="goal">Goal hit</button><button type="button" data-fxk="rank">Rank up</button><button type="button" data-fxk="squad">Squad up</button><button type="button" data-fxk="intro">Replay intro</button></div>
+    <div class="fxlab" aria-label="Try the effects (preview only)"><span>Try the effects</span><button type="button" class="b" data-fxk="checkin">Check-in</button><button type="button" data-fxk="goal">Goal hit</button><button type="button" data-fxk="rank">Rank up</button><button type="button" data-fxk="squad">Squad up</button><button type="button" data-fxk="intro">Replay intro</button><button type="button" data-fxk="slow" aria-pressed="false">Slow-mo</button></div>
     <div id="crewArea"></div>
   </div>
 </section>
@@ -875,7 +876,7 @@ function rankOf(w){let r=RANKS[0];for(const x of RANKS)if(w>=x[0])r=x;return r}
 function rankBlock(w){const r=rankOf(w);const i=RANKS.indexOf(r);const nx=RANKS[i+1];
   const pct=nx?Math.round(100*(w-r[0])/(nx[0]-r[0])):100;
   return `<div class="rank"><div class="emb" aria-hidden="true"><b>${r[1]}</b></div><div><small>HERO RANK</small><strong>${r[1]}-Rank · ${r[2]}</strong><div class="xp" aria-hidden="true"><i style="width:${Math.max(6,pct)}%"></i></div><span>${nx?`${nx[0]-w} more ${nx[0]-w===1?"week":"weeks"} together to ${nx[1]}-Rank ${nx[2]}`:"Top rank. Keep the streak alive."}</span></div></div>`}
-function boom(t){const b=$("boom");$("boomT").innerHTML=t;b.classList.remove("go");void b.offsetWidth;b.classList.add("go");clearTimeout(boom.t);boom.t=setTimeout(()=>b.classList.remove("go"),1300)}
+function boom(t){const b=$("boom");$("boomT").innerHTML=t;b.classList.remove("go");void b.offsetWidth;b.classList.add("go");clearTimeout(boom.t);boom.t=setTimeout(()=>b.classList.remove("go"),(typeof T==="function"?T(1300):1300))}
 function renderCrew(){
   const p=partner();
   if(!p){$("crewArea").innerHTML=`<div class="empty"><div><h3 class="cond">No buddy yet</h3><p>Send a buddy request or ask to join a crew above. When someone says yes, your week, streak and next workout show up here, and reminders start.</p></div><a class="btn btn-blaze" href="#find">See my matches</a></div>`;return}
@@ -1052,6 +1053,8 @@ const nav=$("nav");const onS=()=>nav.classList.toggle("solid",scrollY>innerHeigh
 /* ===================== EFFECTS ===================== */
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FX=!RM;
+let SLOW=1;const T=ms=>ms*SLOW;
+function slowAnims(){if(SLOW===1||!document.getAnimations)return;requestAnimationFrame(()=>document.getAnimations().forEach(a=>{a.playbackRate=1/SLOW}))}
 const seen=new Set();let crewShown=false,ringPrev=null,streakPrev=null,rankPrev=null;
 const io=FX&&"IntersectionObserver" in window?new IntersectionObserver(es=>{
   let n=0;es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
@@ -1073,15 +1076,15 @@ function shards(x,y,n){if(!FX)return;const mob=innerWidth<700;n=n||(mob?12:20);
   for(let i=0;i<n;i++){const s=document.createElement("i");s.className="shard"+(i%3===1?" k":i%5===0?" w":"");
     const a=(Math.PI*2*i/n)+Math.random()*.5;const dist=(mob?110:170)+Math.random()*(mob?90:140);
     s.style.cssText=`--x0:${x-7}px;--y0:${y-11}px;--x1:${x-7+Math.cos(a)*dist}px;--y1:${y-11+Math.sin(a)*dist}px;--r:${Math.round(Math.random()*720-360)}deg;animation-delay:${Math.random()*60}ms`;
-    document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}
+    document.body.appendChild(s);setTimeout(()=>s.remove(),T(950))}}
 const SFX=["Bam!","Pow!","Boom!","Wham!"];
-function sfx(x,y,txt){if(!FX)return;const k=document.createElement("b");k.className="kanji";k.textContent=txt||SFX[Math.random()*SFX.length|0];k.style.left=x+"px";k.style.top=y+"px";document.body.appendChild(k);setTimeout(()=>k.remove(),950)}
-function shake(el){if(!FX||!el)return;el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),480)}
+function sfx(x,y,txt){if(!FX)return;const k=document.createElement("b");k.className="kanji";k.textContent=txt||SFX[Math.random()*SFX.length|0];k.style.left=x+"px";k.style.top=y+"px";document.body.appendChild(k);setTimeout(()=>k.remove(),T(950))}
+function shake(el){if(!FX||!el)return;el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),T(480))}
 function centerOf(el){if(!el)return [innerWidth/2,innerHeight/2];const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
 function impact(label,sub,from){
   const [x,y]=Array.isArray(from)?from:centerOf(from);
-  if(FX){shards(x,y);sfx(x,y-30);setTimeout(()=>{shake($("crew"));shake($("nav"))},120);if(navigator.vibrate)try{navigator.vibrate([30,40,60])}catch(_){}}
-  $("boomS").textContent=sub||"";boom(label);
+  if(FX){shards(x,y);sfx(x,y-30);setTimeout(()=>{shake($("crew"));shake($("nav"));slowAnims()},T(120));if(navigator.vibrate)try{navigator.vibrate([30,40,60])}catch(_){}}
+  $("boomS").textContent=sub||"";boom(label);slowAnims();
 }
 function fxAfterCrew(){
   const ring=document.querySelector("#crewArea .ring");if(ring&&FX&&ringPrev!==null){const fg=ring.querySelector(".fg");if(fg&&fg.dataset.off!==String(ringPrev)){ring.classList.add("zap")}}
@@ -1096,8 +1099,8 @@ function rankUp(fromR,toR,toNext){
   const L=$("lvl");$("lvOld").textContent=fromR[1];$("lvNew").textContent=toR[1];$("lvName").textContent=`${toR[1]}-Rank · ${toR[2]}`;
   $("lvNext").textContent=toNext?`${toNext[0]-toR[0]} more weeks together to ${toNext[1]}-Rank ${toNext[2]}`:"Top rank. You two are legends.";
   L.classList.remove("out");L.classList.remove("on");void L.offsetWidth;L.classList.add("on");L.setAttribute("aria-hidden","false");
-  setTimeout(()=>{if(L.classList.contains("on"))shake(L)},900);
-  clearTimeout(rankUp.t);rankUp.t=setTimeout(closeRank,5200);
+  slowAnims();setTimeout(()=>{if(L.classList.contains("on")){shake(L);slowAnims()}},T(900));
+  clearTimeout(rankUp.t);rankUp.t=setTimeout(closeRank,T(5200));
 }
 function closeRank(){const L=$("lvl");if(!L.classList.contains("on"))return;L.classList.add("out");setTimeout(()=>{L.classList.remove("on","out");L.setAttribute("aria-hidden","true")},350)}
 function squadUp(from,label,sub){const d=document.querySelector("#crewArea .dash");if(d){d.classList.remove("squad");void d.offsetWidth;d.classList.add("squad")}impact(label||"Squad<br>up!",sub||"Crew locked in",from)}
@@ -1109,8 +1112,8 @@ function intro(force){
   try{sessionStorage.setItem("td_intro","1")}catch(_){}
   const I=$("intro");I.classList.remove("on");void I.offsetWidth;I.classList.add("on");h.classList.remove("live");
   if(force)scrollTo({top:0});
-  setTimeout(()=>{void h.offsetWidth;h.classList.add("live")},1250);
-  setTimeout(()=>I.classList.remove("on"),2000);
+  slowAnims();setTimeout(()=>{void h.offsetWidth;h.classList.add("live");slowAnims()},T(1250));
+  setTimeout(()=>I.classList.remove("on"),T(2000));
 }
 /* tap: halftone pop + ink press */
 document.addEventListener("pointerdown",e=>{if(!FX)return;const t=e.target.closest(".btn,.hi5,.slot,.chip,[data-f],.icon,.fxlab button,.filters button");if(!t)return;
@@ -1122,6 +1125,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-fxk]");if(
   if(k==="rank"){const w=5;const r=rankOf(w);const i=RANKS.indexOf(r);rankUp(r,RANKS[i+1],RANKS[i+2])}
   if(k==="squad")squadUp(b);
   if(k==="intro")intro(true);
+  if(k==="slow"){SLOW=SLOW===1?4:1;b.setAttribute("aria-pressed",SLOW>1);b.textContent=SLOW>1?"Slow-mo on":"Slow-mo";if(SLOW===1&&document.getAnimations)document.getAnimations().forEach(a=>{a.playbackRate=1})}
 });
 
 $("lvX").addEventListener("click",closeRank);$("lvl").addEventListener("click",e=>{if(e.target.id==="lvl")closeRank()});
