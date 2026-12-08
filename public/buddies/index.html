@@ -446,8 +446,206 @@ footer .big span{color:#fff;-webkit-text-stroke:0;text-shadow:6px 6px 0 var(--bl
   .pcard{transform:rotate(1deg);box-shadow:8px 8px 0 var(--blaze);width:calc(100% - 10px)}
   .rank strong{font-size:22px}
 }
+
+/* =========================================================
+   EFFECTS (Hero mode). All motion is transform/opacity so it
+   stays smooth on phones. Reduced-motion users get none of it.
+   ========================================================= */
+
+/* --- 1. Entrance: ink panel slams in, title hits, panels wipe away --- */
+.intro{position:fixed;inset:0;z-index:95;pointer-events:none;overflow:hidden;display:none}
+.fx .intro.on{display:block}
+.intro .ip{position:absolute;top:-10%;bottom:-10%;left:-45%;right:-45%;display:grid;place-items:center;transform:skewX(-14deg)}
+.intro .ip.k{background:var(--ink)}
+.intro .ip.o{background:var(--blaze)}
+.intro .ip.w{background:#fff}
+.intro .ip.k::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0 2.6deg,rgba(255,255,255,.13) 2.6deg 3.4deg);-webkit-mask:radial-gradient(circle at 50% 50%,transparent 12%,#000 42%);mask:radial-gradient(circle at 50% 50%,transparent 12%,#000 42%);animation:spin 6s linear infinite}
+.intro .ip.k::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(240,90,26,.35) 1.4px,transparent 1.7px) 0 0/10px 10px;opacity:.6}
+.intro .t{position:relative;z-index:1;transform:skewX(4deg);text-align:center;color:#fff;font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.82}
+.intro .t small{display:block;font-size:clamp(14px,3.2vw,22px);letter-spacing:.3em;font-stretch:80%;color:var(--blaze);margin-bottom:10px;opacity:0}
+.intro .t b{display:block;font-size:clamp(64px,17vw,170px);text-shadow:7px 7px 0 var(--blaze),-3px -3px 0 #000;opacity:0}
+.intro .t b+b{color:var(--blaze);text-shadow:7px 7px 0 #000,-3px -3px 0 #fff}
+.intro .flash{position:absolute;inset:0;background:#fff;opacity:0}
+.intro.on .ip.o{animation:wipeOut .55s 1.35s cubic-bezier(.7,0,.2,1) both}
+.intro.on .ip.w{animation:wipeOut .55s 1.28s cubic-bezier(.7,0,.2,1) both}
+.intro.on .ip.k{animation:panelIn .32s cubic-bezier(.2,.9,.2,1) both,wipeOut .6s 1.15s cubic-bezier(.7,0,.2,1) forwards}
+.intro.on .t small{animation:fadeUp .3s .18s var(--ease) both}
+.intro.on .t b{animation:titleHit .42s .28s var(--spring) both}
+.intro.on .t b+b{animation-delay:.46s}
+.intro.on .flash{animation:flash .28s .62s ease-out both}
+.intro.on .t{animation:thud .3s .5s both}
+@keyframes panelIn{from{transform:skewX(-14deg) translateX(-120%)}to{transform:skewX(-14deg) translateX(0)}}
+@keyframes wipeOut{from{transform:skewX(-14deg) translateX(0)}to{transform:skewX(-14deg) translateX(135%)}}
+@keyframes titleHit{0%{opacity:0;transform:scale(3.2) rotate(-6deg)}60%{opacity:1;transform:scale(.92) rotate(1deg)}100%{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+@keyframes thud{0%,100%{translate:0 0}20%{translate:-8px 5px}40%{translate:7px -4px}60%{translate:-4px 3px}80%{translate:2px -1px}}
+@keyframes spin{to{rotate:360deg}}
+
+/* --- 2. Hero arrives: lines slam in, card flies in, stats count up --- */
+.fx .hero .ln{display:inline-block;opacity:0}
+.fx .hero.live .ln{animation:lineSlam .55s var(--spring) both}
+.fx .hero.live .ln2{animation-delay:.1s}
+.fx .hero.live .ln3{animation-delay:.2s}
+@keyframes lineSlam{0%{opacity:0;transform:translateX(-70px) scale(1.25)}55%{opacity:1;transform:translateX(6px) scale(.98)}100%{opacity:1;transform:none}}
+.fx .hero .eyebrow,.fx .hero p,.fx .hero .ctas,.fx .hero .stats{opacity:0}
+.fx .hero.live .eyebrow{animation:tagIn .45s var(--spring) both}
+.fx .hero.live p{animation:fadeUp .5s .32s var(--ease) both}
+.fx .hero.live .ctas{animation:fadeUp .5s .42s var(--ease) both}
+.fx .hero.live .stats{animation:fadeUp .5s .52s var(--ease) both}
+@keyframes tagIn{0%{opacity:0;transform:skewX(-9deg) translateY(-24px) rotate(-8deg)}100%{opacity:1;transform:skewX(-9deg)}}
+.fx .hero .pcard{opacity:0}
+.fx .hero.live .pcard{animation:cardFly .75s .25s var(--spring) both}
+@keyframes cardFly{0%{opacity:0;transform:translate(120px,-60px) rotate(18deg) scale(1.3)}60%{opacity:1;transform:translate(-6px,4px) rotate(0deg) scale(.98)}100%{opacity:1}}
+.fx .hero.live .pcard .week i{animation:pop .4s var(--spring) both}
+.fx .hero.live .pcard .week div:nth-child(1) i{animation-delay:.75s}
+.fx .hero.live .pcard .week div:nth-child(2) i{animation-delay:.8s}
+.fx .hero.live .pcard .week div:nth-child(3) i{animation-delay:.85s}
+.fx .hero.live .pcard .week div:nth-child(4) i{animation-delay:.9s}
+.fx .hero.live .pcard .week div:nth-child(5) i{animation-delay:.95s}
+.fx .hero.live .pcard .week div:nth-child(6) i{animation-delay:1s}
+.fx .hero.live .pcard .week div:nth-child(7) i{animation-delay:1.05s}
+@keyframes pop{0%{transform:scale(0)}100%{transform:none}}
+
+/* --- 3. Panels slam onto the page as you scroll --- */
+.fx .rv{opacity:0}
+.fx .rv.in{animation:slam .6s var(--spring) both}
+.fx .rv.in.l{animation-name:slamL}
+.fx .rv.in.r{animation-name:slamR}
+@keyframes slam{0%{opacity:0;transform:translateY(-34px) scale(1.16) rotate(-2.5deg)}55%{opacity:1;transform:translateY(3px) scale(.985) rotate(.4deg)}100%{opacity:1;transform:none}}
+@keyframes slamL{0%{opacity:0;transform:translateX(-80px) skewX(12deg)}60%{opacity:1;transform:translateX(6px) skewX(-3deg)}100%{opacity:1;transform:none}}
+@keyframes slamR{0%{opacity:0;transform:translateX(80px) skewX(-12deg)}60%{opacity:1;transform:translateX(-6px) skewX(3deg)}100%{opacity:1;transform:none}}
+/* impact ring flashes where a panel lands */
+.fx .rv{position:relative}
+.fx .mcard.rv.in::after,.fx .step.rv.in::after,.fx .panelx.rv.in::after,.fx .empty.rv.in::after,.fx .safe>div.rv.in::after{content:"";position:absolute;inset:-7px;border:3px solid var(--blaze);border-radius:10px;pointer-events:none;animation:landRing .5s .22s ease-out both}
+.fx .sh.rv.in{animation:fadeUp .45s var(--ease) both}
+@keyframes landRing{0%{opacity:.9;transform:scale(.96)}100%{opacity:0;transform:scale(1.08)}}
+/* section titles punch in with a speed-line streak */
+.fx .sh h2{opacity:0}
+.fx .sh.in h2{animation:titlePunch .55s var(--spring) both}
+@keyframes titlePunch{0%{opacity:0;transform:skewX(-9deg) translateX(-60px) scale(1.4);letter-spacing:.12em}60%{opacity:1;transform:skewX(-9deg) translateX(4px) scale(.98);letter-spacing:0}100%{opacity:1;transform:skewX(-9deg)}}
+.fx .sh::after{transform-origin:left;transform:scaleX(0)}
+.fx .sh.in::after{animation:barIn .5s .25s var(--ease) forwards}
+@keyframes barIn{to{transform:scaleX(1)}}
+/* power bars and XP bars charge up */
+.fx .rv .pw i,.fx .rank .xp i{transform-origin:left;transform:scaleX(0)}
+.fx .rv.in .pw i,.fx .rv.in .rank .xp i,.fx .rank.chg .xp i{animation:charge .9s .35s cubic-bezier(.2,.9,.1,1) forwards}
+@keyframes charge{0%{transform:scaleX(0)}70%{transform:scaleX(1.04)}100%{transform:scaleX(1)}}
+/* match % pops once the card lands */
+.fx .rv.in .pct{animation:pctPop .45s .4s var(--spring) both}
+@keyframes pctPop{0%{transform:scale(0) rotate(-20deg)}100%{transform:none}}
+
+/* --- 4. Hero rank: emblem breathes energy, rays turn --- */
+.rank::before{animation:spin 24s linear infinite;transform-origin:12% 50%;inset:-60%}
+.emb{animation:embPulse 2.4s ease-in-out infinite}
+@keyframes embPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.emb::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.2s 1s ease-in-out infinite;clip-path:inherit}
+@keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.rk i{animation:embPulse 2.4s ease-in-out infinite}
+
+/* --- 5. Streak aura: the streak tile is charged --- */
+.kpi.hot{overflow:visible;isolation:isolate}
+.kpi.hot::after{inset:0;border-radius:4px;background:repeating-conic-gradient(from 0deg at 30% 60%,rgba(255,255,255,.2) 0 8deg,transparent 8deg 20deg);z-index:-1}
+.kpi.hot{background:linear-gradient(135deg,#ff7a3d,var(--blaze) 45%,var(--blaze2));background-size:200% 200%;animation:heat 2.6s ease-in-out infinite}
+@keyframes heat{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
+.kpi.hot::before{content:"";position:absolute;inset:-7px;border-radius:9px;border:3px solid var(--blaze);z-index:-2;animation:aura 1.6s ease-out infinite}
+@keyframes aura{0%{opacity:.9;transform:scale(.96)}100%{opacity:0;transform:scale(1.14)}}
+.kpi.hot b{display:inline-block;transform-origin:left bottom}
+.kpi.hot .flm{position:absolute;right:8px;top:8px;width:26px;height:26px;color:#fff;filter:drop-shadow(2px 2px 0 var(--ink));animation:flick .9s ease-in-out infinite alternate}
+.kpi.hot .flm svg{width:100%;height:100%}
+@keyframes flick{0%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.12,.94) rotate(3deg)}100%{transform:scale(.95,1.1) rotate(-2deg)}}
+.kpi.hot .spk{position:absolute;bottom:6px;width:5px;height:9px;background:#fff;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);opacity:0;animation:spark 1.8s ease-out infinite}
+.kpi.hot s.spk:nth-of-type(1){left:18%}
+.kpi.hot s.spk:nth-of-type(2){left:46%;animation-delay:.6s}
+.kpi.hot s.spk:nth-of-type(3){left:74%;animation-delay:1.2s}
+@keyframes spark{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-58px) scale(1.2)}}
+.kpi.hot.up b{animation:levelNum .8s var(--spring)}
+@keyframes levelNum{0%{transform:scale(1)}30%{transform:scale(1.6) rotate(-6deg)}100%{transform:none}}
+.streak svg{animation:flick .9s ease-in-out infinite alternate;transform-origin:50% 90%}
+
+/* ring fills with a charge, then sparkles */
+.ring .fg{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.9,.1,1)}
+.ring.zap{animation:ringZap .6s var(--spring)}
+@keyframes ringZap{0%{transform:scale(1)}30%{transform:scale(1.14) rotate(-4deg)}100%{transform:none}}
+
+/* week tiles pop when a day is marked */
+.week i.new{animation:tileHit .6s var(--spring)}
+@keyframes tileHit{0%{transform:scale(2.2) rotate(-20deg)}100%{transform:none}}
+
+/* --- 6. Check-in impact: shake, halftone flash, shards, speed burst --- */
+.shake{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{0%,100%{translate:0 0}12%{translate:-11px 6px}25%{translate:10px -7px}38%{translate:-8px 4px}52%{translate:6px -3px}66%{translate:-4px 2px}80%{translate:2px -1px}}
+.boom .ht{position:absolute;inset:0;background:radial-gradient(var(--blaze) 2.2px,transparent 2.6px) 0 0/13px 13px;-webkit-mask:radial-gradient(circle at 50% 50%,#000 10%,transparent 62%);mask:radial-gradient(circle at 50% 50%,#000 10%,transparent 62%);opacity:0}
+.boom.go .ht{animation:htFlash .7s ease-out both}
+@keyframes htFlash{0%{opacity:0;transform:scale(.4)}20%{opacity:.95}100%{opacity:0;transform:scale(1.5)}}
+.boom .wf{position:absolute;inset:0;background:#fff;opacity:0}
+.boom.go .wf{animation:flash .22s ease-out both}
+.boom .sub{position:absolute;top:calc(50% + clamp(70px,15vw,130px));left:0;right:0;text-align:center;font-weight:900;font-stretch:70%;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(15px,3.6vw,22px);color:#fff;text-shadow:2px 2px 0 var(--ink),-1px -1px 0 var(--ink);opacity:0}
+.boom.go .sub{animation:subIn 1.25s var(--ease) both}
+@keyframes subIn{0%,20%{opacity:0;transform:translateY(16px)}35%{opacity:1;transform:none}78%{opacity:1}100%{opacity:0}}
+.shard{position:fixed;z-index:72;left:0;top:0;width:14px;height:22px;pointer-events:none;background:var(--blaze);border:2px solid var(--ink);clip-path:polygon(50% 0,100% 100%,0 70%);will-change:transform,opacity;animation:shard .8s cubic-bezier(.15,.8,.3,1) forwards}
+.shard.k{background:var(--ink)}
+.shard.w{background:#fff}
+@keyframes shard{0%{transform:translate(var(--x0),var(--y0)) rotate(0) scale(1.2);opacity:1}100%{transform:translate(var(--x1),var(--y1)) rotate(var(--r)) scale(.4);opacity:0}}
+.kanji{position:fixed;z-index:72;pointer-events:none;font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:28px;color:var(--blaze);text-shadow:2px 2px 0 var(--ink),-1px -1px 0 #fff;transform:translate(-50%,-50%);animation:sfx .9s var(--spring) forwards}
+@keyframes sfx{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-14deg)}30%{opacity:1;transform:translate(-50%,-90%) scale(1.15) rotate(-8deg)}100%{opacity:0;transform:translate(-50%,-150%) scale(1) rotate(-8deg)}}
+
+/* --- 7. Tap: halftone pop where your finger lands, ink press on buttons --- */
+.tapfx{position:fixed;z-index:80;left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;pointer-events:none;background:radial-gradient(var(--blaze) 2px,transparent 2.4px) 0 0/9px 9px;-webkit-mask:radial-gradient(circle,#000 35%,transparent 70%);mask:radial-gradient(circle,#000 35%,transparent 70%);animation:tapPop .45s ease-out forwards}
+.tapfx::after{content:"";position:absolute;inset:18px;border:3px solid var(--ink);border-radius:50%;animation:tapRing .45s ease-out forwards}
+@keyframes tapPop{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.3);opacity:0}}
+@keyframes tapRing{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.hi5.zap{animation:hiFive .55s var(--spring)}
+@keyframes hiFive{0%{transform:scale(1)}30%{transform:scale(1.3) rotate(-8deg)}100%{transform:none}}
+
+/* --- 8. Rank up: full-screen transformation --- */
+.lvl{position:fixed;inset:0;z-index:92;display:none;place-items:center;overflow:hidden;background:var(--ink);color:#fff;text-align:center}
+.lvl.on{display:grid}
+.lvl .rays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(240,90,26,.0) 0 5deg,rgba(240,90,26,.35) 5deg 8deg);animation:spin 5s linear infinite;-webkit-mask:radial-gradient(circle,transparent 8%,#000 30%,transparent 62%);mask:radial-gradient(circle,transparent 8%,#000 30%,transparent 62%)}
+.lvl .dots{position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.09) 1.4px,transparent 1.7px) 0 0/11px 11px}
+.lvl .core{position:relative;display:grid;justify-items:center;gap:10px}
+.lvl .badge{position:relative;width:150px;height:168px;display:grid;place-items:center}
+.lvl .hex{position:absolute;inset:0;background:var(--blaze);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.lvl .hex::before{content:"";position:absolute;inset:9px;background:var(--ink);clip-path:inherit}
+.lvl .ch{position:absolute;font-size:96px;font-weight:900;font-stretch:62%;line-height:1;color:var(--blaze);transform:skewX(-8deg)}
+.lvl .old{animation:oldOut .9s ease-in both}
+.lvl .new{opacity:0;animation:newIn .7s .95s var(--spring) both}
+.lvl .badge{animation:badgeCharge 1s ease-in both,badgeHit .5s .95s var(--spring) both}
+@keyframes badgeCharge{0%{transform:scale(.6)}20%{transform:scale(1)}40%{transform:translate(-4px,2px)}50%{transform:translate(4px,-2px)}60%{transform:translate(-5px,3px) scale(1.04)}70%{transform:translate(5px,-3px) scale(1.06)}80%{transform:translate(-6px,2px) scale(1.08)}90%{transform:translate(6px,-2px) scale(1.1)}100%{transform:scale(1.12)}}
+@keyframes badgeHit{0%{transform:scale(1.6)}100%{transform:scale(1)}}
+@keyframes oldOut{0%,70%{opacity:1;transform:skewX(-8deg)}100%{opacity:0;transform:skewX(-8deg) scale(.2)}}
+@keyframes newIn{0%{opacity:0;transform:skewX(-8deg) scale(3)}100%{opacity:1;transform:skewX(-8deg) scale(1)}}
+.lvl .wf{position:absolute;inset:0;background:#fff;opacity:0;animation:flash .45s .9s ease-out both}
+.lvl .ring2{position:absolute;left:50%;top:50%;width:160px;height:160px;margin:-80px;border:5px solid var(--blaze);border-radius:50%;opacity:0;animation:shock .9s .95s ease-out both}
+.lvl .ring2+.ring2{border-color:#fff;animation-delay:1.08s}
+@keyframes shock{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(4.5)}}
+.lvl h3{margin:16px 0 0;font-size:clamp(56px,14vw,120px);font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.85;transform:skewX(-10deg);text-shadow:6px 6px 0 var(--blaze),-2px -2px 0 #000;opacity:0;animation:titleHit .5s 1.05s var(--spring) both}
+.lvl p{margin:6px 0 0;font-size:clamp(20px,5vw,30px);font-weight:900;font-stretch:68%;text-transform:uppercase;letter-spacing:.06em;color:var(--blaze);opacity:0;animation:fadeUp .4s 1.3s var(--ease) both}
+.lvl .bar{width:min(320px,70vw);height:14px;border:2.5px solid #fff;border-radius:3px;overflow:hidden;opacity:0;animation:fadeUp .3s 1.4s both}
+.lvl .bar i{display:block;height:100%;background:repeating-linear-gradient(-55deg,var(--blaze) 0 8px,#ff7a3d 8px 14px);transform-origin:left;transform:scaleX(0);animation:charge 1s 1.5s cubic-bezier(.2,.9,.1,1) forwards}
+.lvl small{font-size:14px;color:rgba(255,255,255,.75);font-weight:650;opacity:0;animation:fadeUp .3s 1.7s both}
+.lvl button{margin-top:16px;opacity:0;animation:fadeUp .3s 1.9s both;pointer-events:auto}
+.lvl.out{animation:lvlOut .35s ease-in forwards}
+@keyframes lvlOut{to{opacity:0;transform:scale(1.08)}}
+
+/* --- 9. Squad up: avatars slam together --- */
+.crewhead .av{transition:none}
+.squad .crewhead .av{animation:avIn .6s var(--spring) both}
+.squad .crewhead .av:nth-child(2){animation-delay:.08s}
+.squad .crewhead .av:nth-child(3){animation-delay:.16s}
+.squad .crewhead .av:nth-child(4){animation-delay:.24s}
+@keyframes avIn{0%{transform:translateY(-60px) scale(1.6) rotate(-20deg);opacity:0}100%{transform:none;opacity:1}}
+
+/* --- Effects lab (preview only) --- */
+.fxlab{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px;padding:10px 12px;border:2.5px dashed var(--ink);border-radius:8px;background:#fff}
+.fxlab>span{font-weight:900;font-stretch:72%;text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin-right:4px}
+.fxlab button{border:2.5px solid var(--ink);border-radius:5px;background:var(--stone);font:inherit;font-weight:850;font-size:14px;padding:7px 11px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transform:skewX(-6deg)}
+.fxlab button:active{transform:skewX(-6deg) translate(3px,3px);box-shadow:none}
+.fxlab button.b{background:var(--blaze);color:#fff}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("fx")</script>
 </head>
 <body>
 
@@ -483,7 +681,7 @@ footer .big span{color:#fff;-webkit-text-stroke:0;text-shadow:6px 6px 0 var(--bl
     <div>
       <div class="demo" id="demo"><i></i><span>Preview with sample dads. Nothing is saved or sent.</span><button type="button" id="demoX" aria-label="Hide preview note">Got it</button></div><br>
       <div class="eyebrow"><svg><use href="#i-db"/></svg>Workout Buddies · Hero mode</div>
-      <h1 class="cond">Find a dad<br>who trains<br><em>when you do.</em></h1>
+      <h1 class="cond"><span class="ln ln1">Find a dad</span><br><span class="ln ln2">who trains</span><br><em class="ln ln3">when you do.</em></h1>
       <p>Tell us where you train and when you're free. We match you with dads nearby on the same clock. Plan the workout, check in after, keep the streak alive. Miss a day and your buddy gets a nudge to come get you.</p>
       <div class="ctas">
         <button class="btn btn-blaze" type="button" data-join><svg><use href="#i-db"/></svg>Find my buddy</button>
@@ -534,6 +732,7 @@ footer .big span{color:#fff;-webkit-text-stroke:0;text-shadow:6px 6px 0 var(--bl
 <section id="crew">
   <div class="wrap">
     <div class="sh"><h2 class="cond">My crew</h2><p>Your buddy, your week, your streak. This is the screen the reminders bring you back to.</p></div>
+    <div class="fxlab" aria-label="Try the effects (preview only)"><span>Try the effects</span><button type="button" class="b" data-fxk="checkin">Check-in</button><button type="button" data-fxk="goal">Goal hit</button><button type="button" data-fxk="rank">Rank up</button><button type="button" data-fxk="squad">Squad up</button><button type="button" data-fxk="intro">Replay intro</button></div>
     <div id="crewArea"></div>
   </div>
 </section>
@@ -564,7 +763,12 @@ footer .big span{color:#fff;-webkit-text-stroke:0;text-shadow:6px 6px 0 var(--bl
   <div class="foot" id="sheetFoot"></div>
 </aside>
 
-<div class="boom" id="boom" aria-hidden="true"><div class="burst"></div><b id="boomT">Showed up!</b></div>
+<div class="boom" id="boom" aria-hidden="true"><div class="wf"></div><div class="ht"></div><div class="burst"></div><b id="boomT">Showed up!</b><div class="sub" id="boomS"></div></div>
+<div class="intro" id="intro" aria-hidden="true"><div class="ip o"></div><div class="ip w"></div><div class="ip k"><div class="t"><small>Tampa Dads</small><b>Workout</b><b>Buddies</b></div></div><div class="flash"></div></div>
+<div class="lvl" id="lvl" aria-hidden="true" role="dialog" aria-label="Rank up"><div class="rays"></div><div class="dots"></div><div class="wf"></div><i class="ring2"></i><i class="ring2"></i>
+  <div class="core"><div class="badge"><div class="hex"></div><b class="ch old" id="lvOld">B</b><b class="ch new" id="lvNew">A</b></div>
+  <h3>Rank up!</h3><p id="lvName">A-Rank · Iron</p><div class="bar"><i></i></div><small id="lvNext"></small>
+  <button class="btn btn-blaze btn-sm" type="button" id="lvX">Keep going</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toastT"></span></div>
 
 <script src="../social.js"></script>
@@ -697,11 +901,11 @@ function renderCrew(){
       </div>
       ${rankBlock(streak)}
       <div class="ringrow">
-        <div class="ring"><svg viewBox="0 0 132 132"><circle class="bg" cx="66" cy="66" r="54"/><circle class="fg" cx="66" cy="66" r="54" stroke-dasharray="${C}" stroke-dashoffset="${off}"/></svg><div><b>${done}/${goal}</b><small>THIS WEEK</small></div></div>
+        <div class="ring"><svg viewBox="0 0 132 132"><circle class="bg" cx="66" cy="66" r="54"/><circle class="fg" cx="66" cy="66" r="54" stroke-dasharray="${C}" stroke-dashoffset="${FX?(ringPrev===null?C:ringPrev):off}" data-off="${off}"/></svg><div><b>${done}/${goal}</b><small>THIS WEEK</small></div></div>
         <div class="kpis">
-          <div class="kpi hot"><b>${streak} wks</b><span>Streak together</span></div>
+          <div class="kpi hot"><i class="flm" aria-hidden="true">${ico("fire")}</i><s class="spk"></s><s class="spk"></s><s class="spk"></s><b><span data-count="${streak}">${FX&&!crewShown?0:streak}</span> wks</b><span>Streak together</span></div>
           <div class="kpi"><b>${theirs.length}/${goal}</b><span>${esc(first)} this week</span></div>
-          <div class="kpi"><b>${23+done}</b><span>Workouts together</span></div>
+          <div class="kpi"><b data-count="${23+done}">${FX&&!crewShown?0:23+done}</b><span>Workouts together</span></div>
           <div class="kpi"><b>${done>=goal?"Hit":(goal-done)+" to go"}</b><span>To keep the streak</span></div>
         </div>
       </div>
@@ -802,14 +1006,14 @@ function ics(plan,who){
 /* ---------- toast ---------- */
 let tt;function toast(m){$("toastT").textContent=m;$("toast").classList.add("show");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("show"),2800)}
 
-function render(){renderMatches();renderCrew();save()}
+function render(){renderMatches();renderCrew();save();fxObserve();fxAfterCrew();fxRing()}
 
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
   const t=e.target.closest("button,a");if(!t)return;
   if(t.matches("[data-join]")){openSheet("join");return}
   if(t.matches("[data-close]")){closeSheet();return}
-  if(t.dataset.f){S.filter=t.dataset.f;renderMatches();save();return}
+  if(t.dataset.f){S.filter=t.dataset.f;[...seen].forEach(k=>k.startsWith("g:")&&seen.delete(k));renderMatches();save();fxObserve();return}
   if(t.dataset.pick){const k=t.dataset.pick,v=t.dataset.v;
     if(k==="types"||k==="slots"){const a=draft[k];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)}
     else draft[k]=(k==="area"||k==="goal")?Number(v):v;renderJoin();return}
@@ -818,10 +1022,10 @@ document.addEventListener("click",e=>{
     if(JOIN[step].key==="pledge"){if(!$("pledge").checked){toast("Tick the public-place promise to finish.");return}draft.pledge=true;S.me=draft;S.joined=true;S.filter="best";closeSheet();render();toast("You're in. Here are your best matches.");setTimeout(()=>$("find").scrollIntoView({behavior:"smooth"}),300);return}
     step++;renderJoin();return}
   if(t.dataset.req){if(!S.joined){openSheet("join");return}const d=DADS.find(x=>x.id===t.dataset.req);S.requested.push(d.id);render();toast(`Request sent to ${d.name.split(" ")[0]}.`);
-    setTimeout(()=>{if(!S.buddy){S.buddy=d.id;render();boom("Buddy<br>up!");toast(`Preview: ${d.name.split(" ")[0]} said yes. You're buddies.`);setTimeout(()=>$("crew").scrollIntoView({behavior:"smooth"}),600)}},1800);return}
+    setTimeout(()=>{if(!S.buddy){S.buddy=d.id;render();squadUp(null,"Buddy<br>up!",`${d.name.split(" ")[0]} is in`);toast(`Preview: ${d.name.split(" ")[0]} said yes. You're buddies.`);setTimeout(()=>$("crew").scrollIntoView({behavior:"smooth"}),600)}},1800);return}
   if(t.dataset.crew){if(!S.joined){openSheet("join");return}const c=CREWS.find(x=>x.id===t.dataset.crew);t.disabled=true;t.textContent="Asked";toast(`Asked to join ${c.name}.`);
-    setTimeout(()=>{S.crew=c.id;if(!S.buddy){}render();boom("Crew<br>up!");toast(`Preview: ${c.name} let you in.`);setTimeout(()=>$("crew").scrollIntoView({behavior:"smooth"}),600)},1800);return}
-  if(t.matches("[data-went]")){const k=dkey(new Date());if(!S.checks.includes(k)){S.checks.push(k);render();const n=S.checks.filter(c=>weekDays().some(d=>dkey(d)===c)).length;boom(n>=S.me.goal?"Goal<br>hit!":"Showed<br>up!");toast(n>=S.me.goal?"Weekly goal hit. Streak safe.":`Checked in. ${n} of ${S.me.goal} this week.`)}return}
+    setTimeout(()=>{S.crew=c.id;if(!S.buddy){}render();squadUp(null,"Crew<br>up!","Squad locked in");toast(`Preview: ${c.name} let you in.`);setTimeout(()=>$("crew").scrollIntoView({behavior:"smooth"}),600)},1800);return}
+  if(t.matches("[data-went]")){const k=dkey(new Date());const at=centerOf(t);if(S.checks.includes(k)){impact("Showed<br>up!","Already counted today",at);return}S.checks.push(k);render();const n=S.checks.filter(c=>weekDays().some(d=>dkey(d)===c)).length;impact(n>=S.me.goal?"Goal<br>hit!":"Showed<br>up!",n>=S.me.goal?"Streak safe":`${n} of ${S.me.goal} this week`,at);{const ti=(new Date().getDay()+6)%7;const w=document.querySelectorAll("#crewArea .week i")[ti];if(w)w.classList.add("new")}toast(n>=S.me.goal?"Weekly goal hit. Streak safe.":`Checked in. ${n} of ${S.me.goal} this week.`);return}
   if(t.matches("[data-ics]")){const p=partner();const blob=new Blob([ics(nextPlan(),p.members[0].split(" ")[0])],{type:"text/calendar"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="workout-buddies.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Calendar invite downloaded. Open it to add.");return}
   if(t.matches("[data-plan]")){openSheet("plan");return}
   if(t.matches("[data-saveplan]")){const [h,m]=$("p-time").value.split(":").map(Number);const d=new Date($("p-day").value+"T00:00");d.setHours(h,m,0,0);
@@ -829,13 +1033,13 @@ document.addEventListener("click",e=>{
     if(/\d+\s+\w+\s+(st|street|ave|avenue|dr|drive|ln|lane|ct|court|rd|road|blvd|way|cir)\b/i.test(where)){toast("Pick a public spot, not a street address.");return}
     S.plans.push({at:d.toISOString(),what:$("p-what").value,where,note:$("p-note").value.trim()});closeSheet();render();toast("Plan sent. It's on both calendars.");return}
   if(t.matches("[data-nudge]")){S.nudged=dkey(new Date());render();toast("Preview: nudge sent.");return}
-  if(t.dataset.hi5){const i=S.hi5.indexOf(t.dataset.hi5);i<0?S.hi5.push(t.dataset.hi5):S.hi5.splice(i,1);render();return}
+  if(t.dataset.hi5){const id=t.dataset.hi5;const at=centerOf(t);const i=S.hi5.indexOf(id);i<0?S.hi5.push(id):S.hi5.splice(i,1);render();if(i<0){const nb=document.querySelector(`[data-hi5="${id}"]`);if(nb)nb.classList.add("zap");shards(at[0],at[1],8);sfx(at[0],at[1]-20,"Slap!")}return}
   if(t.matches("[data-report]")){openSheet("report");return}
   if(t.matches("[data-leave],[data-sendreport]")){const rep=t.matches("[data-sendreport]");const block=rep&&$("r-block").checked;
     if(block&&S.buddy)S.blocked.push(S.buddy);S.buddy=null;S.crew=null;S.requested=[];closeSheet();render();toast(rep?(block?"Report sent and blocked. Thanks for flagging it.":"Report sent. Thanks for flagging it."):"You left. No message is sent.");return}
   if(t.matches("[data-share]")){const p=partner();const msg=`${p.kind==="pair"?"Me and "+p.members[0].split(" ")[0]:"Our crew"}: ${5+(S.checks.length>=S.me.goal?1:0)} weeks straight. Tampa dads, find your workout buddy:`;
     if(window.TD&&TD.share)TD.share({url:"https://tampa-dads-meetup.tampadads.workers.dev/buddies/",title:"Workout Buddies | Tampa Dads Meetup",text:msg,heading:"Share your streak"});else toast("Sharing opens here on the live site.");return}
-  if(t.id==="resetDemo"){e.preventDefault();S=fresh();localStorage.removeItem(KEY);render();scrollTo({top:0,behavior:"smooth"});toast("Preview reset.");return}
+  if(t.id==="resetDemo"){e.preventDefault();crewShown=false;ringPrev=null;streakPrev=null;seen.clear();S=fresh();localStorage.removeItem(KEY);render();scrollTo({top:0,behavior:"smooth"});toast("Preview reset.");return}
   if(t.id==="demoX"){$("demo").hidden=true;return}
 });
 document.addEventListener("change",e=>{const k=e.target.dataset.rem;if(!k)return;S.reminders[k]=e.target.checked;save();
@@ -843,7 +1047,84 @@ document.addEventListener("change",e=>{const k=e.target.dataset.rem;if(!k)return
 $("scrim").addEventListener("click",closeSheet);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sheet").classList.contains("open"))closeSheet()});
 const nav=$("nav");const onS=()=>nav.classList.toggle("solid",scrollY>innerHeight*.6-72);addEventListener("scroll",onS,{passive:true});onS();
-render();
+
+/* ===================== EFFECTS ===================== */
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FX=!RM;
+const seen=new Set();let crewShown=false,ringPrev=null,streakPrev=null,rankPrev=null;
+const io=FX&&"IntersectionObserver" in window?new IntersectionObserver(es=>{
+  let n=0;es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
+    el.style.animationDelay=(n++*90)+"ms";el.classList.add("in");
+    if(el.querySelector(".ring"))setTimeout(()=>{fxRing();countUp(el)},250);
+  });
+},{threshold:.18,rootMargin:"0px 0px -6% 0px"}):null;
+function keyOf(el,i){const b=el.querySelector(".who b,b,h3");return (el.closest("#crews")?"c:":el.closest("#grid")?"g:":"")+(b?b.textContent:i)}
+function fxObserve(){
+  if(!io)return;
+  document.querySelectorAll(".sh,.step,.safe>div").forEach(el=>{if(el.dataset.fx)return;el.dataset.fx=1;el.classList.add("rv");io.observe(el)});
+  document.querySelectorAll("#grid .mcard,#crews .mcard").forEach((el,i)=>{const k=keyOf(el,i);if(seen.has(k))return;seen.add(k);el.classList.add("rv",i%2?"r":"l");io.observe(el)});
+  if(!crewShown){const ps=document.querySelectorAll("#crewArea .panelx,#crewArea .empty");if(ps.length){crewShown=true;ps.forEach((el,i)=>{el.classList.add("rv",i?"r":"l");io.observe(el)})}}
+}
+function fxRing(){document.querySelectorAll(".ring .fg[data-off]").forEach(c=>{const panel=c.closest(".rv");if(panel&&!panel.classList.contains("in"))return;requestAnimationFrame(()=>requestAnimationFrame(()=>c.setAttribute("stroke-dashoffset",c.dataset.off)))})}
+function countUp(root){if(!FX)return;root.querySelectorAll("[data-count]").forEach(el=>{const to=+el.dataset.count;const t0=performance.now();const d=700;
+  const f=t=>{const k=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+function shards(x,y,n){if(!FX)return;const mob=innerWidth<700;n=n||(mob?12:20);
+  for(let i=0;i<n;i++){const s=document.createElement("i");s.className="shard"+(i%3===1?" k":i%5===0?" w":"");
+    const a=(Math.PI*2*i/n)+Math.random()*.5;const dist=(mob?110:170)+Math.random()*(mob?90:140);
+    s.style.cssText=`--x0:${x-7}px;--y0:${y-11}px;--x1:${x-7+Math.cos(a)*dist}px;--y1:${y-11+Math.sin(a)*dist}px;--r:${Math.round(Math.random()*720-360)}deg;animation-delay:${Math.random()*60}ms`;
+    document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}
+const SFX=["Bam!","Pow!","Boom!","Wham!"];
+function sfx(x,y,txt){if(!FX)return;const k=document.createElement("b");k.className="kanji";k.textContent=txt||SFX[Math.random()*SFX.length|0];k.style.left=x+"px";k.style.top=y+"px";document.body.appendChild(k);setTimeout(()=>k.remove(),950)}
+function shake(el){if(!FX||!el)return;el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),480)}
+function centerOf(el){if(!el)return [innerWidth/2,innerHeight/2];const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
+function impact(label,sub,from){
+  const [x,y]=Array.isArray(from)?from:centerOf(from);
+  if(FX){shards(x,y);sfx(x,y-30);setTimeout(()=>{shake($("crew"));shake($("nav"))},120);if(navigator.vibrate)try{navigator.vibrate([30,40,60])}catch(_){}}
+  $("boomS").textContent=sub||"";boom(label);
+}
+function fxAfterCrew(){
+  const ring=document.querySelector("#crewArea .ring");if(ring&&FX&&ringPrev!==null){const fg=ring.querySelector(".fg");if(fg&&fg.dataset.off!==String(ringPrev)){ring.classList.add("zap")}}
+  const fg=document.querySelector("#crewArea .ring .fg");ringPrev=fg?fg.dataset.off:null;
+  const hot=document.querySelector("#crewArea .kpi.hot [data-count]");const st=hot?+hot.dataset.count:null;
+  if(st!==null&&streakPrev!==null&&st>streakPrev&&FX){const h=hot.closest(".kpi");h.classList.add("up");
+    const a=rankOf(streakPrev),b=rankOf(st);if(a!==b){const i=RANKS.indexOf(b);setTimeout(()=>rankUp(a,b,RANKS[i+1]),1400)}}
+  streakPrev=st;
+}
+function rankUp(fromR,toR,toNext){
+  if(!FX){toast(`Rank up: ${toR[1]}-Rank ${toR[2]}`);return}
+  const L=$("lvl");$("lvOld").textContent=fromR[1];$("lvNew").textContent=toR[1];$("lvName").textContent=`${toR[1]}-Rank · ${toR[2]}`;
+  $("lvNext").textContent=toNext?`${toNext[0]-toR[0]} more weeks together to ${toNext[1]}-Rank ${toNext[2]}`:"Top rank. You two are legends.";
+  L.classList.remove("out");L.classList.remove("on");void L.offsetWidth;L.classList.add("on");L.setAttribute("aria-hidden","false");
+  setTimeout(()=>{if(L.classList.contains("on"))shake(L)},900);
+  clearTimeout(rankUp.t);rankUp.t=setTimeout(closeRank,5200);
+}
+function closeRank(){const L=$("lvl");if(!L.classList.contains("on"))return;L.classList.add("out");setTimeout(()=>{L.classList.remove("on","out");L.setAttribute("aria-hidden","true")},350)}
+function squadUp(from,label,sub){const d=document.querySelector("#crewArea .dash");if(d){d.classList.remove("squad");void d.offsetWidth;d.classList.add("squad")}impact(label||"Squad<br>up!",sub||"Crew locked in",from)}
+function intro(force){
+  const h=document.querySelector(".hero");
+  if(!FX){h.classList.add("live");return}
+  let first=false;try{first=!sessionStorage.getItem("td_intro")}catch(_){}
+  if(!first&&!force){h.classList.remove("live");void h.offsetWidth;h.classList.add("live");return}
+  try{sessionStorage.setItem("td_intro","1")}catch(_){}
+  const I=$("intro");I.classList.remove("on");void I.offsetWidth;I.classList.add("on");h.classList.remove("live");
+  if(force)scrollTo({top:0});
+  setTimeout(()=>{void h.offsetWidth;h.classList.add("live")},1250);
+  setTimeout(()=>I.classList.remove("on"),2000);
+}
+/* tap: halftone pop + ink press */
+document.addEventListener("pointerdown",e=>{if(!FX)return;const t=e.target.closest(".btn,.hi5,.slot,.chip,[data-f],.icon,.fxlab button,.filters button");if(!t)return;
+  const d=document.createElement("i");d.className="tapfx";d.style.left=e.clientX+"px";d.style.top=e.clientY+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),480)},{passive:true});
+/* effects lab */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-fxk]");if(!b)return;const k=b.dataset.fxk;
+  if(k==="checkin"){impact("Showed<br>up!","+1 this week",b);const t=document.querySelector("#crewArea .week i.me,#crewArea .week i.both");if(t){t.classList.remove("new");void t.offsetWidth;t.classList.add("new")}const r=document.querySelector("#crewArea .ring");if(r){r.classList.remove("zap");void r.offsetWidth;r.classList.add("zap")}}
+  if(k==="goal"){impact("Goal<br>hit!","Streak safe",b);const h=document.querySelector("#crewArea .kpi.hot");if(h){h.classList.remove("up");void h.offsetWidth;h.classList.add("up")}}
+  if(k==="rank"){const w=5;const r=rankOf(w);const i=RANKS.indexOf(r);rankUp(r,RANKS[i+1],RANKS[i+2])}
+  if(k==="squad")squadUp(b);
+  if(k==="intro")intro(true);
+});
+
+$("lvX").addEventListener("click",closeRank);$("lvl").addEventListener("click",e=>{if(e.target.id==="lvl")closeRank()});
+render();intro();
 </script>
 </body>
 </html>
