@@ -85,7 +85,7 @@ nav .btn{min-height:46px;padding:0 22px;font-size:15px;background:var(--ink);box
 .trust svg{width:18px;height:18px;color:var(--blaze)}
 .stage{position:relative;aspect-ratio:1/1.02;clip-path:ellipse(0% 0% at 70% 60%);animation:wipe 1.3s var(--out) .15s forwards}
 @keyframes wipe{to{clip-path:ellipse(100% 100% at 50% 50%)}}
-.holo{position:absolute;inset:4% 10% 6%;border-radius:34px;overflow:hidden;background:#0e0e0e;transform-style:preserve-3d;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--out);box-shadow:0 40px 80px -30px rgba(21,25,28,.45)}
+.holo{position:absolute;inset:4% 10% 6%;border-radius:34px;overflow:hidden;background:#fff;transform-style:preserve-3d;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--out);box-shadow:0 40px 80px -30px rgba(21,25,28,.45)}
 .holo.live{transition:transform .08s linear}
 .holo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateZ(40px)}
 .holo::after{content:"";position:absolute;inset:0;transform:translateZ(41px);border-radius:inherit;pointer-events:none;mix-blend-mode:soft-light;opacity:var(--ho,0);transition:opacity .4s;
@@ -120,7 +120,7 @@ section{padding:clamp(56px,8vw,110px) 0}
 .card{background:var(--stone);border-radius:24px;padding:12px 12px 16px;display:flex;flex-direction:column;position:relative;opacity:0;transform:translateY(24px);transition:opacity .6s var(--out),transform .6s var(--out)}
 .card.in{opacity:1;transform:none}
 .card[hidden]{display:none}
-.shot{position:relative;display:block;aspect-ratio:3/4;border-radius:16px;overflow:hidden;cursor:pointer;background:#0e0e0e}
+.shot{position:relative;display:block;aspect-ratio:3/4;border-radius:16px;overflow:hidden;cursor:pointer;background:#fff}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s var(--ease),filter .35s var(--ease),transform .6s var(--out)}
 .shot .alt{clip-path:circle(0% at var(--cx,50%) var(--cy,50%));transition:clip-path .6s var(--out)}
 @media(hover:hover){.shot:hover .alt{clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}.shot:hover img{transform:scale(1.03)}}
@@ -153,7 +153,7 @@ section{padding:clamp(56px,8vw,110px) 0}
 .sc h3{font-size:clamp(44px,5.6vw,84px);margin:14px 0}
 .sc p{font-size:18px;max-width:420px;margin:0;opacity:.88}
 .sc .art{position:relative}
-.sc .art{background:#0e0e0e}
+.sc .art{background:#fff}
 .sc .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){.sc{grid-template-columns:minmax(0,1fr);min-height:0}.sc .art{height:190px;order:-1}}
 
