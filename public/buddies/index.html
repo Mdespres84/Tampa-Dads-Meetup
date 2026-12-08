@@ -301,6 +301,149 @@ footer .row .sp{margin-left:auto}
 }
 .navbud{display:none;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:15px;margin-left:auto;padding:0 12px;min-height:44px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor}
 .navbud svg{width:18px;height:18px}
+
+/* =================== HERO MODE ===================
+   Original anime-hero skin: inked outlines, hard offset shadows, halftone dots,
+   speed lines, slanted titles, rank badges and impact bursts. Same palette:
+   stone and ink with one blaze orange. No characters or marks from any existing series. */
+:root{--k:3px solid var(--ink);--hs:6px 6px 0 var(--ink)}
+body{background:var(--stone) radial-gradient(rgba(21,25,28,.11) 1.1px,transparent 1.3px) 0 0/9px 9px}
+h2.cond,.step h3,.panelx h3,.empty h3,.sheet header h2{display:inline-block;transform:skewX(-9deg);text-shadow:3px 3px 0 var(--blaze)}
+h2.cond{font-size:clamp(50px,7.6vw,108px)}
+.sh{position:relative}
+.sh::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:6px;background:repeating-linear-gradient(-60deg,var(--ink) 0 10px,transparent 10px 18px);opacity:.9}
+.sh p{color:var(--ink2);font-weight:600}
+.btn{border-radius:6px;border:var(--k);box-shadow:4px 4px 0 var(--ink);font-weight:850;text-transform:uppercase;letter-spacing:.02em;font-stretch:88%}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn-blaze{box-shadow:4px 4px 0 var(--ink)}
+.btn-line{background:transparent;color:#fff;border-color:#fff;box-shadow:4px 4px 0 var(--blaze)}
+.btn-soft{background:#fff}
+.hero .btn,.next .btn,.lock .btn,.mcard.crew .btn{border-color:#fff}
+.hero .btn-blaze,.lock .btn-blaze,.mcard.crew .btn-blaze{box-shadow:4px 4px 0 #fff}
+.next .btn-soft{background:transparent;color:#fff;box-shadow:4px 4px 0 rgba(255,255,255,.35)}
+.went{background:var(--ok)!important;box-shadow:4px 4px 0 #fff!important}
+nav.solid{background:var(--white);box-shadow:0 3px 0 var(--ink)}
+nav .btn{min-height:44px}
+.navbud{border-radius:6px;box-shadow:inset 0 0 0 2.5px currentColor}
+.chip{border:2.5px solid var(--ink);border-radius:6px;font-weight:800}
+.chip[aria-pressed=true]{background:var(--blaze);border-color:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--ink)}
+
+/* hero: speed lines radiating from the card */
+.hero{background:var(--ink)}
+.hero::before{background:
+  radial-gradient(42% 52% at 78% 48%,rgba(240,90,26,.38),rgba(240,90,26,0) 70%),
+  repeating-conic-gradient(from 0deg at 78% 48%,rgba(255,255,255,0) 0deg 3.2deg,rgba(255,255,255,.07) 3.2deg 4deg);
+  -webkit-mask:radial-gradient(120% 120% at 78% 48%,transparent 14%,#000 40%);mask:radial-gradient(120% 120% at 78% 48%,transparent 14%,#000 40%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:var(--stone);clip-path:polygon(0 100%,0 40%,8% 85%,17% 25%,29% 80%,41% 10%,55% 75%,66% 30%,78% 90%,89% 35%,100% 70%,100% 100%)}
+.hero h1{transform:skewX(-9deg);text-shadow:5px 5px 0 var(--blaze)}
+.hero h1 em{color:var(--blaze);text-shadow:5px 5px 0 #000,-2px -2px 0 #fff}
+.eyebrow{color:#fff;background:var(--blaze);padding:6px 12px 6px 10px;border:2.5px solid #fff;transform:skewX(-9deg);box-shadow:4px 4px 0 #000}
+.eyebrow svg{color:#fff}
+.stats b{color:var(--blaze);text-shadow:3px 3px 0 #000}
+.demo{border-radius:6px}
+.pcard{border:3px solid #fff;outline:3px solid var(--ink);border-radius:8px;box-shadow:12px 12px 0 var(--blaze);transform:rotate(2deg)}
+.av{box-shadow:0 0 0 3px var(--ink)!important;border:2px solid #fff}
+.week i{border-radius:5px;border:2.5px solid var(--ink);background:#fff}
+.week i.both{background:var(--blaze);box-shadow:3px 3px 0 var(--ink)}
+.week i.me{background:var(--ink)}
+.nextup{border:2.5px solid var(--ink);border-radius:6px;background:#fff}
+.rk{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-stretch:70%;font-size:15px;text-transform:uppercase;background:var(--ink);color:#fff;padding:3px 9px 3px 5px;border-radius:4px;transform:skewX(-9deg)}
+.rk i{display:grid;place-items:center;width:22px;height:22px;background:var(--blaze);color:#fff;font-style:normal;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.streak{font-weight:900}
+
+/* panels: manga frames */
+.step,.mcard,.panelx,.empty,.lock{border:var(--k);border-radius:8px;box-shadow:var(--hs)}
+.step{background:#fff;position:relative;overflow:hidden}
+.step::before{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;background:repeating-conic-gradient(from 0deg,rgba(240,90,26,.16) 0deg 6deg,transparent 6deg 14deg);border-radius:50%}
+.step .n{position:relative;width:56px;height:56px;border-radius:0;background:var(--blaze);font-size:24px;font-stretch:70%;font-weight:900;clip-path:polygon(50% 0,61% 32%,98% 35%,68% 56%,79% 92%,50% 70%,21% 92%,32% 56%,2% 35%,39% 32%)}
+.step .n::after{content:none}
+.find{background:transparent}
+.mcard{background:#fff;position:relative}
+.mcard::before{content:"DAD FILE";position:absolute;top:-3px;right:18px;background:var(--ink);color:#fff;font-size:10px;font-weight:900;letter-spacing:.14em;padding:3px 8px;border-radius:0 0 4px 4px}
+.mcard.crew{background:var(--ink);border-color:var(--ink);box-shadow:6px 6px 0 var(--blaze)}
+.mcard.crew::before{content:"CREW";background:var(--blaze)}
+.mcard.crew .av{box-shadow:0 0 0 3px var(--ink)!important}
+.pct{color:var(--ink);text-shadow:2px 2px 0 var(--blaze);font-size:34px}
+.mcard.crew .pct{color:#fff}
+.pw{height:12px;border:2.5px solid var(--ink);border-radius:3px;background:repeating-linear-gradient(90deg,#fff 0 9px,var(--stone) 9px 11px);overflow:hidden}
+.pw i{display:block;height:100%;background:repeating-linear-gradient(-55deg,var(--blaze) 0 8px,var(--blaze2) 8px 14px)}
+.mcard.crew .pw{border-color:#fff;background:rgba(255,255,255,.12)}
+.tags span{background:#fff;border:2px solid var(--ink);border-radius:4px;font-weight:750}
+.mcard.crew .tags span{background:transparent;border-color:rgba(255,255,255,.5)}
+.lock{border-color:var(--ink);box-shadow:6px 6px 0 var(--blaze)}
+
+/* crew screen */
+.panelx{background:#fff}
+.kpi{background:#fff;border:2.5px solid var(--ink);border-radius:6px}
+.kpi.hot{background:var(--blaze);color:#fff;position:relative;overflow:hidden}
+.kpi.hot b{color:#fff;text-shadow:2px 2px 0 var(--ink)}
+.kpi.hot span{color:#fff}
+.kpi.hot::after{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(rgba(255,255,255,.16) 0 8deg,transparent 8deg 20deg);pointer-events:none}
+.ring .bg{stroke:var(--stone)}
+.ring circle{stroke-width:14}
+.ring .fg{stroke-linecap:butt;filter:drop-shadow(2px 2px 0 var(--ink))}
+.rank{display:flex;align-items:center;gap:16px;margin:20px 0 0;padding:14px 16px;background:var(--ink);color:#fff;border-radius:8px;position:relative;overflow:hidden}
+.rank::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 12% 50%,transparent 0 5deg,rgba(255,255,255,.06) 5deg 7deg);pointer-events:none}
+.emb{position:relative;flex:none;width:70px;height:78px;display:grid;place-items:center;background:var(--blaze);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.emb::before{content:"";position:absolute;inset:5px;background:var(--ink);clip-path:inherit}
+.emb b{position:relative;font-size:42px;font-stretch:65%;font-weight:900;line-height:1;color:var(--blaze);transform:skewX(-8deg)}
+.rank div{position:relative;flex:1}
+.rank small{display:block;font-size:11px;font-weight:900;letter-spacing:.16em;color:rgba(255,255,255,.6)}
+.rank strong{display:block;font-size:26px;font-stretch:68%;font-weight:900;text-transform:uppercase;line-height:1.05;transform:skewX(-8deg);transform-origin:left}
+.xp{height:12px;margin:8px 0 6px;border:2px solid #fff;border-radius:3px;overflow:hidden;background:rgba(255,255,255,.08)}
+.xp i{display:block;height:100%;background:repeating-linear-gradient(-55deg,var(--blaze) 0 8px,#ff7a3d 8px 14px)}
+.rank span{font-size:13.5px;color:rgba(255,255,255,.8);font-weight:600}
+.next{border:3px solid var(--ink);border-radius:8px;box-shadow:6px 6px 0 var(--blaze);position:relative;overflow:hidden}
+.next::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-75deg,transparent 0 26px,rgba(255,255,255,.04) 26px 28px);pointer-events:none}
+.next>*{position:relative}
+.date{border:2.5px solid #fff;border-radius:6px;transform:skewX(-6deg)}
+.hi5{border:2px solid var(--ink);border-radius:5px;background:#fff;font-weight:850}
+.hi5[aria-pressed=true]{box-shadow:2px 2px 0 var(--ink)}
+.icon{border:2.5px solid var(--ink);border-radius:6px;background:#fff}
+.cost{border:1.5px solid currentColor;border-radius:4px}
+.sw span{border:2px solid var(--ink);border-radius:5px;background:#fff}
+.sw span::after{border-radius:3px;background:var(--ink);top:2px;left:2px;box-shadow:none}
+.sw input:checked+span{background:var(--blaze)}
+.sw input:checked+span::after{background:#fff;box-shadow:0 0 0 2px var(--ink)}
+
+/* safety + footer */
+.safe div{border-top:0;background:#fff;border:var(--k);border-radius:8px;box-shadow:var(--hs);padding:18px}
+footer{position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 85% 30%,transparent 0 3.5deg,rgba(240,90,26,.1) 3.5deg 4.5deg);pointer-events:none}
+footer .wrap{position:relative}
+footer .big{transform:skewX(-9deg);transform-origin:left;text-shadow:6px 6px 0 var(--blaze)}
+footer .big span{color:#fff;-webkit-text-stroke:0;text-shadow:6px 6px 0 var(--blaze)}
+
+/* sheet + toast */
+.sheet{background:#fff;border-left:4px solid var(--ink)}
+.x{border:2.5px solid var(--ink);border-radius:6px;background:#fff}
+.prog{height:12px;border:2.5px solid var(--ink);border-radius:3px}
+.prog i{background:repeating-linear-gradient(-55deg,var(--blaze) 0 8px,var(--blaze2) 8px 14px)}
+.slot{border:2.5px solid var(--ink);border-radius:6px}
+.slot[aria-pressed=true]{background:var(--blaze);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.check{border:2.5px solid var(--ink);border-radius:6px;background:#fff}
+.f input,.f select{border:2.5px solid var(--ink);border-radius:6px}
+.reasons label{border:2.5px solid var(--ink);border-radius:6px}
+.toast{border:3px solid #fff;border-radius:6px;box-shadow:5px 5px 0 var(--blaze);font-weight:800}
+
+/* impact burst on check-in */
+.boom{position:fixed;inset:0;z-index:70;display:grid;place-items:center;pointer-events:none;visibility:hidden}
+.boom::before{content:"";position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(21,25,28,0) 0 4deg,rgba(21,25,28,.55) 4deg 5.5deg);-webkit-mask:radial-gradient(circle at 50% 50%,transparent 18%,#000 55%);mask:radial-gradient(circle at 50% 50%,transparent 18%,#000 55%);opacity:0}
+.burst{position:absolute;width:min(560px,92vw);aspect-ratio:1;background:var(--ink);clip-path:polygon(50% 0,58% 30%,82% 8%,72% 37%,100% 30%,77% 52%,98% 72%,69% 66%,76% 96%,55% 74%,42% 100%,38% 71%,10% 88%,26% 60%,0 52%,27% 41%,8% 16%,38% 28%);transform:scale(.2) rotate(-12deg)}
+.burst::after{content:"";position:absolute;inset:14px;background:var(--blaze);clip-path:inherit}
+.boom b{position:relative;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(54px,13vw,110px);line-height:.85;color:#fff;text-align:center;transform:skewX(-10deg) scale(.4);text-shadow:5px 5px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink);opacity:0}
+.boom.go{visibility:visible}
+.boom.go::before{animation:bmLines 1.25s var(--ease) forwards}
+.boom.go .burst{animation:bmBurst 1.25s var(--spring) forwards}
+.boom.go b{animation:bmText 1.25s var(--spring) forwards}
+@keyframes bmLines{0%{opacity:0}15%{opacity:1}75%{opacity:1}100%{opacity:0}}
+@keyframes bmBurst{0%{transform:scale(.2) rotate(-12deg);opacity:1}25%{transform:scale(1) rotate(0)}75%{transform:scale(1.04) rotate(2deg);opacity:1}100%{transform:scale(1.25) rotate(4deg);opacity:0}}
+@keyframes bmText{0%{opacity:0;transform:skewX(-10deg) scale(.4)}25%{opacity:1;transform:skewX(-10deg) scale(1.08)}35%{transform:skewX(-10deg) scale(1)}75%{opacity:1}100%{opacity:0;transform:skewX(-10deg) scale(1.15)}}
+@media(max-width:760px){
+  h2.cond{font-size:clamp(46px,13vw,72px)}
+  .pcard{transform:rotate(1deg);box-shadow:8px 8px 0 var(--blaze);width:calc(100% - 10px)}
+  .rank strong{font-size:22px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -337,7 +480,7 @@ footer .row .sp{margin-left:auto}
   <div class="wrap">
     <div>
       <div class="demo" id="demo"><i></i><span>Preview with sample dads. Nothing is saved or sent.</span><button type="button" id="demoX" aria-label="Hide preview note">Got it</button></div><br>
-      <div class="eyebrow"><svg><use href="#i-db"/></svg>Workout Buddies</div>
+      <div class="eyebrow"><svg><use href="#i-db"/></svg>Workout Buddies · Hero mode</div>
       <h1 class="cond">Find a dad<br>who trains<br><em>when you do.</em></h1>
       <p>Tell us where you train and when you're free. We match you with dads nearby on the same clock. Plan the workout, check in after, keep the streak alive. Miss a day and your buddy gets a nudge to come get you.</p>
       <div class="ctas">
@@ -359,6 +502,7 @@ footer .row .sp{margin-left:auto}
       <div class="week">
         <div><i class="both"><svg><use href="#i-ck"/></svg></i>M</div><div><i></i>T</div><div><i class="both"><svg><use href="#i-ck"/></svg></i>W</div><div><i class="me"><svg><use href="#i-ck"/></svg></i>T</div><div><i></i>F</div><div><i></i>S</div><div><i></i>S</div>
       </div>
+      <div style="margin:-4px 0 12px"><span class="rk"><i>B</i>Hero rank · Steady</span></div>
       <div class="nextup"><svg><use href="#i-cal"/></svg><div><b>Sat 7:00 AM · Run + pushups</b><span>Neighborhood park loop · Marcus is in</span></div></div>
     </div>
   </div>
@@ -418,6 +562,7 @@ footer .row .sp{margin-left:auto}
   <div class="foot" id="sheetFoot"></div>
 </aside>
 
+<div class="boom" id="boom" aria-hidden="true"><div class="burst"></div><b id="boomT">Showed up!</b></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toastT"></span></div>
 
 <script src="../social.js"></script>
@@ -482,6 +627,7 @@ function matchCard(d){
   const btn=isBuddy?`<a class="btn btn-ink btn-sm" href="#crew">${ico("ck")}Your buddy</a>`:req?`<button class="btn btn-soft btn-sm" disabled>Request sent</button>`:`<button class="btn btn-blaze btn-sm" data-req="${d.id}">${ico("plus")}Send buddy request</button>`;
   return `<article class="mcard">
     <div class="who"><span class="av" style="background:${color(d.name)}">${ini(d.name)}</span><div><b>${esc(d.name)}</b><small>${esc(AREAS[d.area].split(" /")[0])} · ${esc(d.kids)}</small></div><div class="pct">${pct}%<small>match</small></div></div>
+    <div class="pw" aria-hidden="true"><i style="width:${pct}%"></i></div>
     <ul class="why">${why.slice(0,3).map(w=>`<li>${ico("ck")}${esc(w)}</li>`).join("")||`<li>${ico("ck")}Open to new times</li>`}</ul>
     <p style="margin:0;font-size:15px;color:var(--ink2)">"${esc(d.line)}"</p>
     <div class="tags">${d.types.map(t=>`<span>${esc(t)}</span>`).join("")}<span>${d.goal}x a week</span></div>
@@ -500,6 +646,7 @@ function renderMatches(){
   $("crews").innerHTML=CREWS.map(c=>{const {pct,why}=score(c);const mine=S.crew===c.id;const full=c.members.length>=c.max;
     return `<article class="mcard crew">
       <div class="who"><div class="stack">${c.members.map(m=>`<span class="av" style="background:${color(m)}">${ini(m)}</span>`).join("")}</div><div class="pct">${pct}%<small style="color:rgba(255,255,255,.6)">match</small></div></div>
+      <div class="pw" aria-hidden="true"><i style="width:${pct}%"></i></div>
       <div><b style="font-size:22px;display:block">${esc(c.name)}</b><small style="color:rgba(255,255,255,.7)">${esc(AREAS[c.area].split(" /")[0])} · ${c.members.length} of ${c.max} dads · ${c.goal}x a week</small></div>
       <ul class="why">${why.slice(0,2).map(w=>`<li>${ico("ck")}${esc(w)}</li>`).join("")}</ul>
       <p style="margin:0;font-size:15px;color:rgba(255,255,255,.8)">${esc(c.line)}</p>
@@ -516,12 +663,19 @@ function nextPlan(){
   const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));d.setHours(7,0,0,0);
   return {at:d.toISOString(),what:S.me.types[0]||"Workout",where:"Neighborhood park loop",note:"Bring water. Stroller welcome."};
 }
+const RANKS=[[0,"D","Rookie"],[2,"C","Rising"],[4,"B","Steady"],[8,"A","Iron"],[16,"S","Legend"]];
+function rankOf(w){let r=RANKS[0];for(const x of RANKS)if(w>=x[0])r=x;return r}
+function rankBlock(w){const r=rankOf(w);const i=RANKS.indexOf(r);const nx=RANKS[i+1];
+  const pct=nx?Math.round(100*(w-r[0])/(nx[0]-r[0])):100;
+  return `<div class="rank"><div class="emb" aria-hidden="true"><b>${r[1]}</b></div><div><small>HERO RANK</small><strong>${r[1]}-Rank · ${r[2]}</strong><div class="xp" aria-hidden="true"><i style="width:${Math.max(6,pct)}%"></i></div><span>${nx?`${nx[0]-w} more ${nx[0]-w===1?"week":"weeks"} together to ${nx[1]}-Rank ${nx[2]}`:"Top rank. Keep the streak alive."}</span></div></div>`}
+function boom(t){const b=$("boom");$("boomT").innerHTML=t;b.classList.remove("go");void b.offsetWidth;b.classList.add("go");clearTimeout(boom.t);boom.t=setTimeout(()=>b.classList.remove("go"),1300)}
 function renderCrew(){
   const p=partner();
   if(!p){$("crewArea").innerHTML=`<div class="empty"><div><h3 class="cond">No buddy yet</h3><p>Send a buddy request or ask to join a crew above. When someone says yes, your week, streak and next workout show up here, and reminders start.</p></div><a class="btn btn-blaze" href="#find">See my matches</a></div>`;return}
   const days=weekDays();const today=dkey(new Date());
   const mine=S.checks.filter(c=>days.some(d=>dkey(d)===c));
-  const theirs=[dkey(days[0]),dkey(days[2])];
+  const ti=(new Date().getDay()+6)%7;
+  const theirIdx=[0,2].filter(i=>i<ti);const theirs=theirIdx.map(i=>dkey(days[i]));
   const done=mine.length,goal=S.me.goal;const C=2*Math.PI*54;const off=C*(1-Math.min(1,done/goal));
   const streak=5+(done>=goal?1:0);
   const plan=nextPlan();const pd=new Date(plan.at);
@@ -529,8 +683,8 @@ function renderCrew(){
   const first=p.members[0].split(" ")[0];
   const feed=[
     ...S.checks.slice().reverse().slice(0,3).map(c=>({who:"You",txt:`checked in · ${esc(S.me.types[0]||"Workout")}`,when:new Date(c+"T12:00").toLocaleDateString("en-US",{weekday:"short"}),me:true})),
-    {who:p.members[0],txt:`checked in · ${esc(p.kind==="crew"?"Crew lift":DADS.find(d=>d.id===S.buddy).types[0])}`,when:"Wed 5:42 AM",id:"f1"},
-    {who:p.members[0],txt:"checked in · Run, 3 miles",when:"Mon 5:51 AM",id:"f2"},
+    ...(theirIdx.includes(2)?[{who:p.members[0],txt:`checked in · ${esc(p.kind==="crew"?"Crew lift":DADS.find(d=>d.id===S.buddy).types[0])}`,when:"Wed 5:42 AM",id:"f1"}]:[]),
+    {who:p.members[0],txt:"checked in · Run, 3 miles",when:theirIdx.includes(0)?"Mon 5:51 AM":"Sun 6:10 AM",id:"f2"},
   ];
   $("crewArea").innerHTML=`<div class="dash">
     <div class="panelx">
@@ -539,6 +693,7 @@ function renderCrew(){
         <div><b>${p.kind==="pair"?"You + "+esc(p.name):esc(p.name)}</b><small>${p.kind==="pair"?"Buddy pair":"Crew of "+(p.members.length+1)} · goal ${goal}x a week each</small></div>
         <div class="menu"><button class="icon" type="button" data-share aria-label="Share your streak">${ico("share")}</button><button class="icon" type="button" data-report aria-label="Report, block or leave">${ico("flag")}</button></div>
       </div>
+      ${rankBlock(streak)}
       <div class="ringrow">
         <div class="ring"><svg viewBox="0 0 132 132"><circle class="bg" cx="66" cy="66" r="54"/><circle class="fg" cx="66" cy="66" r="54" stroke-dasharray="${C}" stroke-dashoffset="${off}"/></svg><div><b>${done}/${goal}</b><small>THIS WEEK</small></div></div>
         <div class="kpis">
@@ -565,7 +720,7 @@ function renderCrew(){
     <div class="side">
       <div class="panelx">
         <h3 class="cond">Nudge ${esc(first)}</h3>
-        <p class="hint">Hasn't checked in for 2 days. One tap sends a friendly push: "${esc("Your buddy's going tomorrow. You in?")}"</p>
+        <p class="hint">Hasn't checked in since ${theirIdx.includes(2)?"Wednesday":theirIdx.includes(0)?"Monday":"the weekend"}. One tap sends a friendly push: "${esc("Your buddy's going tomorrow. You in?")}"</p>
         <button class="btn btn-ink" style="width:100%" type="button" data-nudge ${S.nudged===today?"disabled":""}>${ico("bell")}${S.nudged===today?"Nudged today":"Send a nudge"}</button>
         <p class="hint" style="margin:10px 0 0;font-size:13.5px">One nudge a day per buddy, so it never turns into nagging.</p>
       </div>
@@ -661,10 +816,10 @@ document.addEventListener("click",e=>{
     if(JOIN[step].key==="pledge"){if(!$("pledge").checked){toast("Tick the public-place promise to finish.");return}draft.pledge=true;S.me=draft;S.joined=true;S.filter="best";closeSheet();render();toast("You're in. Here are your best matches.");setTimeout(()=>$("find").scrollIntoView({behavior:"smooth"}),300);return}
     step++;renderJoin();return}
   if(t.dataset.req){if(!S.joined){openSheet("join");return}const d=DADS.find(x=>x.id===t.dataset.req);S.requested.push(d.id);render();toast(`Request sent to ${d.name.split(" ")[0]}.`);
-    setTimeout(()=>{if(!S.buddy){S.buddy=d.id;render();toast(`Preview: ${d.name.split(" ")[0]} said yes. You're buddies.`);setTimeout(()=>$("crew").scrollIntoView({behavior:"smooth"}),600)}},1800);return}
+    setTimeout(()=>{if(!S.buddy){S.buddy=d.id;render();boom("Buddy<br>up!");toast(`Preview: ${d.name.split(" ")[0]} said yes. You're buddies.`);setTimeout(()=>$("crew").scrollIntoView({behavior:"smooth"}),600)}},1800);return}
   if(t.dataset.crew){if(!S.joined){openSheet("join");return}const c=CREWS.find(x=>x.id===t.dataset.crew);t.disabled=true;t.textContent="Asked";toast(`Asked to join ${c.name}.`);
-    setTimeout(()=>{S.crew=c.id;if(!S.buddy){}render();toast(`Preview: ${c.name} let you in.`);setTimeout(()=>$("crew").scrollIntoView({behavior:"smooth"}),600)},1800);return}
-  if(t.matches("[data-went]")){const k=dkey(new Date());if(!S.checks.includes(k)){S.checks.push(k);render();const n=S.checks.filter(c=>weekDays().some(d=>dkey(d)===c)).length;toast(n>=S.me.goal?"Weekly goal hit. Streak safe.":`Checked in. ${n} of ${S.me.goal} this week.`)}return}
+    setTimeout(()=>{S.crew=c.id;if(!S.buddy){}render();boom("Crew<br>up!");toast(`Preview: ${c.name} let you in.`);setTimeout(()=>$("crew").scrollIntoView({behavior:"smooth"}),600)},1800);return}
+  if(t.matches("[data-went]")){const k=dkey(new Date());if(!S.checks.includes(k)){S.checks.push(k);render();const n=S.checks.filter(c=>weekDays().some(d=>dkey(d)===c)).length;boom(n>=S.me.goal?"Goal<br>hit!":"Showed<br>up!");toast(n>=S.me.goal?"Weekly goal hit. Streak safe.":`Checked in. ${n} of ${S.me.goal} this week.`)}return}
   if(t.matches("[data-ics]")){const p=partner();const blob=new Blob([ics(nextPlan(),p.members[0].split(" ")[0])],{type:"text/calendar"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="workout-buddies.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Calendar invite downloaded. Open it to add.");return}
   if(t.matches("[data-plan]")){openSheet("plan");return}
   if(t.matches("[data-saveplan]")){const [h,m]=$("p-time").value.split(":").map(Number);const d=new Date($("p-day").value+"T00:00");d.setHours(h,m,0,0);
