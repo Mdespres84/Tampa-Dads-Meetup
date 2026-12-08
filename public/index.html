@@ -9,6 +9,15 @@
 <meta property="og:description" content="Dads need friends too. Host a meetup or tap I'm in.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1526625361769-ab16cb89b155?auto=format&fit=crop&w=1200&h=630&q=75">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://tampa-dads-meetup.tampadads.workers.dev/">
+<meta property="og:site_name" content="Tampa Dads Meetup">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tampa dads hanging out together">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tampa Dads Meetups">
+<meta name="twitter:description" content="Dads need friends too. Host a meetup or tap I'm in.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1526625361769-ab16cb89b155?auto=format&fit=crop&w=1200&h=630&q=75">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315191c'/%3E%3Cpath d='M14 44l12-20 8 12 6-8 10 16z' fill='%23f05a1a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -406,6 +415,7 @@ nav .links+.acct{margin-left:0}
     <a href="#calendar"><span class="roll"><span data-t="Meetups">Meetups</span></span></a>
     <a href="#how"><span class="roll"><span data-t="How it works">How it works</span></span></a>
     <a href="/merch/"><span class="roll"><span data-t="Merch">Merch</span></span></a>
+    <span data-social hidden></span>
   </div>
   <button class="btn acct" id="acctBtn" type="button" data-acct><span class="av" id="acctAv"></span><span class="nm" id="acctNm">Sign in</span></button>
   <button class="btn btn-blaze" data-host><span class="roll"><span data-t="Host a meetup">Host a meetup</span></span><span class="short">Host</span></button>
@@ -474,7 +484,7 @@ nav .links+.acct{margin-left:0}
 
 <footer id="footer"><div class="wrap">
   <p class="big cond">Tampa<br><span>Dads.</span></p>
-  <div class="row"><span>Built by Tampa dads. Free, forever.</span><a class="merch" href="/merch/">Merch</a></div>
+  <div class="row"><span>Built by Tampa dads. Free, forever.</span><a class="merch" href="/merch/">Merch</a><span data-social hidden></span></div>
 </div></footer>
 
 <div class="scrim" id="scrim"></div>
@@ -528,6 +538,7 @@ nav .links+.acct{margin-left:0}
   <form id="pwForm" style="display:grid;gap:12px" novalidate><div class="pw"><input id="pwIn" type="password" placeholder="New password, 6 or more characters" autocomplete="new-password"><button type="button" class="eye" data-eye aria-label="Show password" aria-pressed="false">Show</button></div><button class="btn btn-blaze" type="submit">Save password</button><p class="formmsg" id="pwMsg"></p></form>
 </div>
 
+<script src="/social.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <div class="toast" id="toast" role="status"><i></i><span id="toastT"></span><button type="button" id="toastBtn" hidden></button></div>
 
@@ -693,6 +704,7 @@ let tt=0;function toast(msg,action){$("toastT").textContent=msg;const b=$("toast
 const linkFor=id=>location.origin+"/e/"+id;
 async function share(id){const ev=events.find(e=>e.id===id),url=linkFor(id);
   const d=ev?day(ev.date):null,text=ev?`${ev.title}, ${DOW[d.getDay()]} ${MON[d.getMonth()]} ${d.getDate()}${ev.time?" at "+ev.time:""}. Tap I'm in:`:"";
+  if(window.TD){TD.share({url,title:ev?ev.title:"Tampa Dads meetup",text,heading:"Share this meetup"});return}
   if(navigator.share&&!fine){try{await navigator.share({title:ev?ev.title:"Tampa Dads meetup",text,url});return}catch(e){if(e.name==="AbortError")return}}
   try{await navigator.clipboard.writeText(url);toast("Link copied. Paste it in a text or the group chat.")}catch(e){toast(url)}}
 let deep=(location.pathname.match(/^\/e\/([0-9a-f-]{36})/i)||[])[1]||null;
@@ -729,7 +741,7 @@ function card(ev,{feat=false,past=false}={}){
   if(canManage)act+=`<button class="tlink red" data-del="${esc(ev.id)}">Remove</button>`;
   const names=going.length?`<p class="names">${going.map(r=>esc(r.name)+(me?.is_admin?`<button data-kick="${esc(r.id)}" aria-label="Remove ${esc(r.name)}">×</button>`:"")).join(", ")}</p>`:"";
   return `<article class="card${feat?" feat":""}" style="--k:${k.c}" data-id="${esc(ev.id)}">
-    <div class="pic"><img src="${U(k.p,feat?1400:800)}" alt="" loading="lazy"><div class="badge"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div><span class="kchip">${k.n}</span>${online(ev)?'<span class="onpill">Online</span>':""}<button class="sharebtn" data-share="${esc(ev.id)}" aria-label="Share this meetup">${I_SHARE}</button></div>
+    <div class="pic"><img src="${U(k.p,feat?1400:800)}" alt="" loading="lazy"><div class="badge"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div><span class="kchip">${k.n}</span>${online(ev)?'<span class="onpill">Online</span>':""}<button class="sharebtn" data-share="${esc(ev.id)}" data-td-share aria-label="Share this meetup">${I_SHARE}</button></div>
     <div class="body">
       ${feat?`<span class="nextlab">Next up · ${DOW[d.getDay()]}</span>`:""}
       <h3>${esc(ev.title)}</h3>

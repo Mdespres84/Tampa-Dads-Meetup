@@ -6,6 +6,19 @@
 <title>Shop · Tampa Dads Meetup</title>
 <meta name="description" content="Drop 01 from Tampa Dads Meetup: tees, hats, a polo and a zip-up. Made when you order, sold through our Fourthwall shop.">
 <meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tampa Dads Meetup">
+<meta property="og:url" content="https://tampa-dads-meetup.tampadads.workers.dev/merch/">
+<meta property="og:title" content="Tampa Dads Meetup shop: Drop 01">
+<meta property="og:description" content="Tees, hats, a polo and a zip-up for the dads of Tampa Dads Meetup. Made when you order.">
+<meta property="og:image" content="https://tampa-dads-meetup.tampadads.workers.dev/merch/img/og-merch.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dads Need Friends Too tee from Tampa Dads Meetup">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tampa Dads Meetup shop: Drop 01">
+<meta name="twitter:description" content="Tees, hats, a polo and a zip-up for the dads of Tampa Dads Meetup. Made when you order.">
+<meta name="twitter:image" content="https://tampa-dads-meetup.tampadads.workers.dev/merch/img/og-merch.jpg">
 <link rel="icon" href="img/logo-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -201,6 +214,9 @@ footer a{text-decoration:none}
 .buybar small{display:block;color:rgba(255,255,255,.65);font-size:13px}
 .buybar .btn{min-height:48px;padding:0 24px;font-size:19px}
 
+.sharedrop{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:9px 16px;border:1.5px solid currentColor;border-radius:999px;background:none;color:inherit;font:600 14px/1 inherit;font-family:inherit;cursor:pointer;opacity:.85}
+.sharedrop:hover,.sharedrop:focus-visible{opacity:1}
+.sharedrop svg{width:16px;height:16px}
 /* toast */
 .toast{position:fixed;left:50%;top:calc(84px + env(safe-area-inset-top));z-index:60;transform:translate(-50%,-30px) scale(.96);opacity:0;background:var(--ink);color:#fff;border-radius:16px;padding:12px 18px;font-size:15px;max-width:min(92vw,440px);box-shadow:0 18px 40px -16px rgba(0,0,0,.5);transition:transform .4s var(--out),opacity .3s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -217,6 +233,7 @@ footer a{text-decoration:none}
     <a href="#why"><span class="roll"><span data-t="Why it's good">Why it's good</span></span></a>
     <a href="#faq"><span class="roll"><span data-t="Shipping">Shipping</span></span></a>
     <a href="/" id="home"><span class="roll"><span data-t="Meetups">Meetups</span></span></a>
+    <span data-social hidden></span>
   </div>
   <a class="btn btn-ink" href="#drop"><span class="roll"><span data-t="Shop the drop">Shop the drop</span></span></a>
 </div></nav>
@@ -250,7 +267,7 @@ footer a{text-decoration:none}
 <section id="drop">
   <div class="wrap">
     <div class="sh">
-      <div><h2 class="cond">Drop 01</h2><p>Nine pieces. Tap a color to see it, then pick your size on our Fourthwall shop.</p></div>
+      <div><h2 class="cond">Drop 01</h2><p>Nine pieces. Tap a color to see it, then pick your size on our Fourthwall shop.</p><button type="button" class="sharedrop" data-td-share onclick="TD.share({url:location.origin+'/merch/',title:'Tampa Dads Meetup shop: Drop 01',text:'Gear for dads who show up.',heading:'Share the drop'})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share the drop</button></div>
       <div class="seg" role="group" aria-label="Filter" id="seg">
         <span class="pill"></span>
         <button type="button" data-f="all" aria-pressed="true">All</button>
@@ -304,13 +321,14 @@ footer a{text-decoration:none}
 
 <footer id="footer"><div class="wrap">
   <p class="big cond">Tampa<br><span>Dads.</span></p>
-  <div class="row"><span>Built by Tampa dads.</span><a href="/">Back to meetups</a><span id="pv">Checkout by Fourthwall.</span></div>
+  <div class="row"><span>Built by Tampa dads.</span><a href="/">Back to meetups</a><span id="pv">Checkout by Fourthwall.</span><span data-social hidden></span></div>
 </div></footer>
 
 <div class="buybar" id="buybar" inert><div><b>Drop 01</b><small>9 pieces, from $23</small></div><a class="btn btn-blaze" href="#drop">Shop</a></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="/social.js"></script>
 <script>
 (()=>{
 /* Mirrors the Fourthwall shop (tampa-dads-shop.fourthwall.com): same 9 products, names, colors and prices.

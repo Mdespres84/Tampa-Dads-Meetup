@@ -11,7 +11,6 @@ const PHOTO = {
   other: "1545427635-67b6df49ef47",
 };
 const img = (k) => `https://images.unsplash.com/photo-${PHOTO[k] || PHOTO.other}?auto=format&fit=crop&w=1200&h=630&q=75`;
-const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 export default {
   async fetch(request, env) {
@@ -42,9 +41,11 @@ export default {
       .on('meta[property="og:description"]', set(desc))
       .on('meta[name="description"]', set(desc))
       .on('meta[property="og:image"]', set(img(ev.kind)))
-      .on("head", { element(el) {
-        el.append(`<meta property="og:url" content="${attr(url.origin + url.pathname)}"><meta name="twitter:card" content="summary_large_image">`, { html: true });
-      } })
+      .on('meta[property="og:image:alt"]', set(ev.title))
+      .on('meta[property="og:url"]', set(url.origin + url.pathname))
+      .on('meta[name="twitter:title"]', set(title))
+      .on('meta[name="twitter:description"]', set(desc))
+      .on('meta[name="twitter:image"]', set(img(ev.kind)))
       .transform(page);
   },
 };
