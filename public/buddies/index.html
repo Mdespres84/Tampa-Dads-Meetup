@@ -681,18 +681,18 @@ footer .big span{color:#fff;-webkit-text-stroke:0;text-shadow:6px 6px 0 var(--bl
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <div class="demo" id="demo"><i></i><span>Preview with sample dads. Nothing is saved or sent.</span><button type="button" id="demoX" aria-label="Hide preview note">Got it</button></div><br>
-      <div class="eyebrow"><svg><use href="#i-db"/></svg>Workout Buddies · Hero mode</div>
+      <div class="demo" id="demo"><i></i><span>Sneak peek with sample dads. Matching opens soon. <a href="/#join" style="color:#fff;text-decoration:underline">Join the site free</a> to be ready.</span><button type="button" id="demoX" aria-label="Hide sneak peek note">Got it</button></div><br>
+      <div class="eyebrow"><svg><use href="#i-db"/></svg>Workout Buddies · Opening soon</div>
       <h1 class="cond"><span class="ln ln1">Find a dad</span><br><span class="ln ln2">who trains</span><br><em class="ln ln3">when you do.</em></h1>
       <p>Tell us where you train and when you're free. We match you with dads nearby on the same clock. Plan the workout, check in after, keep the streak alive. Miss a day and your buddy gets a nudge to come get you.</p>
       <div class="ctas">
         <button class="btn btn-blaze" type="button" data-join><svg><use href="#i-db"/></svg>Find my buddy</button>
         <a class="btn btn-line" href="#how">How it works</a>
       </div>
-      <div class="stats" aria-label="Sample numbers">
-        <div><b id="stDads">38</b>dads training</div>
-        <div><b>9</b>crews</div>
-        <div><b>212</b>check-ins this month</div>
+      <div class="stats" aria-label="Quick facts">
+        <div><b>$0</b>free, forever</div>
+        <div><b>1 tap</b>check-ins</div>
+        <div><b>5</b>dads max per crew</div>
       </div>
     </div>
     <div class="pcard" aria-hidden="true">
@@ -723,7 +723,7 @@ footer .big span{color:#fff;-webkit-text-stroke:0;text-shadow:6px 6px 0 var(--bl
 
 <section class="find" id="find">
   <div class="wrap">
-    <div class="sh"><h2 class="cond">Your matches</h2><p id="findP">Sample dads below. Members see first name, last initial and part of town. Never a phone, email or address.</p></div>
+    <div class="sh"><h2 class="cond">Your matches</h2><p id="findP">Sample dads for now, so you can see how matching works. Members will see first name, last initial and part of town. Never a phone, email or address.</p></div>
     <div class="filters" id="filters" role="group" aria-label="Filter matches"></div>
     <div class="grid" id="grid"></div>
     <p class="sub">Open crews</p>
@@ -1021,11 +1021,11 @@ document.addEventListener("click",e=>{
     else draft[k]=(k==="area"||k==="goal")?Number(v):v;renderJoin();return}
   if(t.matches("[data-back]")){step--;renderJoin();return}
   if(t.matches("[data-next]")){
-    if(JOIN[step].key==="pledge"){if(!$("pledge").checked){toast("Tick the public-place promise to finish.");return}draft.pledge=true;S.me=draft;S.joined=true;S.filter="best";closeSheet();render();toast("You're in. Here are your best matches.");setTimeout(()=>$("find").scrollIntoView({behavior:"smooth"}),300);return}
+    if(JOIN[step].key==="pledge"){if(!$("pledge").checked){toast("Tick the public-place promise to finish.");return}draft.pledge=true;S.me=draft;S.joined=true;S.filter="best";closeSheet();render();toast("Sneak peek: here's how your matches would sort. Nothing is saved yet.");setTimeout(()=>$("find").scrollIntoView({behavior:"smooth"}),300);return}
     step++;renderJoin();return}
-  if(t.dataset.req){if(!S.joined){openSheet("join");return}const d=DADS.find(x=>x.id===t.dataset.req);S.requested.push(d.id);render();toast(`Request sent to ${d.name.split(" ")[0]}.`);
+  if(t.dataset.req){if(!S.joined){openSheet("join");return}const d=DADS.find(x=>x.id===t.dataset.req);S.requested.push(d.id);render();toast(`Preview: request sent to ${d.name.split(" ")[0]}.`);
     setTimeout(()=>{if(!S.buddy){S.buddy=d.id;render();squadUp(null,"Buddy<br>up!",`${d.name.split(" ")[0]} is in`);toast(`Preview: ${d.name.split(" ")[0]} said yes. You're buddies.`);setTimeout(()=>$("crew").scrollIntoView({behavior:"smooth"}),600)}},1800);return}
-  if(t.dataset.crew){if(!S.joined){openSheet("join");return}const c=CREWS.find(x=>x.id===t.dataset.crew);t.disabled=true;t.textContent="Asked";toast(`Asked to join ${c.name}.`);
+  if(t.dataset.crew){if(!S.joined){openSheet("join");return}const c=CREWS.find(x=>x.id===t.dataset.crew);t.disabled=true;t.textContent="Asked";toast(`Preview: asked to join ${c.name}.`);
     setTimeout(()=>{S.crew=c.id;if(!S.buddy){}render();squadUp(null,"Crew<br>up!","Squad locked in");toast(`Preview: ${c.name} let you in.`);setTimeout(()=>$("crew").scrollIntoView({behavior:"smooth"}),600)},1800);return}
   if(t.matches("[data-went]")){const k=dkey(new Date());const at=centerOf(t);if(S.checks.includes(k)){impact("Showed<br>up!","Already counted today",at);return}S.checks.push(k);render();const n=S.checks.filter(c=>weekDays().some(d=>dkey(d)===c)).length;impact(n>=S.me.goal?"Goal<br>hit!":"Showed<br>up!",n>=S.me.goal?"Streak safe":`${n} of ${S.me.goal} this week`,at);{const ti=(new Date().getDay()+6)%7;const w=document.querySelectorAll("#crewArea .week i")[ti];if(w)w.classList.add("new")}toast(n>=S.me.goal?"Weekly goal hit. Streak safe.":`Checked in. ${n} of ${S.me.goal} this week.`);return}
   if(t.matches("[data-ics]")){const p=partner();const blob=new Blob([ics(nextPlan(),p.members[0].split(" ")[0])],{type:"text/calendar"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="workout-buddies.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Calendar invite downloaded. Open it to add.");return}
@@ -1033,12 +1033,12 @@ document.addEventListener("click",e=>{
   if(t.matches("[data-saveplan]")){const [h,m]=$("p-time").value.split(":").map(Number);const d=new Date($("p-day").value+"T00:00");d.setHours(h,m,0,0);
     const where=$("p-where").value.trim()||"Neighborhood gym";
     if(/\d+\s+\w+\s+(st|street|ave|avenue|dr|drive|ln|lane|ct|court|rd|road|blvd|way|cir)\b/i.test(where)){toast("Pick a public spot, not a street address.");return}
-    S.plans.push({at:d.toISOString(),what:$("p-what").value,where,note:$("p-note").value.trim()});closeSheet();render();toast("Plan sent. It's on both calendars.");return}
+    S.plans.push({at:d.toISOString(),what:$("p-what").value,where,note:$("p-note").value.trim()});closeSheet();render();toast("Preview: plan made. Real plans land on both calendars.");return}
   if(t.matches("[data-nudge]")){S.nudged=dkey(new Date());render();toast("Preview: nudge sent.");return}
   if(t.dataset.hi5){const id=t.dataset.hi5;const at=centerOf(t);const i=S.hi5.indexOf(id);i<0?S.hi5.push(id):S.hi5.splice(i,1);render();if(i<0){const nb=document.querySelector(`[data-hi5="${id}"]`);if(nb)nb.classList.add("zap");shards(at[0],at[1],8);sfx(at[0],at[1]-20,"Slap!")}return}
   if(t.matches("[data-report]")){openSheet("report");return}
   if(t.matches("[data-leave],[data-sendreport]")){const rep=t.matches("[data-sendreport]");const block=rep&&$("r-block").checked;
-    if(block&&S.buddy)S.blocked.push(S.buddy);S.buddy=null;S.crew=null;S.requested=[];closeSheet();render();toast(rep?(block?"Report sent and blocked. Thanks for flagging it.":"Report sent. Thanks for flagging it."):"You left. No message is sent.");return}
+    if(block&&S.buddy)S.blocked.push(S.buddy);S.buddy=null;S.crew=null;S.requested=[];closeSheet();render();toast("Preview: "+(rep?(block?"report and block work like this.":"reports work like this."):"leaving works like this. No message is sent."));return}
   if(t.matches("[data-share]")){const p=partner();const msg=`${p.kind==="pair"?"Me and "+p.members[0].split(" ")[0]:"Our crew"}: ${5+(S.checks.length>=S.me.goal?1:0)} weeks straight. Tampa dads, find your workout buddy:`;
     if(window.TD&&TD.share)TD.share({url:"https://tampa-dads-meetup.tampadads.workers.dev/buddies/",title:"Workout Buddies | Tampa Dads Meetup",text:msg,heading:"Share your streak"});else toast("Sharing opens here on the live site.");return}
   if(t.id==="resetDemo"){e.preventDefault();crewShown=false;ringPrev=null;streakPrev=null;seen.clear();S=fresh();localStorage.removeItem(KEY);render();scrollTo({top:0,behavior:"smooth"});toast("Preview reset.");return}
