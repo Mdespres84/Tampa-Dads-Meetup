@@ -573,6 +573,7 @@ const KINDS={
   cars:    {n:"Car meets",     c:"#2a2d33",p:"1588287960086-c4a332155b15",d:"Cars and coffee, car shows, track days and drift nights. Bring the project car or just come look."},
   workout: {n:"Workouts",      c:"#33302c",p:"1693214099503-258f697f2b48",d:"Gym sessions, park bootcamps, runs down Bayshore, rucks and 5Ks. Every fitness level welcome."},
   cookout: {n:"Cookout",       c:"#4a2a1a",p:"1534177616072-ef7dc120449d",d:"Grills, smokers and too much food."},
+  faith:   {n:"Faith",         c:"#3b3226",p:"1651514644627-8a06b0559587",d:"Coffee and scripture, prayer breakfasts, service days and a men's group after the kids are down. Dads of every faith welcome. Come as you are."},
   other:   {n:"Hangout",       c:"#2a2a2a",p:"1545427635-67b6df49ef47",d:"Bonfires, trivia, whatever's next."}
 };
 const K=k=>Object.prototype.hasOwnProperty.call(KINDS,k)?KINDS[k]:KINDS.other;
@@ -596,7 +597,7 @@ if(fine&&!calm)document.querySelectorAll(".mag").forEach(b=>{
 
 /* ---------- hero A: the reel. Headline line and photo deck move together. ---------- */
 {
-  const R=[["friends too.","other"],["a poker night.","poker"],["a dawn cast.","fishing"],["a paddle out.","kayaking"],["a belay buddy.","climbing"],["a trail ride.","biking"],["a game night.","gaming"],["a cold one.","drinks"],["a campfire.","camping"],["a Bolts game.","sports"],["a car meet.","cars"],["a gym buddy.","workout"],["a cookout.","cookout"]];
+  const R=[["friends too.","other"],["a poker night.","poker"],["a dawn cast.","fishing"],["a paddle out.","kayaking"],["a belay buddy.","climbing"],["a trail ride.","biking"],["a game night.","gaming"],["a cold one.","drinks"],["a campfire.","camping"],["a Bolts game.","sports"],["a car meet.","cars"],["a gym buddy.","workout"],["a cookout.","cookout"],["some fellowship.","faith"]];
   const WIDE=()=>matchMedia("(min-width:761px)").matches;const N=R.length,deck=$("deck"),cur=$("rCur"),nx=$("rNx"),bar=$("dBar"),reel=document.querySelector(".hero .reel"),h1=document.querySelector(".hero h1");
   deck.innerHTML=R.map(([t,k],i)=>`<button class="c3" type="button" data-k="${k}" aria-label="${esc(K(k).n)}: see meetups"><img src="${U(K(k).p,innerWidth>760?1600:900)}" alt=""${i>2?' loading="lazy"':''}><span class="cap"><b>${esc(k==="other"?"Hang out":K(k).n)}</b><span>See meetups</span></span></button>`).join("");
   const cards=[...deck.children];let i=0,timer=0,paused=false,t0=0;

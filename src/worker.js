@@ -23,7 +23,7 @@ const PHOTO = {
   kayaking: "1706724728271-a81750af4b8f", climbing: "1689775884478-9ed19b79d659",
   biking: "1627044185459-09e6dbc39444", gaming: "1493711662062-fa541adb3fc8",
   drinks: "1637248990333-e66e027538f4", cookout: "1534177616072-ef7dc120449d",
-  camping: "1631635589499-afd87d52bf64", sports: "1563299796-b729d0af54a5", cars: "1588287960086-c4a332155b15", workout: "1693214099503-258f697f2b48",
+  camping: "1631635589499-afd87d52bf64", sports: "1563299796-b729d0af54a5", cars: "1588287960086-c4a332155b15", workout: "1693214099503-258f697f2b48", faith: "1651514644627-8a06b0559587",
   other: "1545427635-67b6df49ef47",
 };
 const img = (k) => `https://images.unsplash.com/photo-${Object.hasOwn(PHOTO, k) ? PHOTO[k] : PHOTO.other}?auto=format&fit=crop&w=1200&h=630&q=75`;
