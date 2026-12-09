@@ -671,10 +671,10 @@ footer .big span{color:#fff;-webkit-text-stroke:0;text-shadow:6px 6px 0 var(--bl
 .toggle.sub2 b{font-size:15px}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("fx")</script>
-<link rel="manifest" href="/buddies/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/buddies/apple-180.png">
+<link rel="manifest" href="../buddies/manifest.webmanifest">
+<link rel="apple-touch-icon" href="../buddies/apple-180.png">
 <meta name="theme-color" content="#15191c">
-<script src="/vendor/supabase-2.45.4.js"></script>
+<script src="../vendor/supabase-2.45.4.js"></script>
 </head>
 <body>
 
@@ -698,7 +698,7 @@ footer .big span{color:#fff;-webkit-text-stroke:0;text-shadow:6px 6px 0 var(--bl
   <div class="links">
     <a href="../index.html#calendar">Meetups</a>
     <a href="./" aria-current="page">Workout Buddies</a>
-    <a href="/merch/">Merch</a>
+    <a href="../merch/index.html">Merch</a>
     <span data-social hidden></span>
   </div>
   <a class="navbud" href="#crew" aria-label="My crew"><svg><use href="#i-db"/></svg>My crew</a>
@@ -780,7 +780,7 @@ footer .big span{color:#fff;-webkit-text-stroke:0;text-shadow:6px 6px 0 var(--bl
 
 <footer><div class="wrap">
   <p class="big cond">Show up<br><span>for each other.</span></p>
-  <div class="row"><span>Built by Tampa dads. Free, forever.</span><a href="../index.html">Meetups</a><a href="/merch/">Merch</a><a href="/legal/#privacy">Privacy</a><a href="/legal/#terms">Terms</a><a href="/legal/#safety">Meetup safety</a><a href="/legal/#guidelines">Guidelines</a><span data-social hidden></span></div>
+  <div class="row"><span>Built by Tampa dads. Free, forever.</span><a href="../index.html">Meetups</a><a href="../merch/index.html">Merch</a><a href="../legal/index.html#privacy">Privacy</a><a href="../legal/index.html#terms">Terms</a><a href="../legal/index.html#safety">Meetup safety</a><a href="../legal/index.html#guidelines">Guidelines</a><span data-social hidden></span></div>
 </div></footer>
 
 
@@ -1112,7 +1112,7 @@ function renderAuth(){
       ${j?`<label class="f">Your name <small>The name the guys know you by. Matches see first name and last initial.</small><input id="a-name" autocomplete="name" maxlength="40"></label>`:""}
       <label class="f">Email<input id="a-email" type="email" autocomplete="email" inputmode="email"></label>
       <label class="f">Password<input id="a-pass" type="password" autocomplete="${j?"new-password":"current-password"}" minlength="6"></label>
-      ${j?`<label class="agree"><input type="checkbox" id="a-agree"> <span>I'm 18 or older and I agree to the <a href="/legal/" target="_blank" rel="noopener">Terms, Privacy Policy and Meetup Safety notice</a>.</span></label>`:""}
+      ${j?`<label class="agree"><input type="checkbox" id="a-agree"> <span>I'm 18 or older and I agree to the <a href="../legal/index.html" target="_blank" rel="noopener">Terms, Privacy Policy and Meetup Safety notice</a>.</span></label>`:""}
       <p class="amsg" id="a-msg" role="alert"></p>
       ${j?"":`<button class="tl" type="button" data-forgot>Forgot password?</button>`}
       <button type="submit" hidden></button>
