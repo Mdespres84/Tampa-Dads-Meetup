@@ -699,7 +699,7 @@ const faceColor=n=>FACE[[...String(n)].reduce((a,c)=>a+c.charCodeAt(0),0)%FACE.l
 
 let events=[],rsvps=[],busy=false,loaded=false,pending=null,editing=null;
 let session=null,me=null;
-const TERMS_V="2026-12-draft";
+const TERMS_V="2026-12-09";
 const sbc=window.supabase?window.supabase.createClient("https://kurlodkqnhvldqtnrjmw.supabase.co",KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 
 async function api(path,opt={}){

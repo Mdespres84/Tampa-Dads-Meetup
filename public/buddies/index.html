@@ -1127,7 +1127,7 @@ async function doAuth(){
   if(j&&!$("a-agree").checked){msg.textContent="Tick the box to confirm you're 18+ and agree to the Terms.";$("a-agree").focus();return}
   go.disabled=true;msg.textContent="";
   try{
-    if(j){const {data,error}=await sbc.auth.signUp({email,password:pw,options:{data:{name,terms_version:"2026-12-draft",terms_accepted_at:new Date().toISOString()},emailRedirectTo:location.origin+"/buddies/"}});if(error)throw error;
+    if(j){const {data,error}=await sbc.auth.signUp({email,password:pw,options:{data:{name,terms_version:"2026-12-09",terms_accepted_at:new Date().toISOString()},emailRedirectTo:location.origin+"/buddies/"}});if(error)throw error;
       if(!data.session){msg.textContent="Almost there. Check your email for a confirmation link, then come back and sign in.";return}}
     else{const {error}=await sbc.auth.signInWithPassword({email,password:pw});if(error)throw error}
     closeSheet();
