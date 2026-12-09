@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mentor Dads · Tampa Dads Meetup</title>
+<meta name="description" content="Been there? Help the next dad through it. Mentor Dads pairs Tampa dads who need a hand with vetted dads who have walked the same road.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tampa Dads Meetup">
+<meta property="og:url" content="https://tampa-dads-meetup.tampadads.workers.dev/mentors/">
+<meta property="og:title" content="Mentor Dads: help the next dad through it">
+<meta property="og:description" content="Dad-to-dad mentoring from Tampa Dads Meetup. Find a mentor, or apply to become one.">
+<meta property="og:image" content="https://tampa-dads-meetup.tampadads.workers.dev/img/share-cover-home-1208.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tampa Dads Meetup">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mentor Dads: help the next dad through it">
+<meta name="twitter:description" content="Dad-to-dad mentoring from Tampa Dads Meetup. Find a mentor, or apply to become one.">
+<meta name="twitter:image" content="https://tampa-dads-meetup.tampadads.workers.dev/img/share-cover-home-1208.jpg">
+<link rel="icon" href="/merch/img/logo-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* Same system as the merch page: white and stone ground, charcoal ink, one blaze-orange accent. No teal. */
+:root{
+  --white:#fff;--stone:#eeece6;--sand:#e4ded2;--ink:#15191c;--ink2:#3b4246;--mute:#5c6468;--line:#dcd9d1;
+  --blaze:#f05a1a;--blaze2:#d94a0f;--ok:#2f7a4a;
+  --g:max(5vw,18px);--out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ink);overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color:var(--ink);font:400 17px/1.55 "Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(var(--g),env(safe-area-inset-left))}
+.cond{font-stretch:68%;font-weight:850;text-transform:uppercase;letter-spacing:-.005em;line-height:.88}
+:focus-visible{outline:3px solid var(--blaze);outline-offset:3px;border-radius:8px}
+.page{position:relative;z-index:2;background:var(--white);margin-bottom:var(--footH,360px);box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;font-weight:750;font-size:18px;padding:0 28px;min-height:56px;text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-blaze{background:var(--blaze);color:#fff;box-shadow:0 14px 30px -12px rgba(240,90,26,.75)}
+@media(hover:hover){.btn-blaze:hover{background:var(--blaze2)}}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-line{background:none;border:2px solid var(--ink);color:var(--ink)}
+.btn svg{width:20px;height:20px;flex:none}
+
+nav{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-inset-top);background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:24px}
+.logo svg{width:32px;height:32px}
+nav .links{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:16px}
+nav .links a{text-decoration:none}
+nav .links a[aria-current]{color:var(--blaze2)}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:760px){nav .links{display:none}nav .btn{margin-left:auto}}
+
+.pv{position:relative;z-index:31;margin-top:calc(68px + env(safe-area-inset-top));background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:9px 16px}
+.pv b{color:var(--blaze)}
+
+.hero{background:var(--stone);padding:clamp(48px,7vw,96px) 0 clamp(48px,7vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(28px,5vw,70px);align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--blaze2);margin:0 0 16px}
+.hero h1{font-size:clamp(60px,10vw,138px);margin:0 0 20px}
+.hero h1 span{color:var(--blaze)}
+.hero p.lead{font-size:clamp(19px,2vw,23px);color:var(--ink2);max-width:34ch;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.share{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:9px 16px;border:1.5px solid currentColor;border-radius:999px;background:none;font-weight:600;font-size:14px;opacity:.85}
+.share:hover,.share:focus-visible{opacity:1}
+.share svg{width:16px;height:16px}
+.badgecard{background:var(--white);border-radius:28px;padding:28px;box-shadow:0 30px 60px -30px rgba(21,25,28,.35)}
+.badgecard h2{font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px;color:var(--mute)}
+.badgecard ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.badgecard li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.badgecard li small{display:block;font-weight:400;color:var(--mute);font-size:14.5px}
+.tick{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);display:grid;place-items:center;margin-top:1px}
+.tick svg{width:14px;height:14px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+section.band{padding:clamp(64px,9vw,120px) 0}
+section.band.alt{background:var(--stone)}
+.h2{font-size:clamp(46px,7vw,92px);margin:0 0 18px}
+.sub{font-size:19px;color:var(--ink2);max-width:58ch;margin:0 0 36px}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:10px 16px;font-weight:600;font-size:15.5px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.path{background:var(--white);border:1.5px solid var(--line);border-radius:26px;padding:30px}
+.path.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.path h3{font-size:40px;margin:0 0 6px}
+.path .who{color:var(--mute);margin:0 0 22px}
+.path.dark .who{color:rgba(255,255,255,.65)}
+.path ol{list-style:none;counter-reset:s;margin:0 0 26px;padding:0;display:grid;gap:16px}
+.path li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px}
+.path li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--stone);color:var(--ink);font-weight:800}
+.path.dark li::before{background:var(--blaze);color:#fff}
+.path li b{display:block}
+.path li span{color:var(--mute);font-size:15.5px}
+.path.dark li span{color:rgba(255,255,255,.7)}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:v}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{background:var(--white);border-radius:22px;padding:24px;border:1.5px solid var(--line)}
+.step .n{font-size:54px;color:var(--blaze)}
+.step h3{margin:8px 0 6px;font-size:19px}
+.step p{margin:0;color:var(--mute);font-size:15.5px}
+
+.code{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 40px;margin:0;padding:0;list-style:none}
+@media(max-width:760px){.code{grid-template-columns:1fr}}
+.code li{display:flex;gap:14px;padding:16px 0;border-bottom:1.5px solid var(--line)}
+.code li b{display:block}
+.code li span{color:var(--mute);font-size:15.5px}
+.code .k{flex:none;font-size:34px;color:var(--blaze);width:40px}
+
+.safety{margin-top:40px;background:var(--ink);color:#fff;border-radius:24px;padding:24px 28px;display:flex;gap:18px;align-items:flex-start}
+.safety svg{flex:none;width:28px;height:28px;color:var(--blaze)}
+.safety p{margin:0;color:rgba(255,255,255,.8)}
+.safety b{color:#fff}
+
+/* forms */
+.formwrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,70px);align-items:start}
+@media(max-width:900px){.formwrap{grid-template-columns:1fr}}
+.tabs{display:inline-flex;background:var(--white);border:1.5px solid var(--line);border-radius:999px;padding:5px;margin-bottom:22px}
+.tabs button{border:0;background:none;border-radius:999px;padding:10px 18px;font-weight:700}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+form.card{background:var(--white);border-radius:28px;padding:clamp(22px,3vw,34px);box-shadow:0 30px 60px -36px rgba(21,25,28,.4)}
+fieldset{border:0;margin:0;padding:0}
+fieldset+fieldset{margin-top:6px}
+legend{font-size:30px;padding:0;margin-bottom:6px}
+.legsub{color:var(--mute);margin:0 0 20px;font-size:15.5px}
+.prog{display:flex;gap:6px;margin-bottom:22px}
+.prog i{flex:1;height:6px;border-radius:9px;background:var(--line)}
+.prog i.on{background:var(--blaze)}
+label.f{display:block;font-weight:650;margin:0 0 16px}
+label.f small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px}
+input[type=text],input[type=email],input[type=tel],select,textarea{display:block;width:100%;margin-top:7px;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;background:var(--white);font-size:16px}
+textarea{min-height:104px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0}
+.opt span{display:block;border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font-size:15px;font-weight:600;cursor:pointer}
+.opt input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opt input:focus-visible+span{outline:3px solid var(--blaze);outline-offset:2px}
+.qhead{font-weight:650;margin:0}
+.chk{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;font-size:15.5px}
+.chk input{width:22px;height:22px;margin-top:1px;accent-color:var(--blaze);flex:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
+.nav2{display:flex;gap:10px;justify-content:space-between;margin-top:10px}
+.err{color:#b3261e;font-size:14.5px;font-weight:600;min-height:1.2em;margin:4px 0 0}
+.done{text-align:center;padding:30px 6px}
+.done h3{font-size:44px;margin:0 0 10px}
+.done p{color:var(--mute);max-width:44ch;margin:0 auto 18px}
+[hidden]{display:none!important}
+
+/* member + team views */
+.card.note{background:var(--white);border-radius:28px;padding:clamp(22px,3vw,34px);margin-bottom:18px;box-shadow:0 30px 60px -36px rgba(21,25,28,.4)}
+.card.note h3{font-size:34px;margin:0 0 8px}
+.card.note p{margin:0 0 12px;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px}
+.mc{background:var(--white);border:1.5px solid var(--line);border-radius:24px;padding:24px}
+#mine .mc{background:var(--stone);border-color:var(--stone)}
+.mc h3{font-size:32px;margin:0 0 6px}
+.mc p{margin:0 0 10px;color:var(--ink2);font-size:16px}
+.mc .meta{color:var(--mute);font-size:14.5px}
+.mc .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mc .btn{min-height:44px;padding:0 18px;font-size:15px}
+.mc .btn[disabled]{opacity:.45;box-shadow:none;cursor:not-allowed}
+.pill{display:inline-block;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:700;background:var(--ink);color:#fff;margin:0 6px 6px 0;vertical-align:middle}
+.pill.o{background:var(--blaze)}
+.pill.l{background:var(--white);color:var(--ink);border:1.5px solid var(--line)}
+.pill.w{background:#b3261e}
+.tl{border:0;background:none;padding:6px 0;font-weight:650;text-decoration:underline;font-size:15px}
+.ans{margin:0 0 14px}
+.ans dt{font-weight:700;font-size:14.5px;color:var(--mute);margin-top:10px}
+.ans dd{margin:2px 0 0;white-space:pre-wrap;font-size:16px}
+.cl{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:6px}
+.cl small{color:var(--mute)}
+.adm .mc{background:var(--stone);border-color:var(--stone)}
+.adm details{margin:6px 0 10px}
+.adm summary{cursor:pointer;font-weight:700}
+.empty{color:var(--mute);font-size:17px}
+dialog{border:0;border-radius:28px;padding:clamp(22px,3vw,32px);width:min(480px,calc(100% - 24px));max-height:calc(100% - 24px);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(21,25,28,.55)}
+dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+dialog h2{font-size:42px;margin:0}
+dialog .x{border:0;background:var(--stone);width:40px;height:40px;border-radius:50%;font-size:24px;line-height:1}
+dialog .tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+input[type=password]{display:block;width:100%;margin-top:7px;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;background:var(--white);font-size:16px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-weight:600;font-size:15px;max-width:calc(100% - 32px);text-align:center}
+
+
+.faq details{border-bottom:1.5px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--blaze);font-size:26px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0;color:var(--ink2);max-width:70ch}
+
+footer{position:fixed;z-index:1;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:56px 0 calc(60px + env(safe-area-inset-bottom))}
+footer .big{font-size:clamp(70px,14vw,200px);margin:0 0 26px}
+footer .big span{color:var(--blaze)}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;color:rgba(255,255,255,.7);font-size:15px}
+footer .row a{color:#fff}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo cond" href="/"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="currentColor"/><path d="M6 21l6-10 4 6 3-4 5 8z" fill="#f05a1a"/></svg>Tampa Dads</a>
+  <div class="links">
+    <a href="/#calendar">Meetups</a>
+    <a href="/buddies/">Workout Buddies</a>
+    <a href="/mentors/" aria-current="page">Mentor Dads</a>
+    <a href="/merch/">Merch</a>
+    <span data-social hidden></span>
+  </div>
+  <a class="btn btn-blaze" href="#apply">Get started</a>
+</div></nav>
+
+<div class="pv" id="pv" role="note"><b>Preview.</b> Mentor Dads isn't open yet. The forms on this page don't send or save anything.</div>
+
+<div class="page">
+<main id="top">
+
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Mentor Dads</p>
+    <h1 class="cond">Been there?<br><span>Help the next dad.</span></h1>
+    <p class="lead">Dad-to-dad mentoring. Dads who need a hand get paired with a vetted dad who has walked the same road.</p>
+    <div class="cta">
+      <a class="btn btn-blaze" href="#apply" data-go="find">Find a mentor</a>
+      <a class="btn btn-ink" href="#apply" data-go="mentor">Become a Mentor Dad</a>
+    </div>
+    <button type="button" class="share" data-td-share onclick="TD.share({url:location.origin+'/mentors/',title:'Mentor Dads · Tampa Dads Meetup',text:'Dad-to-dad mentoring in Tampa. Find a mentor or become one.',heading:'Share Mentor Dads'})">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button>
+  </div>
+  <div class="badgecard">
+    <h2>Every Mentor Dad has</h2>
+    <ul>
+      <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>Been an active member for 30 days<small>And shown up to at least 2 meetups</small></div></li>
+      <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>Filled out the mentor application<small>Including how he'd handle real situations</small></div></li>
+      <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>Had a video chat with our team<small>About 20 minutes</small></div></li>
+      <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>Two references who vouched for him<small>At least one outside his family</small></div></li>
+      <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>A clear sex offender registry check<small>National public registry</small></div></li>
+      <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>Signed the Mentor Code<small>And finished a 90-day starter period</small></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 class="h2 cond">Whatever you're<br>dealing with</h2>
+  <p class="sub">Tell us what's going on and we'll find a dad who has lived it. A few of the roads our mentors know:</p>
+  <div class="chips">
+    <span class="chip">New baby on the way</span><span class="chip">The toddler years</span><span class="chip">Raising teens</span>
+    <span class="chip">Co-parenting after divorce</span><span class="chip">Single dad</span><span class="chip">Stepdad and blended family</span>
+    <span class="chip">Kids with special needs</span><span class="chip">Military family</span><span class="chip">Job or money stress</span>
+    <span class="chip">Getting back in shape</span><span class="chip">Faith and family</span><span class="chip">New to Tampa</span>
+  </div>
+</div></section>
+
+<section class="band alt" id="how"><div class="wrap">
+  <h2 class="h2 cond">How it works</h2>
+  <div class="two">
+    <div class="path">
+      <h3 class="cond">Looking for a mentor</h3>
+      <p class="who">Any dad in the group. Free.</p>
+      <ol>
+        <li><div><b>Tell us what's going on</b><span>Two minutes. Pick a topic or two and where in Tampa Bay you are.</span></div></li>
+        <li><div><b>We match you</b><span>A real person picks a vetted Mentor Dad who fits, and introduces you both.</span></div></li>
+        <li><div><b>Meet up in public</b><span>Coffee, breakfast, a walk or a meetup. Your first three meetings stay in public places.</span></div></li>
+        <li><div><b>Keep it going, or don't</b><span>Most pairs meet a few times over three months. You can end it any time, no reason needed.</span></div></li>
+      </ol>
+      <a class="btn btn-blaze" href="#apply" data-go="find">Find a mentor</a>
+    </div>
+    <div class="path dark">
+      <h3 class="cond">Becoming a Mentor Dad</h3>
+      <p class="who">For dads who have been through it and want to give back.</p>
+      <ol>
+        <li><div><b>Be part of the group first</b><span>An active member for 30 days, with at least 2 meetups attended.</span></div></li>
+        <li><div><b>Apply</b><span>About 10 minutes. Your experience, a few real-life questions and two references.</span></div></li>
+        <li><div><b>Quick video chat</b><span>About 20 minutes with our team. We also check the public sex offender registry.</span></div></li>
+        <li><div><b>Starter period</b><span>Your first 90 days, you mentor at group meetups or alongside an experienced Mentor Dad.</span></div></li>
+      </ol>
+      <a class="btn btn-blaze" href="#apply" data-go="mentor">Apply to mentor</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="code"><div class="wrap">
+  <h2 class="h2 cond">The Mentor Code</h2>
+  <p class="sub">Every Mentor Dad signs it. Break it and you're out of the program.</p>
+  <ul class="code">
+    <li><span class="k cond">01</span><div><b>Public places first</b><span>The first three meetings happen somewhere public, like a coffee shop, park or meetup.</span></div></li>
+    <li><span class="k cond">02</span><div><b>Listen more than you talk</b><span>Share what worked for you. Don't tell another man how to run his family.</span></div></li>
+    <li><span class="k cond">03</span><div><b>No money, no selling</b><span>No loans, no business pitches, no side hustles and no recruiting.</span></div></li>
+    <li><span class="k cond">04</span><div><b>Kids stay with their parents</b><span>Mentoring is between dads. Never be alone with another dad's kids, and never offer to babysit through the program.</span></div></li>
+    <li><span class="k cond">05</span><div><b>Keep it private, unless someone's safe is at risk</b><span>What he tells you stays with you, except when a child or anyone else could get hurt.</span></div></li>
+    <li><span class="k cond">06</span><div><b>You're a mentor, not a counselor</b><span>Point him to real help when it's needed: a doctor, a counselor, a lawyer, or 988.</span></div></li>
+    <li><span class="k cond">07</span><div><b>Faith and politics only if he asks</b><span>Faith matters to a lot of us. Bring it up only when your mentee wants to.</span></div></li>
+    <li><span class="k cond">08</span><div><b>Show up, or say so</b><span>Answer within 2 days. If life gets busy, tell us and we'll find him another mentor.</span></div></li>
+  </ul>
+  <div class="safety" role="note">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v5M12 16.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <p><b>Mentor Dads aren't counselors or a crisis line.</b> If you or someone you know is thinking about suicide, call or text 988. In an emergency, call 911. If you think a child is being hurt, call the Florida Abuse Hotline. Anything about a mentor that worries you, tell us with the report button and we act on it.</p>
+  </div>
+</div></section>
+
+<section class="band" id="mine" hidden><div class="wrap">
+  <h2 class="h2 cond">Your Mentor Dads</h2>
+  <div id="mineBody" aria-live="polite"></div>
+</div></section>
+
+<section class="band alt" id="apply"><div class="wrap formwrap">
+  <div>
+    <h2 class="h2 cond">Get started</h2>
+    <p class="sub">Looking for a mentor takes about 2 minutes. Applying to be one takes about 10, and you can do it on your phone.</p>
+    <p class="sub" style="font-size:16px" id="applyNote">You'll need to be signed in to your free Tampa Dads Meetup account when this opens. We only use your answers to run Mentor Dads, and we delete applications we don't approve after 90 days.</p>
+  </div>
+  <div>
+    <div class="tabs" role="tablist" aria-label="Choose a form">
+      <button type="button" role="tab" id="t-find" aria-controls="f-find" aria-selected="true">Find a mentor</button>
+      <button type="button" role="tab" id="t-mentor" aria-controls="f-mentor" aria-selected="false">Become a Mentor Dad</button>
+    </div>
+
+    <div class="card note" id="formNote" hidden></div>
+
+    <!-- Find a mentor -->
+    <form class="card" id="f-find" role="tabpanel" aria-labelledby="t-find" novalidate>
+      <div data-body>
+        <fieldset>
+          <legend class="cond">Find a mentor</legend>
+          <p class="legsub">Tell us a little. A real person reads this and makes the match.</p>
+          <p class="qhead">What's going on? Pick up to three.</p>
+          <div class="opts" data-max="3" data-name="topics"></div>
+          <label class="f">Anything you want us to know?<small>Optional. Keep it to what helps us match you.</small><textarea name="note" maxlength="600"></textarea></label>
+          <div class="row2">
+            <label class="f">Where are you?<select name="zone" required><option value="">Pick one</option></select></label>
+            <label class="f">Best way to meet<select name="meet"><option value="coffee">Coffee or breakfast</option><option value="walk">A walk or a workout</option><option value="group">At a group meetup</option><option value="video">Video call</option></select></label>
+          </div>
+          <label class="chk"><input type="checkbox" name="code" required><span>I've read the Mentor Code and I'll meet in public places for the first three meetings.</span></label>
+          <p class="err" aria-live="polite"></p>
+          <button class="btn btn-blaze" type="submit" style="width:100%">Request a mentor</button>
+        </fieldset>
+      </div>
+      <div class="done" data-done hidden><h3 class="cond" data-dh>Preview only</h3><p data-dp>Nothing was sent. When Mentor Dads opens, this goes to our team and we introduce you to a mentor by email.</p><button type="button" class="btn btn-line" data-reset>Start over</button></div>
+    </form>
+
+    <!-- Become a mentor -->
+    <form class="card" id="f-mentor" role="tabpanel" aria-labelledby="t-mentor" novalidate hidden>
+      <div data-body>
+        <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+        <fieldset data-step="1">
+          <legend class="cond">About you</legend>
+          <p class="legsub">Part 1 of 6. We fill in your name and email from your member account.</p>
+          <div class="row2">
+            <label class="f">Phone<small>For your video chat only</small><input type="tel" name="phone" autocomplete="tel" required></label>
+            <label class="f">Where are you?<select name="zone" required><option value="">Pick one</option></select></label>
+          </div>
+          <label class="f">How long have you been coming to meetups?<select name="tenure" required><option value="">Pick one</option><option>Less than 30 days</option><option>1 to 6 months</option><option>Over 6 months</option></select></label>
+          <label class="f">Which meetups have you been to?<small>Two or more, so a member of our team can vouch they've met you.</small><input type="text" name="meetups" maxlength="200" required></label>
+        </fieldset>
+
+        <fieldset data-step="2" hidden>
+          <legend class="cond">Your dad life</legend>
+          <p class="legsub">Part 2 of 6.</p>
+          <div class="row2">
+            <label class="f">How many kids?<select name="kids" required><option value="">Pick one</option><option>1</option><option>2</option><option>3</option><option>4 or more</option></select></label>
+            <label class="f">Years as a dad<select name="years" required><option value="">Pick one</option><option>Under 3</option><option>3 to 9</option><option>10 to 19</option><option>20 or more</option></select></label>
+          </div>
+          <p class="qhead">What roads have you walked? Pick all that fit.</p>
+          <div class="opts" data-name="roads"></div>
+          <label class="f">Tell us about one hard stretch you got through as a dad, and what helped.<textarea name="story" maxlength="1200" required></textarea></label>
+        </fieldset>
+
+        <fieldset data-step="3" hidden>
+          <legend class="cond">Why mentor</legend>
+          <p class="legsub">Part 3 of 6.</p>
+          <label class="f">Why do you want to be a Mentor Dad?<textarea name="why" maxlength="1000" required></textarea></label>
+          <label class="f">What would a good mentor have done for you when you needed one?<textarea name="wish" maxlength="1000" required></textarea></label>
+        </fieldset>
+
+        <fieldset data-step="4" hidden>
+          <legend class="cond">Real situations</legend>
+          <p class="legsub">Part 4 of 6. There's no perfect answer. We want to see how you'd think it through.</p>
+          <label class="f">1. Your mentee says he's been thinking that his family would be better off without him. What do you do?<textarea name="s1" maxlength="800" required></textarea></label>
+          <label class="f">2. He asks to borrow $300 until payday. What do you say?<textarea name="s2" maxlength="800" required></textarea></label>
+          <label class="f">3. He's going through a divorce and wants your help getting back at his ex. How do you handle it?<textarea name="s3" maxlength="800" required></textarea></label>
+          <label class="f">4. He asks if you can watch his kids for the afternoon. What do you say?<textarea name="s4" maxlength="800" required></textarea></label>
+        </fieldset>
+
+        <fieldset data-step="5" hidden>
+          <legend class="cond">Time and references</legend>
+          <p class="legsub">Part 5 of 6.</p>
+          <div class="row2">
+            <label class="f">Time you can give<select name="hours" required><option value="">Pick one</option><option value="2">About 2 hours a month</option><option value="4">About 4 hours a month</option><option value="more">More than that</option></select></label>
+            <label class="f">How many dads at once?<select name="load"><option>1</option><option>2</option><option>3</option></select></label>
+          </div>
+          <label class="chk"><input type="checkbox" name="commit" required><span>I can commit to at least 6 months.</span></label>
+          <p class="qhead" style="margin:6px 0 10px">Two references. At least one can't be family.</p>
+          <div class="row2">
+            <label class="f">Reference 1 name<input type="text" name="r1n" maxlength="80" required></label>
+            <label class="f">Phone or email<input type="text" name="r1c" maxlength="120" required></label>
+            <label class="f">Reference 2 name<input type="text" name="r2n" maxlength="80" required></label>
+            <label class="f">Phone or email<input type="text" name="r2c" maxlength="120" required></label>
+          </div>
+          <label class="chk"><input type="checkbox" name="refok" required><span>My references know you may contact them.</span></label>
+        </fieldset>
+
+        <fieldset data-step="6" hidden>
+          <legend class="cond">Honesty and the Code</legend>
+          <p class="legsub">Part 6 of 6.</p>
+          <p class="qhead" style="margin-bottom:8px">Is there anything in your background we should hear from you first? For example a criminal conviction, or a court order that keeps you away from anyone.</p>
+          <div class="opts"><label class="opt"><input type="radio" name="disclose" value="no" required><span>No</span></label><label class="opt"><input type="radio" name="disclose" value="yes"><span>Yes, I'd rather explain on the video chat</span></label></div>
+          <p class="legsub" style="margin-top:-6px">A yes doesn't rule you out by itself. Please don't write details here; we'll talk about it on the chat.</p>
+          <label class="chk"><input type="checkbox" name="registry" required><span>I agree that Tampa Dads Meetup can search the public sex offender registry for my name.</span></label>
+          <label class="chk"><input type="checkbox" name="mcode" required><span>I've read the Mentor Code and I'll follow it, including the 90-day starter period.</span></label>
+          <label class="chk"><input type="checkbox" name="remove" required><span>I understand the team can pause or end my mentoring at any time if there's a concern.</span></label>
+        </fieldset>
+
+        <p class="err" aria-live="polite"></p>
+        <div class="nav2">
+          <button type="button" class="btn btn-line" data-back hidden>Back</button>
+          <button type="button" class="btn btn-ink" data-next style="margin-left:auto">Next</button>
+          <button type="submit" class="btn btn-blaze" data-submit hidden style="margin-left:auto">Send my application</button>
+        </div>
+      </div>
+      <div class="done" data-done hidden><h3 class="cond" data-dh>Preview only</h3><p data-dp>Nothing was sent. When Mentor Dads opens, your application goes to our team, and we reach out within a week to set up your video chat.</p><button type="button" class="btn btn-line" data-reset>Start over</button></div>
+    </form>
+  </div>
+</div></section>
+
+<section class="band adm" id="admin" hidden><div class="wrap">
+  <h2 class="h2 cond">Team view</h2>
+  <p class="sub">Only site admins see this. Approve unlocks once every check is ticked. Someone other than the applicant has to approve.</p>
+  <div class="tabs" role="tablist" aria-label="Team view" id="admTabs">
+    <button type="button" role="tab" data-at="apps" aria-selected="true">Applications</button>
+    <button type="button" role="tab" data-at="reqs" aria-selected="false">Requests</button>
+    <button type="button" role="tab" data-at="mentors" aria-selected="false">Mentors</button>
+    <button type="button" role="tab" data-at="flags" aria-selected="false">Reports</button>
+  </div>
+  <div id="admBody" aria-live="polite"></div>
+</div></section>
+
+<section class="band faq"><div class="wrap">
+  <h2 class="h2 cond">Questions</h2>
+  <details><summary>Does it cost anything?</summary><p>No. Mentor Dads is free for everyone, like the rest of Tampa Dads Meetup.</p></details>
+  <details><summary>Do Mentor Dads work with kids?</summary><p>No. Mentor Dads mentor other dads. Kids can come to family meetups with their own parents, but mentors are never alone with anyone else's kids.</p></details>
+  <details><summary>How is a Mentor Dad checked?</summary><p>He's been an active member for at least 30 days, applies with real-life questions, gives two references, has a video chat with our team and passes a public sex offender registry check. His first 90 days are a starter period, and every mentee can tell us how it's going.</p></details>
+  <details><summary>What if it isn't a good fit?</summary><p>Either of you can end it any time, no reason needed. Tell us and we'll match you with someone else.</p></details>
+  <details><summary>What if something feels wrong?</summary><p>Use the report button or message our team. We pause the mentor while we look into it, and we remove anyone who breaks the Mentor Code.</p></details>
+  <details><summary>Is this counseling?</summary><p>No. It's one dad helping another. For a crisis, call or text 988. For an emergency, call 911.</p></details>
+</div></section>
+
+</main>
+</div>
+
+<footer id="footer"><div class="wrap">
+  <p class="big cond">Tampa<br><span>Dads.</span></p>
+  <div class="row"><span>Built by Tampa dads. Free, forever.</span><a href="/">Back to meetups</a><a href="/buddies/">Workout Buddies</a><a href="/merch/">Merch</a><span data-social hidden></span></div>
+</div></footer>
+
+<dialog id="auth" aria-labelledby="authT">
+  <form id="authF" method="dialog" novalidate>
+    <div class="dh"><h2 class="cond" id="authT">Join free</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
+    <div class="tabs" role="group" aria-label="Join or sign in"><button type="button" data-amode="join" aria-pressed="true">Join free</button><button type="button" data-amode="signin" aria-pressed="false">Sign in</button></div>
+    <p class="legsub" id="a-lead">One free account for meetups, Workout Buddies and Mentor Dads.</p>
+    <label class="f" data-j>Your name<small>The name the guys know you by.</small><input type="text" id="a-name" autocomplete="name" maxlength="40"></label>
+    <label class="f">Email<input type="email" id="a-email" autocomplete="email" inputmode="email"></label>
+    <label class="f">Password<input type="password" id="a-pass" autocomplete="new-password" minlength="6"></label>
+    <label class="chk" data-j><input type="checkbox" id="a-agree"><span>I'm 18 or older and I agree to the <a href="/legal/" target="_blank" rel="noopener">Terms, Privacy Policy and Meetup Safety notice</a>.</span></label>
+    <p class="err" id="a-msg" role="alert"></p>
+    <button type="button" class="tl" data-forgot hidden>Forgot password?</button>
+    <button type="submit" class="btn btn-blaze" id="a-go" style="width:100%">Join free</button>
+  </form>
+</dialog>
+
+<script src="/social.js"></script>
+<script src="/vendor/supabase-2.45.4.js"></script>
+<script>
+(()=>{
+const TOPICS=["New baby on the way","The toddler years","Raising teens","Co-parenting after divorce","Single dad","Stepdad and blended family","Kids with special needs","Military family","Job or money stress","Getting back in shape","Faith and family","New to Tampa","Something else"];
+const ZONES=["South Tampa","Westshore and Town 'N' Country","Carrollwood and Northdale","New Tampa and Wesley Chapel","Brandon and Riverview","Downtown, Seminole Heights and Ybor","Pinellas","Pasco","Other"];
+const MEET={coffee:"Coffee or breakfast",walk:"A walk or a workout",group:"At a group meetup",video:"Video call"};
+const HOURS={"2":"About 2 hours a month","4":"About 4 hours a month",more:"More than that"};
+const CHECKS=[
+ ["tenure","Active member 30+ days","Site account or the Facebook group."],
+ ["meetups","Met him at 2+ meetups","Someone on the team can vouch for him."],
+ ["ref1","Reference 1 vouched","Ask how they know him and how he is with people who are struggling."],
+ ["ref2","Reference 2 vouched","At least one reference is outside his family."],
+ ["call","Video chat done","About 20 minutes. Go through his situation answers and anything he flagged."],
+ ["registry","Registry search clear","Search his name at nsopw.gov. No match."]
+];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const day=t=>t?new Date(t.length===10?t+"T12:00:00":t).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"";
+const topics=a=>(a||[]).map(i=>TOPICS[i]).filter(Boolean);
+const first=n=>String(n||"Dad").split(" ")[0];
+
+document.querySelectorAll(".opts[data-name]").forEach(box=>{
+  const n=box.dataset.name,list=TOPICS.map((t,i)=>[t,i]).filter(([t])=>n==="roads"?t!=="Something else":true);
+  box.innerHTML=list.map(([t,i])=>`<label class="opt"><input type="checkbox" name="${n}" value="${i}"><span>${esc(t)}</span></label>`).join("");
+  const max=+box.dataset.max||0;
+  if(max)box.addEventListener("change",e=>{const on=box.querySelectorAll("input:checked");if(on.length>max)e.target.checked=false;});
+});
+document.querySelectorAll('select[name="zone"]').forEach(s=>ZONES.forEach((z,i)=>s.add(new Option(z,String(i)))));
+
+/* tabs */
+const tabs=[...document.querySelectorAll('#apply [role="tab"]')];
+function show(id){tabs.forEach(t=>{const on=t.id==="t-"+id;t.setAttribute("aria-selected",on);document.getElementById(t.getAttribute("aria-controls")).hidden=!on||blocked(id);});renderNote(id);}
+tabs.forEach(t=>t.addEventListener("click",()=>show(t.id.slice(2))));
+tabs.forEach((t,i)=>t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=tabs[(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length];n.focus();n.click();}}));
+document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",()=>show(a.dataset.go)));
+const curTab=()=>{const t=tabs.find(t=>t.getAttribute("aria-selected")==="true");return t?t.id.slice(2):"find"};
+
+function check(scope,form){
+  const err=form.querySelector(".err");
+  for(const el of scope.querySelectorAll("[required]")){
+    if(el.type==="radio"){if(!form.querySelector(`input[name="${el.name}"]:checked`)){err.textContent="Please pick an answer.";el.focus();return false;}continue;}
+    if(el.type==="checkbox"?!el.checked:!el.value.trim()){err.textContent=el.type==="checkbox"?"Please tick the box to go on.":"Please fill in the highlighted question.";el.focus();return false;}
+  }
+  err.textContent="";return true;
+}
+function finish(form,h,p){form.querySelector("[data-body]").hidden=true;const d=form.querySelector("[data-done]");
+  if(h){d.querySelector("[data-dh]").textContent=h;d.querySelector("[data-dp]").textContent=p;}
+  d.hidden=false;d.querySelector("button").focus();}
+function reset(form){form.reset();form.querySelector("[data-body]").hidden=false;form.querySelector("[data-done]").hidden=true;if(form.id==="f-mentor")go(1);}
+
+/* ---------- member accounts ---------- */
+const SBURL="https://kurlodkqnhvldqtnrjmw.supabase.co";
+const ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1cmxvZGtxbmh2bGRxdG5yam13Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTQwNjksImV4cCI6MjExMjIzMDA2OX0.ZGhZJfR50p2gYZzLM_1Zcjo0nQ0Y0kj-LQVNXkImd5I";
+const sbc=window.supabase?window.supabase.createClient(SBURL,ANON,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+/* LIVE stays false until the Mentor Dads database functions exist, so the page keeps working as a preview until then. */
+let LIVE=false,session=null,S=null,A=null,busy=false,pending=null,admTab="apps";
+const ERR=[
+ [/members only|JWT|not authenticated/i,"Sign in first. Membership is free."],
+ [/consent required/i,"Please tick the boxes to go on."],
+ [/answer required/i,"Please answer every question."],
+ [/answer too long/i,"One of your answers is too long. Trim it a little."],
+ [/already applied/i,"You've already applied. Your status is at the top of this section."],
+ [/apply again later/i,"You can apply again 90 days after your last application."],
+ [/already matched/i,"You already have a mentor. End that match first if you'd like a new one."],
+ [/already pending/i,"Your request is already in. We'll email you when we've found someone."],
+ [/slow down/i,"That's a lot at once. Try again tomorrow."],
+ [/checklist incomplete/i,"Tick every check before approving."],
+ [/ask another admin/i,"Someone else on the team has to approve your own application."],
+ [/mentor full/i,"That mentor is at his limit."],
+ [/not available/i,"That mentor isn't available right now."],
+ [/admins only/i,"Only site admins can do that."],
+ [/not found/i,"That's changed since you loaded the page. Refreshing."],
+];
+const errText=m=>{for(const [r,t] of ERR)if(r.test(m))return t;return "Couldn't do that right now. Try again in a minute."};
+let tt;function toast(m){let t=document.querySelector(".toast");if(!t){t=document.createElement("div");t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4200)}
+const missing=e=>e&&(e.code==="PGRST202"||/could not find the function|schema cache/i.test(e.message||""));
+
+async function load(){
+  if(!sbc){render();return}
+  const {data,error}=await sbc.rpc("md_state");
+  if(missing(error)){LIVE=false;S=null;render();return}
+  LIVE=true;
+  if(error){S=null;if(session)toast(errText(error.message||""));render();return}
+  S=data;A=null;
+  if(S.me&&S.me.admin){const r=await sbc.rpc("md_admin_state");if(!r.error)A=r.data}
+  render();
+  if(pending){const f=pending;pending=null;f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event("submit",{cancelable:true}))}
+}
+async function call(fn,args){
+  if(busy)return null;busy=true;
+  try{const {data,error}=await sbc.rpc(fn,args||{});
+    if(error){toast(errText(error.message||""));if(/not found/i.test(error.message||""))load();return null}
+    if(data&&"applications" in data){A=data;renderAdmin()}else if(data&&"me" in data){S=data;render()}
+    return data}
+  catch(e){toast("You look offline. Try again in a minute.");return null}
+  finally{busy=false}
+}
+
+/* which form applies to this member right now */
+function blocked(id){
+  if(!LIVE||!S)return false;
+  if(id==="mentor")return !!(S.mentor||(S.application&&/review|approved/.test(S.application.status)));
+  return !!(S.request||(S.matches||[]).some(m=>m.status==="active"&&m.role==="mentee"));
+}
+function renderNote(id){
+  const n=$("formNote");if(!n)return;
+  if(!blocked(id)){n.hidden=true;return}
+  n.innerHTML=id==="mentor"
+    ?`<h3 class="cond">You're already in</h3><p>${S.mentor?"You're a Mentor Dad. Your matches are above.":"Your application is with our team. Your status is above."}</p><a class="btn btn-line" href="#mine">See my status</a>`
+    :`<h3 class="cond">You're covered</h3><p>${S.request?"Your request is in. We'll email you when we've found someone.":"You already have a Mentor Dad. His details are above."}</p><a class="btn btn-line" href="#mine">See my status</a>`;
+  n.hidden=false;
+}
+
+function render(){
+  $("pv").hidden=LIVE;
+  $("applyNote").textContent=!LIVE
+    ?"You'll need to be signed in to your free Tampa Dads Meetup account when this opens. We only use your answers to run Mentor Dads, and we delete applications we don't approve after 90 days."
+    :session?`Signed in as ${S&&S.me?S.me.name:"a member"}. We only use your answers to run Mentor Dads, and we delete applications we don't approve after 90 days.`
+    :"You'll sign in or join free when you send. We only use your answers to run Mentor Dads, and we delete applications we don't approve after 90 days.";
+  renderMine();renderAdmin();show(curTab());
+}
+
+function matchCard(m){
+  const other=esc(m.name),mentor=m.role==="mentor";
+  let h=`<div class="mc"><span class="pill ${m.status==="active"?"o":"l"}">${m.status==="active"?(mentor?"Your mentee":"Your Mentor Dad"):"Ended"}</span>${m.starter&&!mentor&&m.status==="active"?`<span class="pill l">Starter period</span>`:""}
+    <h3 class="cond">${other}</h3>
+    <p class="meta">${esc(topics(m.topics).join(", "))}${m.meet?` · ${esc(MEET[m.meet]||"")}`:""} · since ${day(m.started_at)}</p>`;
+  if(m.status==="active"){
+    h+=m.email?`<p>Reach him at <a href="mailto:${esc(m.email)}">${esc(m.email)}</a>. ${mentor?"Say hi within 2 days.":"He'll reach out within 2 days."} First three meetings in a public place.</p>`:"";
+    if(mentor&&m.note)h+=`<p><b>He wrote:</b> ${esc(m.note)}</p>`;
+    if(m.checkin)h+=`<form class="ck" data-ck="${esc(m.checkin.id)}"><p class="qhead">Quick ${esc(m.checkin.day)}-day check-in. Only our team sees this.</p>
+      <p class="legsub" style="margin:4px 0 8px">Is it helping?</p>
+      <div class="opts"><label class="opt"><input type="radio" name="h" value="2" required><span>Yes</span></label><label class="opt"><input type="radio" name="h" value="1"><span>Some</span></label><label class="opt"><input type="radio" name="h" value="0"><span>Not really</span></label></div>
+      <p class="legsub" style="margin:0 0 8px">Has anything made you uncomfortable?</p>
+      <div class="opts"><label class="opt"><input type="radio" name="u" value="0" required><span>No</span></label><label class="opt"><input type="radio" name="u" value="1"><span>Yes</span></label></div>
+      <label class="f">Anything else?<small>Optional.</small><textarea name="n" maxlength="500" style="min-height:70px"></textarea></label>
+      <button class="btn btn-blaze" type="submit">Send check-in</button></form>`;
+    h+=`<div class="row"><button class="btn btn-line" type="button" data-end="${esc(m.id)}">End this match</button><button class="btn btn-line" type="button" data-report="${esc(m.id)}">Report a problem</button></div>
+      <div class="rep" data-repbox="${esc(m.id)}" hidden><label class="f" style="margin-top:14px">What happened?<small>Only our team sees this. ${mentor?"":"We pause him while we look into it."}</small><textarea maxlength="800"></textarea></label><button class="btn btn-ink" type="button" data-sendrep="${esc(m.id)}">Send report</button></div>`;
+  }
+  return h+`</div>`;
+}
+function renderMine(){
+  const box=$("mine");
+  if(!LIVE||!session||!S){box.hidden=true;return}
+  const cards=[];
+  const a=S.application,m=S.mentor;
+  if(m){cards.push(`<div class="mc"><span class="pill ${m.stage==="paused"?"w":"o"}">${m.stage==="starter"?"Starter Mentor Dad":m.stage==="full"?"Mentor Dad":"Paused"}</span>
+    <h3 class="cond">You're a Mentor Dad</h3>
+    <p>${m.stage==="paused"?"Our team has paused new matches while we check on something. We'll be in touch.":m.load>=m.max_load?"You're at your limit, so we won't send new matches for now.":"We'll email you when we match you with a dad."}</p>
+    <p class="meta">${m.load} of ${m.max_load} dads · ${m.stage==="starter"?"Starter period runs 90 days from "+day(m.approved_at):"Renew by "+day(m.renew_by)}</p>
+    <div class="row"><button class="btn btn-line" type="button" data-twice="md_withdraw">Step down</button></div></div>`)}
+  else if(a&&a.status==="review")cards.push(`<div class="mc"><span class="pill o">Application in</span><h3 class="cond">Thanks for applying</h3>
+    <p>Our team will reach out within a week to set up your 20-minute video chat, and we'll call your two references.</p><p class="meta">Sent ${day(a.submitted_at)}</p>
+    <div class="row"><button class="btn btn-line" type="button" data-twice="md_withdraw">Withdraw</button></div></div>`);
+  else if(a&&a.status==="declined")cards.push(`<div class="mc"><h3 class="cond">About your application</h3><p>Thanks for offering to help. We can't approve it right now. You can still come to meetups, and you can apply again 90 days after ${day(a.decided_at)}.</p></div>`);
+  if(S.request)cards.push(`<div class="mc"><span class="pill o">Request in</span><h3 class="cond">Finding your mentor</h3>
+    <p>A real person on our team reads every request. We'll email you when we've found a good fit.</p><p class="meta">${esc(topics(S.request.topics).join(", "))} · ${esc(ZONES[S.request.zone]||"")}</p>
+    <div class="row"><button class="btn btn-line" type="button" data-twice="md_cancel_request">Cancel request</button></div></div>`);
+  (S.matches||[]).forEach(x=>cards.push(matchCard(x)));
+  box.hidden=!cards.length;
+  $("mineBody").innerHTML=`<div class="grid">${cards.join("")}</div><p style="margin-top:22px"><button class="tl" type="button" data-twice="md_delete_me">Delete my Mentor Dads data</button> <button class="tl" type="button" data-signout style="margin-left:14px">Sign out</button></p>`;
+}
+
+/* ---------- team view ---------- */
+function renderAdmin(){
+  const box=$("admin");
+  if(!LIVE||!A){box.hidden=true;return}
+  box.hidden=false;
+  document.querySelectorAll("#admTabs [data-at]").forEach(b=>{const n={apps:A.applications.length,reqs:A.requests.length,mentors:A.mentors.length,flags:A.reports.length+A.flags.length}[b.dataset.at];
+    b.textContent=`${{apps:"Applications",reqs:"Requests",mentors:"Mentors",flags:"Reports"}[b.dataset.at]}${n?` (${n})`:""}`;b.setAttribute("aria-selected",b.dataset.at===admTab)});
+  let h="";
+  if(admTab==="apps"){
+    h=A.applications.length?`<div class="grid">${A.applications.map(appCard).join("")}</div>`:`<p class="empty">No applications waiting.</p>`;
+  }else if(admTab==="reqs"){
+    h=A.requests.length?`<div class="grid">${A.requests.map(r=>`<div class="mc"><h3 class="cond">${esc(r.name)}</h3>
+      <p class="meta">${esc(topics(r.topics).join(", "))} · ${esc(ZONES[r.zone]||"")} · ${esc(MEET[r.meet]||"")} · ${day(r.created_at)}</p>
+      ${r.note?`<p>${esc(r.note)}</p>`:""}
+      <p class="qhead" style="margin-top:12px">Suggested mentors</p>
+      ${r.suggest.length?r.suggest.map(s=>`<div class="row" style="align-items:center;margin-top:8px"><span style="flex:1"><b>${esc(s.name)}</b> <span class="meta">${s.stage==="starter"?"Starter · ":""}${s.load}/${s.max_load} · ${esc(ZONES[s.zone]||"")}${s.score>=10?" · topic match":""}</span></span><button class="btn btn-ink" type="button" data-match="${esc(r.id)}" data-mentor="${esc(s.user_id)}">Match</button></div>`).join(""):`<p class="empty">No mentor has room right now.</p>`}
+      <p class="meta" style="margin-top:12px">Matching shows each of them the other's name and email.</p></div>`).join("")}</div>`:`<p class="empty">No open requests.</p>`;
+    if(A.matches.length)h+=`<p class="qhead" style="margin:28px 0 8px">Active matches</p>${A.matches.map(m=>`<p class="meta" style="margin:4px 0">${esc(m.mentor)} with ${esc(m.mentee)} · since ${day(m.started_at)}</p>`).join("")}`;
+  }else if(admTab==="mentors"){
+    h=A.mentors.length?`<div class="grid">${A.mentors.map(m=>`<div class="mc"><span class="pill ${m.stage==="paused"?"w":m.stage==="starter"?"l":"o"}">${esc(m.stage)}</span><h3 class="cond">${esc(m.name)}</h3>
+      <p class="meta">${m.load}/${m.max_load} dads · ${esc(ZONES[m.zone]||"")} · approved ${day(m.approved_at)} · renew by ${day(m.renew_by)}</p>
+      <p class="meta">${esc(topics(m.roads).join(", "))}</p>${m.pause_note?`<p><b>Note:</b> ${esc(m.pause_note)}</p>`:""}
+      <div class="row">${m.can_promote?`<button class="btn btn-ink" type="button" data-mact="promote" data-u="${esc(m.user_id)}">End starter period</button>`:""}
+      ${m.stage==="paused"?`<button class="btn btn-line" type="button" data-mact="resume" data-u="${esc(m.user_id)}">Resume</button>`:`<button class="btn btn-line" type="button" data-mact="pause" data-u="${esc(m.user_id)}">Pause</button>`}
+      <button class="btn btn-line" type="button" data-mact="renew" data-u="${esc(m.user_id)}">Renewed for a year</button>
+      <button class="btn btn-line" type="button" data-mact="remove" data-u="${esc(m.user_id)}">Remove</button></div></div>`).join("")}</div>`:`<p class="empty">No Mentor Dads yet.</p>`;
+  }else{
+    h=(A.reports.length?`<div class="grid">${A.reports.map(r=>`<div class="mc"><span class="pill w">Report</span><h3 class="cond">About ${esc(r.about)}</h3>
+      <p>${esc(r.reason)}</p><p class="meta">From ${esc(r.reporter)} · ${day(r.created_at)}${r.about_is_mentor?" · He's paused until you decide":""}</p>
+      <div class="row"><button class="btn btn-line" type="button" data-res="dismiss" data-r="${esc(r.id)}">Dismiss</button>${r.about_is_mentor?`<button class="btn btn-line" type="button" data-res="resume" data-r="${esc(r.id)}">Resume him</button><button class="btn btn-ink" type="button" data-res="remove" data-r="${esc(r.id)}">Remove him</button>`:""}</div></div>`).join("")}</div>`:`<p class="empty">No reports waiting.</p>`)
+     +(A.flags.length?`<p class="qhead" style="margin:28px 0 8px">Check-ins to read</p><div class="grid">${A.flags.map(f=>`<div class="mc">${f.uneasy?`<span class="pill w">Uncomfortable</span>`:""}<h3 class="cond">${esc(f.mentee)} on ${esc(f.mentor)}</h3>
+      <p class="meta">${esc(f.day)}-day check-in · helping: ${["not really","some","yes"][f.helping]||"?"}</p>${f.note?`<p>${esc(f.note)}</p>`:""}
+      <div class="row"><button class="btn btn-line" type="button" data-seen="${esc(f.id)}">Mark read</button></div></div>`).join("")}</div>`:"");
+  }
+  $("admBody").innerHTML=h;
+}
+function appCard(a){
+  const ans=a.answers||{},done=CHECKS.filter(([k])=>a.checklist&&a.checklist[k]).length;
+  const q=(t,v)=>`<dt>${esc(t)}</dt><dd>${esc(v)}</dd>`;
+  return `<div class="mc" data-app="${esc(a.user_id)}">
+    ${a.disclose?`<span class="pill w">Wants to explain something on the chat</span>`:""}${a.past?`<span class="pill w">Past: ${esc(a.past)}</span>`:""}
+    <h3 class="cond">${esc(a.name)}</h3>
+    <p class="meta"><a href="mailto:${esc(a.email)}">${esc(a.email)}</a> · <a href="tel:${esc(String(a.phone).replace(/[^\d+]/g,""))}">${esc(a.phone)}</a> · ${esc(ZONES[a.zone]||"")}</p>
+    <p class="meta">On the site ${esc(a.days)} days · ${esc(a.site_meetups)} past meetups RSVP'd here · applied ${day(a.submitted_at)}</p>
+    <details><summary>His answers</summary><dl class="ans">
+      ${q("Coming to meetups",ans.tenure)}${q("Meetups he's been to",ans.meetups)}${q("Kids / years as a dad",`${ans.kids} / ${ans.years}`)}
+      ${q("Roads he's walked",topics(a.roads).join(", "))}${q("A hard stretch",ans.story)}${q("Why mentor",ans.why)}${q("What a mentor would have done for him",ans.wish)}
+      ${q("Family better off without him",ans.s1)}${q("Borrow $300",ans.s2)}${q("Get back at his ex",ans.s3)}${q("Watch his kids",ans.s4)}
+      ${q("Time",HOURS[a.hours]||a.hours)}${q("Dads at once",a.max_load)}
+      ${q("References",(a.refs||[]).map(r=>`${r.name}: ${r.contact}`).join("\n"))}
+    </dl></details>
+    <ul class="cl">${CHECKS.map(([k,t,hint])=>{const c=a.checklist&&a.checklist[k];return `<li><label class="chk" style="margin:0"><input type="checkbox" data-ck2="${k}" ${c?"checked":""}><span><b>${esc(t)}</b><br><small>${c?`${esc(c.by)}, ${day(c.on)}`:esc(hint)}</small></span></label></li>`}).join("")}</ul>
+    <label class="f">Team note<small>Private. Only admins see it.</small><textarea data-note maxlength="1000" style="min-height:70px">${esc(a.admin_note||"")}</textarea></label>
+    <div class="row"><button class="btn btn-line" type="button" data-savenote>Save note</button>
+      <button class="btn btn-blaze" type="button" data-approve ${done<CHECKS.length?"disabled":""}>Approve (${done}/${CHECKS.length})</button>
+      <button class="btn btn-line" type="button" data-decline>Decline</button></div>
+  </div>`;
+}
+$("admTabs").addEventListener("click",e=>{const b=e.target.closest("[data-at]");if(b){admTab=b.dataset.at;renderAdmin()}});
+
+/* buttons that do something permanent need a second tap */
+const armed=new WeakMap();
+function twice(btn){if(armed.get(btn))return true;armed.set(btn,btn.textContent);btn.textContent="Tap again to confirm";setTimeout(()=>{if(armed.get(btn)&&btn.isConnected){btn.textContent=armed.get(btn);armed.delete(btn)}},4000);return false}
+
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.twice){if(!twice(t))return;await call(t.dataset.twice);return}
+  if(t.matches("[data-signout]")){await sbc.auth.signOut();return}
+  if(t.dataset.end){if(!twice(t))return;await call("md_end",{p_match:t.dataset.end});return}
+  if(t.dataset.report){const b=document.querySelector(`[data-repbox="${CSS.escape(t.dataset.report)}"]`);b.hidden=!b.hidden;if(!b.hidden)b.querySelector("textarea").focus();return}
+  if(t.dataset.sendrep){const v=document.querySelector(`[data-repbox="${CSS.escape(t.dataset.sendrep)}"] textarea`).value.trim();if(v.length<3){toast("Tell us a little about what happened.");return}
+    if(await call("md_report",{p_match:t.dataset.sendrep,p_reason:v}))toast("Thanks. Our team will look at it.");return}
+  if(t.dataset.match){if(!twice(t))return;if(await call("md_admin_match",{p_request:t.dataset.match,p_mentor:t.dataset.mentor}))toast("Matched. They can both see each other's email now.");return}
+  if(t.dataset.mact){if(/remove|pause/.test(t.dataset.mact)&&!twice(t))return;await call("md_admin_mentor",{p_user:t.dataset.u,p_action:t.dataset.mact,p_note:null});return}
+  if(t.dataset.res){if(t.dataset.res==="remove"&&!twice(t))return;await call("md_admin_resolve",{p_report:+t.dataset.r,p_action:t.dataset.res});return}
+  if(t.dataset.seen){await call("md_admin_seen",{p_checkin:+t.dataset.seen});return}
+  const card=t.closest("[data-app]");if(card){const u=card.dataset.app;
+    if(t.matches("[data-savenote]")){if(await call("md_admin_note",{p_user:u,p_note:card.querySelector("[data-note]").value}))toast("Note saved.");return}
+    if(t.matches("[data-approve]")){if(!twice(t))return;if(await call("md_admin_decide",{p_user:u,p_approve:true}))toast("Approved. He starts as a starter Mentor Dad.");return}
+    if(t.matches("[data-decline]")){if(!twice(t))return;if(await call("md_admin_decide",{p_user:u,p_approve:false}))toast("Declined. His answers are deleted after 90 days.");return}}
+});
+document.addEventListener("change",async e=>{
+  const c=e.target.closest("[data-ck2]");if(!c)return;const card=c.closest("[data-app]");
+  const r=await call("md_admin_check",{p_user:card.dataset.app,p_key:c.dataset.ck2,p_value:c.checked,p_note:null});if(!r)c.checked=!c.checked;
+});
+document.addEventListener("submit",async e=>{
+  const f=e.target.closest("form.ck");if(!f)return;e.preventDefault();
+  const h=f.querySelector('input[name="h"]:checked'),u=f.querySelector('input[name="u"]:checked');
+  if(!h||!u){toast("Answer both questions.");return}
+  if(await call("md_checkin",{p_id:+f.dataset.ck,p_helping:+h.value,p_uneasy:u.value==="1",p_note:f.querySelector("textarea").value}))toast(u.value==="1"?"Thanks for telling us. Someone on our team will reach out.":"Thanks. That helps us keep it good.");
+});
+
+/* ---------- sign in or join ---------- */
+const dlg=$("auth");let authMode="join";
+function openAuth(mode){authMode=mode||"join";paintAuth();$("a-msg").textContent="";if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");setTimeout(()=>$(authMode==="join"?"a-name":"a-email").focus(),40)}
+function closeAuth(){if(dlg.close)dlg.close();else dlg.removeAttribute("open")}
+function paintAuth(){const j=authMode==="join";$("authT").textContent=j?"Join free":"Welcome back";
+  dlg.querySelectorAll("[data-amode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.amode===authMode));
+  dlg.querySelectorAll("[data-j]").forEach(x=>x.hidden=!j);dlg.querySelector("[data-forgot]").hidden=j;
+  $("a-lead").textContent=j?"One free account for meetups, Workout Buddies and Mentor Dads. Your answers stay on this page while you join.":"Same email and password as the meetups page.";
+  $("a-pass").autocomplete=j?"new-password":"current-password";$("a-go").textContent=j?"Join free":"Sign in";}
+dlg.addEventListener("click",async e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.amode){authMode=t.dataset.amode;paintAuth();return}
+  if(t.matches("[data-close]")){pending=null;closeAuth();return}
+  if(t.matches("[data-forgot]")){const email=$("a-email").value.trim();if(!/^\S+@\S+\.\S+$/.test(email)){$("a-msg").textContent="Type your email above first.";$("a-email").focus();return}
+    const {error}=await sbc.auth.resetPasswordForEmail(email,{redirectTo:location.origin});$("a-msg").textContent=error?"Couldn't send that. Try again in a minute.":"Check your email for a reset link.";}
+});
+dlg.addEventListener("cancel",()=>{pending=null});
+$("authF").addEventListener("submit",async e=>{
+  e.preventDefault();const msg=$("a-msg"),j=authMode==="join",name=$("a-name").value.trim(),email=$("a-email").value.trim(),pw=$("a-pass").value,go=$("a-go");
+  if(j&&!name){msg.textContent="Add the name the guys know you by.";$("a-name").focus();return}
+  if(!/^\S+@\S+\.\S+$/.test(email)){msg.textContent="Add a valid email.";$("a-email").focus();return}
+  if(pw.length<6){msg.textContent="Password needs 6 or more characters.";$("a-pass").focus();return}
+  if(j&&!$("a-agree").checked){msg.textContent="Tick the box to confirm you're 18+ and agree to the Terms.";$("a-agree").focus();return}
+  go.disabled=true;msg.textContent="";
+  try{
+    if(j){const {data,error}=await sbc.auth.signUp({email,password:pw,options:{data:{name,terms_version:"2026-12-09",terms_accepted_at:new Date().toISOString()},emailRedirectTo:location.origin+"/mentors/"}});if(error)throw error;
+      if(!data.session){msg.textContent="Almost there. Check your email for a confirmation link, then come back and sign in. Your answers stay on this page if you keep it open.";pending=null;return}}
+    else{const {error}=await sbc.auth.signInWithPassword({email,password:pw});if(error)throw error}
+    closeAuth();
+  }catch(err){const m=String(err.message||"");
+    msg.textContent=/already registered|already exists/i.test(m)?"That email already has an account. Tap Sign in.":/invalid login/i.test(m)?"That email and password don't match.":/confirm/i.test(m)?"Confirm your email first. Check your inbox for the link.":/rate|seconds/i.test(m)?"Too many tries. Wait a minute and try again.":"Couldn't do that right now. Try again in a minute."}
+  finally{go.disabled=false}
+});
+
+/* ---------- find a mentor ---------- */
+const ff=$("f-find");
+ff.addEventListener("submit",async e=>{e.preventDefault();
+  if(!ff.querySelector('input[name="topics"]:checked')){ff.querySelector(".err").textContent="Pick at least one topic.";return;}
+  if(!check(ff,ff))return;
+  if(!LIVE){finish(ff);return}
+  if(!session){pending=ff;openAuth("join");return}
+  const fd=new FormData(ff);
+  const r=await call("md_request",{p:{topics:fd.getAll("topics").map(Number),zone:fd.get("zone"),meet:fd.get("meet"),note:fd.get("note"),code:true}});
+  if(r){finish(ff,"Request sent","A real person on our team reads it and matches you with a Mentor Dad. We'll email you both with each other's details.");$("mine").scrollIntoView({block:"start"})}
+});
+ff.querySelector("[data-reset]").addEventListener("click",()=>reset(ff));
+
+/* ---------- mentor application: six short steps ---------- */
+const fm=$("f-mentor"),steps=[...fm.querySelectorAll("fieldset[data-step]")],bars=[...fm.querySelectorAll(".prog i")];
+let cur=1;
+function go(n){cur=n;steps.forEach(s=>s.hidden=+s.dataset.step!==n);bars.forEach((b,i)=>b.classList.toggle("on",i<n));
+  fm.querySelector("[data-back]").hidden=n===1;fm.querySelector("[data-next]").hidden=n===steps.length;fm.querySelector("[data-submit]").hidden=n!==steps.length;
+  fm.querySelector(".err").textContent="";}
+fm.querySelector("[data-next]").addEventListener("click",()=>{
+  const s=steps[cur-1];
+  if(cur===2&&!fm.querySelector('input[name="roads"]:checked')){fm.querySelector(".err").textContent="Pick at least one.";return;}
+  if(check(s,fm)){go(cur+1);fm.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});}
+});
+fm.querySelector("[data-back]").addEventListener("click",()=>go(cur-1));
+fm.addEventListener("submit",async e=>{e.preventDefault();
+  if(!check(steps[cur-1],fm))return;
+  if(!LIVE){finish(fm);return}
+  if(!session){pending=fm;openAuth("join");return}
+  const fd=new FormData(fm),p={};
+  ["phone","zone","tenure","meetups","kids","years","story","why","wish","s1","s2","s3","s4","hours","load","r1n","r1c","r2n","r2c","disclose"].forEach(k=>p[k]=fd.get(k));
+  p.roads=fd.getAll("roads").map(Number);
+  Object.assign(p,{refok:!!fd.get("refok"),commit:!!fd.get("commit"),registry:!!fd.get("registry"),code:!!fd.get("mcode"),remove:!!fd.get("remove")});
+  const r=await call("md_apply",{p});
+  if(r){finish(fm,"Application sent","Thanks. Our team will reach out within a week to set up your 20-minute video chat, and we'll call your two references.");$("mine").scrollIntoView({block:"start"})}
+});
+fm.querySelector("[data-reset]").addEventListener("click",()=>reset(fm));
+go(1);
+
+/* ---------- start: follow the member session ---------- */
+if(sbc){
+  sbc.auth.onAuthStateChange((ev,sess)=>{
+    const was=session&&session.user.id,now=sess&&sess.user.id;session=sess;
+    if(ev==="INITIAL_SESSION"||was!==now){S=null;A=null;setTimeout(load,0)}
+  });
+}
+render();
+})();
+</script>
+</body>
+</html>
