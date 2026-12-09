@@ -701,7 +701,17 @@ const rpc=(fn,a)=>api("/rpc/"+fn,{method:"POST",body:JSON.stringify(a)});
 
 async function load(){
   try{const [e,r]=await Promise.all([api(`/events?select=id,title,kind,date,time,place,address,notes,host,owner,is_online${session?",link":""},created_at&order=date.asc`),api("/rsvps?select=id,event_id,name,user_id,created_at&order=created_at.asc")]);
-    events=e||[];rsvps=r||[];loaded=true;render();focusShared()}
+    events=e||[];rsvps=r||[];
+    /* PREVIEW ONLY: draft faith events for Mike to pick. Remove before going live. */
+    events=events.concat([
+      {id:"sample-a",kind:"faith",title:"Dads' Coffee and Scripture",date:"2026-12-19",time:"8:00 AM",place:"A local coffee shop (host picks)",address:null,is_online:false,host:"Mike",owner:null,
+       notes:"Grab a coffee, read one short passage, and talk about being a dad. Done by 9 so you're home for Saturday. Bring a Bible or just show up. Every faith and every question welcome."},
+      {id:"sample-b",kind:"faith",title:"Service Saturday at Feeding Tampa Bay",date:"2026-12-19",time:"9:00 AM",place:"Feeding Tampa Bay, Causeway Center",address:null,is_online:false,host:"Mike",owner:null,
+       notes:"Sort food in the warehouse for a couple of hours. Kids 5 and up can come with you. Everyone signs up for the same shift on Feeding Tampa Bay's site first. Every faith or none, all hands welcome."},
+      {id:"sample-c",kind:"faith",title:"Dads' Prayer Breakfast",date:"2026-12-17",time:"6:30 AM",place:"A diner near the Veterans Expressway (host picks)",address:null,is_online:false,host:"Mike",owner:null,
+       notes:"Eggs, coffee and a short prayer before work. Out by 7:30. Pray your way or just listen. All faiths welcome."}
+    ]).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+    loaded=true;render();focusShared()}
   catch(err){if(!loaded)$("list").innerHTML=`<div class="empty"><img src="${U(KINDS.fishing.p,900)}" alt=""><div><h3 class="cond">Can't reach the calendar</h3><p>Check your connection and refresh. If it keeps happening, try again in a few minutes.</p></div></div>`}}
 
 /* ---------- toast ---------- */
@@ -880,6 +890,7 @@ function openEdit(id){const ev=events.find(e=>e.id===id);if(!ev)return;editing=i
 
 document.addEventListener("click",async e=>{
   const t=e.target.closest("[data-share],[data-host],[data-close],[data-in],[data-out],[data-edit],[data-del],[data-kick],[data-f],[data-acct]");if(!t)return;
+  if(/^sample-/.test(t.dataset.share||t.dataset.in||"")){toast("Preview sample. Pick this one and it goes up for real.");return}
   if(t.matches("[data-share]")){share(t.dataset.share);return}
   if(t.matches("[data-acct]")){openAcct(t.id==="acctBtn"?"signin":"join");return}
   if(t.matches("[data-host]")){const k=t.dataset.kind;requireMember(()=>openHost(k),"Membership is free. Join to post a meetup.");return}
