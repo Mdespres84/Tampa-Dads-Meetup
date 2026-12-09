@@ -661,6 +661,9 @@ footer .big span{color:#fff;-webkit-text-stroke:0;text-shadow:6px 6px 0 var(--bl
 .mrow{display:flex;gap:8px;align-items:center;margin-top:auto}
 .mrow .btn{margin-top:0;flex:1}
 .icon.sm{width:44px;height:44px;flex:none}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--ink2);margin:0 0 6px}
+.agree input{width:20px;height:20px;padding:0;margin:1px 0 0;flex:none;accent-color:var(--blaze)}
+.agree a{color:var(--blaze);font-weight:700}
 .amsg{min-height:1.2em;margin:4px 0 10px;color:#b0412e;font-weight:650;font-size:15px}
 .panelx.wide{margin-top:16px}
 .panelx.admin{margin-top:16px;box-shadow:0 0 0 2.5px var(--blaze)}
@@ -777,7 +780,7 @@ footer .big span{color:#fff;-webkit-text-stroke:0;text-shadow:6px 6px 0 var(--bl
 
 <footer><div class="wrap">
   <p class="big cond">Show up<br><span>for each other.</span></p>
-  <div class="row"><span>Built by Tampa dads. Free, forever.</span><a href="../index.html">Meetups</a><a href="/merch/">Merch</a><span data-social hidden></span></div>
+  <div class="row"><span>Built by Tampa dads. Free, forever.</span><a href="../index.html">Meetups</a><a href="/merch/">Merch</a><a href="/legal/#privacy">Privacy</a><a href="/legal/#terms">Terms</a><a href="/legal/#safety">Meetup safety</a><a href="/legal/#guidelines">Guidelines</a><span data-social hidden></span></div>
 </div></footer>
 
 
@@ -1109,6 +1112,7 @@ function renderAuth(){
       ${j?`<label class="f">Your name <small>The name the guys know you by. Matches see first name and last initial.</small><input id="a-name" autocomplete="name" maxlength="40"></label>`:""}
       <label class="f">Email<input id="a-email" type="email" autocomplete="email" inputmode="email"></label>
       <label class="f">Password<input id="a-pass" type="password" autocomplete="${j?"new-password":"current-password"}" minlength="6"></label>
+      ${j?`<label class="agree"><input type="checkbox" id="a-agree"> <span>I'm 18 or older and I agree to the <a href="/legal/" target="_blank" rel="noopener">Terms, Privacy Policy and Meetup Safety notice</a>.</span></label>`:""}
       <p class="amsg" id="a-msg" role="alert"></p>
       ${j?"":`<button class="tl" type="button" data-forgot>Forgot password?</button>`}
       <button type="submit" hidden></button>
@@ -1120,9 +1124,10 @@ async function doAuth(){
   if(j&&!name){msg.textContent="Add the name the guys know you by.";$("a-name").focus();return}
   if(!/^\S+@\S+\.\S+$/.test(email)){msg.textContent="Add a valid email.";$("a-email").focus();return}
   if(pw.length<6){msg.textContent="Password needs 6 or more characters.";$("a-pass").focus();return}
+  if(j&&!$("a-agree").checked){msg.textContent="Tick the box to confirm you're 18+ and agree to the Terms.";$("a-agree").focus();return}
   go.disabled=true;msg.textContent="";
   try{
-    if(j){const {data,error}=await sbc.auth.signUp({email,password:pw,options:{data:{name},emailRedirectTo:location.origin+"/buddies/"}});if(error)throw error;
+    if(j){const {data,error}=await sbc.auth.signUp({email,password:pw,options:{data:{name,terms_version:"2026-12-draft",terms_accepted_at:new Date().toISOString()},emailRedirectTo:location.origin+"/buddies/"}});if(error)throw error;
       if(!data.session){msg.textContent="Almost there. Check your email for a confirmation link, then come back and sign in.";return}}
     else{const {error}=await sbc.auth.signInWithPassword({email,password:pw});if(error)throw error}
     closeSheet();
