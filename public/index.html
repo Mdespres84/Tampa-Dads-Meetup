@@ -929,7 +929,7 @@ $("hostForm").addEventListener("submit",async e=>{
     try{const {data}=await sbc.auth.getSession();session=data.session;await refreshMe()}catch(e){}
   }
   updateAcct();load();
-  if(location.hash==="#join"&&!me&&sbc){history.replaceState(null,"",location.pathname);setTimeout(()=>openAuth("join","Membership is free. Join now and you're set when Workout Buddies opens."),400)}
+  if(location.hash==="#join"&&!me&&sbc){history.replaceState(null,"",location.pathname);setTimeout(()=>openAuth("join","Membership is free. Join now, then set up Workout Buddies next."),400)}
 })();
 setInterval(()=>{if(!document.hidden&&!busy&&!openEl)load()},30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});

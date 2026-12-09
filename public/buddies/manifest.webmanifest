@@ -1,0 +1,15 @@
+{
+  "name": "Tampa Dads Workout Buddies",
+  "short_name": "Buddies",
+  "description": "Find a Tampa dad who trains when you do. Plan it, check in, keep the streak.",
+  "start_url": "/buddies/",
+  "scope": "/buddies/",
+  "display": "standalone",
+  "background_color": "#15191c",
+  "theme_color": "#15191c",
+  "icons": [
+    { "src": "/buddies/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/buddies/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/buddies/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
