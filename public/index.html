@@ -597,7 +597,7 @@ if(fine&&!calm)document.querySelectorAll(".mag").forEach(b=>{
 
 /* ---------- hero A: the reel. Headline line and photo deck move together. ---------- */
 {
-  const R=[["friends too.","other"],["a poker night.","poker"],["a dawn cast.","fishing"],["a paddle out.","kayaking"],["a belay buddy.","climbing"],["a trail ride.","biking"],["a game night.","gaming"],["a cold one.","drinks"],["a campfire.","camping"],["a Bolts game.","sports"],["a car meet.","cars"],["a gym buddy.","workout"],["a cookout.","cookout"],["some fellowship.","faith"]];
+  const R=[["friends too.","other"],["a poker night.","poker"],["a dawn cast.","fishing"],["a paddle out.","kayaking"],["a belay buddy.","climbing"],["a trail ride.","biking"],["a game night.","gaming"],["a cold one.","drinks"],["a campfire.","camping"],["a Bolts game.","sports"],["a car meet.","cars"],["a gym buddy.","workout"],["a cookout.","cookout"]];
   const WIDE=()=>matchMedia("(min-width:761px)").matches;const N=R.length,deck=$("deck"),cur=$("rCur"),nx=$("rNx"),bar=$("dBar"),reel=document.querySelector(".hero .reel"),h1=document.querySelector(".hero h1");
   deck.innerHTML=R.map(([t,k],i)=>`<button class="c3" type="button" data-k="${k}" aria-label="${esc(K(k).n)}: see meetups"><img src="${U(K(k).p,innerWidth>760?1600:900)}" alt=""${i>2?' loading="lazy"':''}><span class="cap"><b>${esc(k==="other"?"Hang out":K(k).n)}</b><span>See meetups</span></span></button>`).join("");
   const cards=[...deck.children];let i=0,timer=0,paused=false,t0=0;
