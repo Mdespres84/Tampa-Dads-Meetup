@@ -28,9 +28,56 @@ const PHOTO = {
 };
 const img = (k) => `https://images.unsplash.com/photo-${Object.hasOwn(PHOTO, k) ? PHOTO[k] : PHOTO.other}?auto=format&fit=crop&w=1200&h=630&q=75`;
 
+
+// Workout Buddies "Add to calendar": builds a calendar invite from the plan
+// details in the link, with two alarms (8 PM ET the night before, 1 hour
+// before). Nothing is stored or looked up; phones open it straight into Calendar.
+const WB_TYPES = ["Lifting","Running","Cycling","HIIT / CrossFit","Climbing","BJJ / martial arts","Swimming","Walking / hiking","Pickleball / tennis","Mobility / yoga"];
+const icsText = (s) => String(s).replace(/[\\,;]/g, (m) => "\\" + m).replace(/\r?\n/g, "\\n");
+const icsTime = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+const fold = (line) => {
+  const enc = new TextEncoder(); const out = []; let cur = "", n = 0;
+  for (const ch of line) { const b = enc.encode(ch).length; if (n + b > 73) { out.push(cur); cur = " "; n = 1; } cur += ch; n += b; }
+  out.push(cur); return out.join("\r\n");
+};
+const etOffsetMin = (d) => {
+  const t = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", timeZoneName: "shortOffset" }).formatToParts(d).find((x) => x.type === "timeZoneName").value;
+  const m = t.match(/GMT([+-]\d+)(?::(\d+))?/); return m ? Number(m[1]) * 60 + Math.sign(Number(m[1])) * Number(m[2] || 0) : -300;
+};
+function calendar(url) {
+  const q = url.searchParams;
+  const clean = (s, n) => String(s || "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, n);
+  const at = new Date(q.get("at") || "");
+  const type = Number(q.get("t"));
+  const place = clean(q.get("p"), 60), note = clean(q.get("n"), 140), who = clean(q.get("w"), 40) || "your buddy";
+  const now = Date.now();
+  if (isNaN(at) || at.getTime() < now - 86400000 || at.getTime() > now + 62 * 86400000 || !Number.isInteger(type) || type < 0 || type >= WB_TYPES.length || !place) {
+    return secure(new Response("That calendar link isn't valid. Open Workout Buddies and tap Add to calendar again.", { status: 400, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } }));
+  }
+  const id = /^[0-9a-f-]{36}$/i.test(q.get("id") || "") ? q.get("id") : crypto.randomUUID();
+  const what = WB_TYPES[type];
+  const end = new Date(at.getTime() + 60 * 60000);
+  // 8 PM Eastern on the evening before
+  const ymd = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(at).split("-").map(Number);
+  const eve0 = Date.UTC(ymd[0], ymd[1] - 1, ymd[2] - 1, 20, 0);
+  const eve = new Date(eve0 - etOffsetMin(new Date(eve0)) * 60000);
+  const alarms = [["-PT60M", `${what} in 1 hour at ${place}`]];
+  const body = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tampa Dads Meetup//Workout Buddies//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VEVENT", `UID:${id}@tampadads`, `DTSTAMP:${icsTime(new Date())}`, `DTSTART:${icsTime(at)}`, `DTEND:${icsTime(end)}`,
+    `SUMMARY:${icsText(`${what} with ${who}`)}`, `LOCATION:${icsText(place)}`,
+    `DESCRIPTION:${icsText((note ? note + "\n" : "") + "Tap I went on Workout Buddies after: " + url.origin + "/buddies/")}`,
+    ...(eve.getTime() > now && eve.getTime() < at.getTime() - 2 * 3600000 ? ["BEGIN:VALARM", `TRIGGER;VALUE=DATE-TIME:${icsTime(eve)}`, "ACTION:DISPLAY", `DESCRIPTION:${icsText(`Tomorrow: ${what} with ${who}`)}`, "END:VALARM"] : []),
+    ...alarms.flatMap(([t, d]) => ["BEGIN:VALARM", `TRIGGER:${t}`, "ACTION:DISPLAY", `DESCRIPTION:${icsText(d)}`, "END:VALARM"]),
+    "END:VEVENT", "END:VCALENDAR",
+  ].map(fold).join("\r\n") + "\r\n";
+  return secure(new Response(body, { headers: { "Content-Type": "text/calendar; charset=utf-8", "Content-Disposition": 'inline; filename="workout.ics"', "Cache-Control": "no-store" } }));
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/buddies/cal") return calendar(url);
     const page = await env.ASSETS.fetch(new Request(new URL("/", url), request));
     const m = url.pathname.match(/^\/e\/([0-9a-f-]{36})\/?$/i);
     if (!m) return secure(page);

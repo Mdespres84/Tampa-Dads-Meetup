@@ -1073,7 +1073,7 @@ function remindersBlock(wide){
     <h3 class="cond">Reminders</h3>
     <p class="hint">How we get you to the next workout.</p>
     ${pushRow}${cats}
-    <label class="toggle"><div><b>Calendar invite <span class="cost">Free</span></b><small>Tap Add to calendar on any plan. It lands on your phone calendar with a 1 hour alarm.</small></div></label>
+    <label class="toggle"><div><b>Calendar invite <span class="cost">Free</span></b><small>Tap Add to calendar on any plan. Your phone calendar alerts you at 8 PM the night before and 1 hour before.</small></div></label>
     <label class="toggle"><div><b>Email <span class="cost pay">Later</span></b><small>Sunday plan for the week. Coming later.</small></div></label>
     <label class="toggle"><div><b>Text message <span class="cost pay">Later</span></b><small>Texts cost money to send, so not yet.</small></div></label>
   </div>`;
@@ -1194,16 +1194,10 @@ function renderSettings(){
   $("sheetFoot").innerHTML=`<button class="btn btn-soft" type="button" data-close>Done</button>`;
 }
 
-/* ---------- calendar invite (works today, $0, no account needed) ---------- */
-function ics(plan,who){
-  const s=new Date(plan.at),e=new Date(s.getTime()+60*60000);
-  const f=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
-  const t=s=>String(s).replace(/[\\,;]/g,m=>"\\"+m).replace(/\n/g,"\\n");
-  const what=TYPES[plan.type]||"Workout";
-  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Tampa Dads Meetup//Workout Buddies//EN","BEGIN:VEVENT",
-    "UID:"+plan.id+"@tampadads","DTSTAMP:"+f(new Date()),"DTSTART:"+f(s),"DTEND:"+f(e),
-    "SUMMARY:"+t(what+" with "+who),"LOCATION:"+t(plan.place),"DESCRIPTION:"+t((plan.note?plan.note+"\n":"")+"Tap I went on Workout Buddies after: https://tampa-dads-meetup.tampadads.workers.dev/buddies/"),
-    "BEGIN:VALARM","TRIGGER:-PT60M","ACTION:DISPLAY","DESCRIPTION:"+t(what+" in 1 hour"),"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+/* ---------- calendar invite: our own server builds it, so phones open it straight into Calendar ---------- */
+function calURL(plan,who){
+  const q=new URLSearchParams({at:new Date(plan.at).toISOString(),t:String(plan.type),p:plan.place||"",n:plan.note||"",w:who||"",id:plan.id});
+  return "/buddies/cal?"+q.toString();
 }
 
 /* ---------- phone notifications: free web push ---------- */
@@ -1289,7 +1283,7 @@ document.addEventListener("click",async e=>{
     toast(n>=g?"Weekly goal hit. Streak safe.":`Checked in. ${n} of ${g} this week.`);return}
   if(t.matches("[data-undo]")){await call("wb_undo_checkin",{},()=>toast("Today's check-in removed."));return}
   if(t.dataset.ics){const c=crew();const p=(c.plans||[]).find(x=>x.id===t.dataset.ics);if(!p)return;const who=c.kind==="pair"?first(others()[0].name):(c.name||"the crew");
-    const blob=new Blob([ics(p,who)],{type:"text/calendar"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="workout-buddies.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Calendar invite downloaded. Open it to add.");return}
+    toast("Opening your calendar. Alerts at 8 PM the night before and 1 hour before.");setTimeout(()=>location.assign(calURL(p,who)),250);return}
   if(t.matches("[data-plan]")){openSheet("plan");return}
   if(t.matches("[data-saveplan]")){const [h,m]=$("p-time").value.split(":").map(Number);const d=parseDay($("p-day").value);d.setHours(h,m,0,0);
     const where=$("p-where").value.trim();if(where.length<2){toast("Add where you're meeting.");$("p-where").focus();return}
