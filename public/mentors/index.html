@@ -303,7 +303,7 @@ footer .row a{color:#fff}
       <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>Had a video chat with our team<small>About 20 minutes</small></div></li>
       <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>Two references who vouched for him<small>At least one outside his family</small></div></li>
       <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>A clear sex offender registry check<small>National public registry</small></div></li>
-      <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>Signed the Mentor Code<small>And finished a 90-day starter period</small></div></li>
+      <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>Signed the Mentor Code<small>And starts with a 90-day starter period at group meetups</small></div></li>
     </ul>
   </div>
 </div></section>
@@ -340,7 +340,7 @@ footer .row a{color:#fff}
         <li><div><b>Be part of the group first</b><span>An active member for 30 days, with at least 2 meetups attended.</span></div></li>
         <li><div><b>Apply</b><span>About 10 minutes. Your experience, a few real-life questions and two references.</span></div></li>
         <li><div><b>Quick video chat</b><span>About 20 minutes with our team. We also check the public sex offender registry.</span></div></li>
-        <li><div><b>Starter period</b><span>Your first 90 days, you mentor at group meetups or alongside an experienced Mentor Dad.</span></div></li>
+        <li><div><b>Starter period</b><span>Your first 90 days, you mentor at group meetups.</span></div></li>
       </ol>
       <a class="btn btn-blaze" href="#apply" data-go="mentor">Apply to mentor</a>
     </div>
@@ -462,8 +462,11 @@ footer .row a{color:#fff}
           <div class="row2">
             <label class="f">Reference 1 name<input type="text" name="r1n" maxlength="80" required></label>
             <label class="f">Phone or email<input type="text" name="r1c" maxlength="120" required></label>
+            <label class="f">How do they know you?<input type="text" name="r1h" maxlength="80" placeholder="Coworker for 5 years" required></label>
+            <span aria-hidden="true"></span>
             <label class="f">Reference 2 name<input type="text" name="r2n" maxlength="80" required></label>
             <label class="f">Phone or email<input type="text" name="r2c" maxlength="120" required></label>
+            <label class="f">How do they know you?<input type="text" name="r2h" maxlength="80" placeholder="Neighbor, coach, pastor" required></label>
           </div>
           <label class="chk"><input type="checkbox" name="refok" required><span>My references know you may contact them.</span></label>
         </fieldset>
@@ -605,6 +608,7 @@ const ERR=[
  [/already matched/i,"You already have a mentor. End that match first if you'd like a new one."],
  [/already pending/i,"Your request is already in. We'll email you when we've found someone."],
  [/slow down/i,"That's a lot at once. Try again tomorrow."],
+ [/request paused/i,"We can't take a new request right now. Our team will be in touch."],
  [/checklist incomplete/i,"Tick every check before approving."],
  [/ask another admin/i,"Someone else on the team has to approve your own application."],
  [/mentor full/i,"That mentor is at his limit."],
@@ -694,7 +698,7 @@ function renderMine(){
     <p class="meta">${m.load} of ${m.max_load} dads · ${m.stage==="starter"?"Starter period runs 90 days from "+day(m.approved_at):"Renew by "+day(m.renew_by)}</p>
     <div class="row"><button class="btn btn-line" type="button" data-twice="md_withdraw">Step down</button></div></div>`)}
   else if(a&&a.status==="review")cards.push(`<div class="mc"><span class="pill o">Application in</span><h3 class="cond">Thanks for applying</h3>
-    <p>Our team will reach out within a week to set up your 20-minute video chat, and we'll call your two references.</p><p class="meta">Sent ${day(a.submitted_at)}</p>
+    <p>Our team will reach out within a week to set up your 20-minute video chat, and we'll reach out to your two references.</p><p class="meta">Sent ${day(a.submitted_at)}</p>
     <div class="row"><button class="btn btn-line" type="button" data-twice="md_withdraw">Withdraw</button></div></div>`);
   else if(a&&a.status==="declined")cards.push(`<div class="mc"><h3 class="cond">About your application</h3><p>Thanks for offering to help. We can't approve it right now. You can still come to meetups, and you can apply again 90 days after ${day(a.decided_at)}.</p></div>`);
   if(S.request)cards.push(`<div class="mc"><span class="pill o">Request in</span><h3 class="cond">Finding your mentor</h3>
@@ -764,7 +768,7 @@ function renderToday(){
   add(A.requests.length,`dad${A.requests.length>1?"s":""} waiting for a mentor${oldReq?`, ${oldReq} for a week or more (send the still-looking email)`:""}.`,"reqs");
   const nud=A.matches.filter(nudgeDay);add(nud.length,`check-in${nud.length>1?"s":""} not answered a week after the due date: ${nud.map(m=>esc(first(m.mentee))).join(", ")}. Send the nudge.`,"reqs");
   const pm=A.mentors.filter(m=>m.stage==="paused"&&mineOf(m).length).length;add(pm,`paused mentor${pm>1?"s still have":" still has"} active matches. Decide whether to end them.`,"mentors");
-  const over=A.mentors.filter(m=>m.stage!=="paused"&&m.renew_by&&m.renew_by<today);add(over.length,`renewal${over.length>1?"s":""} overdue. Pause until he renews.`,"mentors");
+  const over=A.mentors.filter(m=>m.stage!=="paused"&&m.renew_by&&m.renew_by<today);add(over.length,`renewal${over.length>1?"s":""} overdue. The site pauses him overnight. Send the renewal email, then press Renewed once he renews.`,"mentors");
   const pro=A.mentors.filter(m=>m.can_promote);add(pro.length,`starter${pro.length>1?"s":""} past 90 days with no concerns. You can end the starter period.`,"mentors");
   el.innerHTML=`<div class="today"><h3 class="cond">Today</h3><ul>${items.length?items.join(""):`<li class="ok"><b>✓</b><span>Nothing needs you right now.</span></li>`}</ul>
     <p class="meta" style="margin:10px 0 0;color:var(--mute);font-size:14.5px">Weekly routine and every step are in the <button class="tl" type="button" data-goat="pb">Playbook</button>. Write decisions in the Mentor Dads log.</p></div>`;
@@ -799,8 +803,10 @@ function renderAdmin(){
       <p class="meta">${mail(r.email)}${r.email?" · ":""}${esc(tp.join(", "))} · ${esc(ZONES[r.zone]||"")} · ${esc(MEET[r.meet]||"")} · ${day(r.created_at)}${since(r.created_at)>=7?` · <span class="warn">waiting ${since(r.created_at)} days</span>`:""}</p>
       ${r.note?`<p>${esc(r.note)}</p>`:""}
       <p class="qhead" style="margin-top:12px">Suggested mentors</p>
-      ${r.suggest.length?r.suggest.map(s=>{const st=s.stage==="starter",bad=st&&r.meet!=="group";return `<div class="row" style="align-items:center;margin-top:8px"><span style="flex:1"><b>${esc(s.name)}</b> <span class="meta">${st?"Starter · ":""}${s.load}/${s.max_load} · ${esc(ZONES[s.zone]||"")}${s.score>=10?" · topic match":""}</span>${s.overdue?`<br><span class="warn" style="font-size:14px">Renewal overdue. Renew or pause him before matching.</span>`:""}${bad?`<br><span class="warn" style="font-size:14px">Starter: group meetups only. Pick a full mentor for this.</span>`:""}</span><button class="btn ${bad?"btn-line":"btn-ink"}" type="button" data-match="${esc(r.id)}" data-mentor="${esc(s.user_id)}">Match</button></div>`}).join(""):`<p class="empty">No mentor has room right now.</p>`}
+      ${r.suggest.length?r.suggest.map(s=>{const st=s.stage==="starter",bad=st&&r.meet!=="group";return `<div class="row" style="align-items:center;margin-top:8px"><span style="flex:1"><b>${esc(s.name)}</b> <span class="meta">${st?"Starter · ":""}${s.load}/${s.max_load} · ${esc(ZONES[s.zone]||"")}${s.score>=10?" · topic match":""}</span>${s.overdue?`<br><span class="warn" style="font-size:14px">Renewal overdue. He'll be paused overnight unless you press Renewed.</span>`:""}${bad?`<br><span class="warn" style="font-size:14px">Starter: group meetups only. Pick a full mentor for this.</span>`:""}</span><button class="btn ${bad?"btn-line":"btn-ink"}" type="button" data-match="${esc(r.id)}" data-mentor="${esc(s.user_id)}">Match</button></div>`}).join(""):`<p class="empty">No mentor has room right now.</p>`}
       <p class="hint">Make sure you know him from meetups, or have a 5-minute call, before his first match.</p>
+      ${+r.open_reports?`<p class="hint warn">There's an open report about ${esc(first(r.name))}. Decide it in the Reports tab before you match him.</p>`:""}
+      <div class="row">${ask("Close request","md_admin_close_request",{p_request:r.id},{warn:`His request comes off the list and he can ask again after a day. Email ${first(r.name)} to let him know.`})}</div>
       ${cp([["still_looking","Still-looking email",{"[first name]":first(r.name),"[topic]":(tp[0]||"").toLowerCase()}]])}
       <p class="meta" style="margin-top:12px">Matching shows each of them the other's name and email.</p></div>`}).join("")}</div>`:`<p class="empty">No open requests.</p>`;
     if(A.matches.length)h+=`<p class="qhead" style="margin:28px 0 8px">Active matches</p><div class="grid">${A.matches.map(m=>{const nd=nudgeDay(m),mt=findMentor(m),d=since(m.started_at);
@@ -824,6 +830,7 @@ function renderAdmin(){
       ${m.stage!=="paused"&&nm?`<p class="hint">Pause stops new matches and keeps his ${ms}. Pause and end matches also ends them. Email each mentee before you do.</p>`:""}
       ${m.stage==="paused"&&nm?`<p class="hint">He's paused but still has ${ms}. End them if the concern is serious, and email each mentee.</p>`:""}
       ${m.stage==="paused"&&rep?`<p class="hint">Decide the open report in the Reports tab before you resume him.</p>`:""}
+      ${m.stage==="paused"&&/^Renewal due/.test(m.pause_note||"")&&!rep?`<p class="hint">Paused for renewal. Renewed for a year lifts the pause.</p>`:""}
       <div class="row">${m.can_promote?ask("End starter period",MA,P("promote"),{strong:true}):""}
       ${m.stage==="starter"&&!m.can_promote&&since(m.approved_at)>=90?ask("End starter period anyway",MA,P("promote_anyway"),{need:true,warn:"Write why you're comfortable ending his starter period despite the earlier concern."}):""}
       ${m.stage==="paused"?(rep?"":ask("Resume",MA,P("resume"),{warn:"He'll be able to get new matches again."}))+(nm?ask(`End his ${ms}`,MA,P("end_all"),{warn:`This ends his ${ms}. Email each mentee to let them know.`}):"")
@@ -840,7 +847,7 @@ function renderAdmin(){
       ${r.about_is_mentor&&+r.about_active?`<p class="hint">The report ended that one match. He still has ${r.about_active} other active match${r.about_active>1?"es":""}.</p>`:""}
       ${r.about_paused_by_hand?`<p class="hint">You also paused him by hand${r.about_pause_note?` (${esc(r.about_pause_note)})`:""}. Dismiss or Resume him keeps that pause. Lift it in the Mentors tab.</p>`:""}
       <p class="hint">Danger now: 911. A child may be hurt: Florida Abuse Hotline, 1-800-962-2873. Your note goes in his decision log.</p>
-      <div class="row">${ask("Dismiss","md_admin_resolve",{p_report:+r.id,p_action:"dismiss"},{warn:"The report is closed with no action."})}${r.about_is_mentor?ask("Resume him","md_admin_resolve",{p_report:+r.id,p_action:"resume"},{warn:r.about_paused_by_hand?"The report is closed. His hand pause stays.":"The report is closed and he can get new matches again."})+ask("Remove him","md_admin_resolve",{p_report:+r.id,p_action:"remove"},{strong:true,warn:"He's removed as a Mentor Dad and all his matches end. Email each mentee to let them know."})+(+r.about_active?ask("End his other matches","md_admin_mentor",{p_user:r.about_id,p_action:"end_all"},{warn:"The report stays open. His other matches end now."}):""):""}</div>
+      <div class="row">${ask("Dismiss","md_admin_resolve",{p_report:+r.id,p_action:"dismiss"},{warn:"The report is closed with no action."})}${r.about_is_mentor?ask("Resume him","md_admin_resolve",{p_report:+r.id,p_action:"resume"},{warn:r.about_paused_by_hand?"The report is closed. His hand pause stays.":"The report is closed and he can get new matches again."})+ask("Remove him","md_admin_resolve",{p_report:+r.id,p_action:"remove"},{strong:true,warn:"He's removed as a Mentor Dad and all his matches end. Email each mentee to let them know."})+(+r.about_active?ask("End his other matches","md_admin_mentor",{p_user:r.about_id,p_action:"end_all"},{warn:"The report stays open. His other matches end now."}):""):ask("Stop his requests","md_admin_resolve",{p_report:+r.id,p_action:"remove"},{strong:true,warn:"The report is closed, his match ends and he can't ask for a mentor again. Email his mentor to let him know."})}</div>
       ${cp([r.about_is_mentor?["ack_report","Acknowledgement",{"[first name]":first(r.reporter),"[Mentor first name]":first(r.about)}]:["ack_mentor_report","Acknowledgement",{"[first name]":first(r.reporter),"[mentee first name]":first(r.about)}]])}</div>`).join("")}</div>`:`<p class="empty">No reports waiting.</p>`)
      +(A.flags.length?`<p class="qhead" style="margin:28px 0 8px">Check-ins to read</p><div class="grid">${A.flags.map(f=>`<div class="mc">${f.uneasy?`<span class="pill w">Uncomfortable</span>`:""}<h3 class="cond">${esc(f.mentee)} on ${esc(f.mentor)}</h3>
       <p class="meta">${esc(f.day)}-day check-in · helping: ${["not really","some","yes"][f.helping]||"?"}${f.mentee_email?` · ${mail(f.mentee_email)}`:""}</p>${f.note?`<p>${esc(f.note)}</p>`:""}
@@ -862,7 +869,7 @@ function appCard(a){
       ${q("Roads he's walked",topics(a.roads).join(", "))}${q("A hard stretch",ans.story)}${q("Why mentor",ans.why)}${q("What a mentor would have done for him",ans.wish)}
       ${q("Family better off without him",ans.s1)}${q("Borrow $300",ans.s2)}${q("Get back at his ex",ans.s3)}${q("Watch his kids",ans.s4)}
       ${q("Time",HOURS[a.hours]||a.hours)}${q("Dads at once",a.max_load)}
-      ${q("References",(a.refs||[]).map(r=>`${r.name}: ${r.contact}`).join("\n"))}
+      ${q("References",(a.refs||[]).map(r=>`${r.name}${r.how?` (${r.how})`:""}: ${r.contact}`).join("\n"))}
     </dl></details>
     <ul class="cl">${CHECKS.map(([k,t,hint])=>{const c=a.checklist&&a.checklist[k];return `<li><label class="chk" style="margin:0"><input type="checkbox" data-ck2="${k}" ${c?"checked":""}><span><b>${esc(t)}</b><br><small>${c?`${esc(c.by)}, ${day(c.on)}`:esc(hint)}</small></span></label></li>`}).join("")}</ul>
     <label class="f">Team note<small>Private. Only admins see it.</small><textarea data-note maxlength="1000" style="min-height:70px">${esc(a.admin_note||"")}</textarea></label>
@@ -985,11 +992,11 @@ fm.addEventListener("submit",async e=>{e.preventDefault();
   if(!LIVE){finish(fm);return}
   if(!session){pending=fm;openAuth("join");return}
   const fd=new FormData(fm),p={};
-  ["phone","zone","tenure","meetups","kids","years","story","why","wish","s1","s2","s3","s4","hours","load","r1n","r1c","r2n","r2c","disclose"].forEach(k=>p[k]=fd.get(k));
+  ["phone","zone","tenure","meetups","kids","years","story","why","wish","s1","s2","s3","s4","hours","load","r1n","r1c","r1h","r2n","r2c","r2h","disclose"].forEach(k=>p[k]=fd.get(k));
   p.roads=fd.getAll("roads").map(Number);
   Object.assign(p,{refok:!!fd.get("refok"),commit:!!fd.get("commit"),registry:!!fd.get("registry"),code:!!fd.get("mcode"),remove:!!fd.get("remove")});
   const r=await call("md_apply",{p});
-  if(r){finish(fm,"Application sent","Thanks. Our team will reach out within a week to set up your 20-minute video chat, and we'll call your two references.");$("mine").scrollIntoView({block:"start"})}
+  if(r){finish(fm,"Application sent","Thanks. Our team will reach out within a week to set up your 20-minute video chat, and we'll reach out to your two references.");$("mine").scrollIntoView({block:"start"})}
 });
 fm.querySelector("[data-reset]").addEventListener("click",()=>reset(fm));
 go(1);
