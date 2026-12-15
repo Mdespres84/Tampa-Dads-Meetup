@@ -205,6 +205,18 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
 .cp{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .cp button{border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:650}
 .cp button::before{content:"Copy ";color:var(--mute);font-weight:500}
+.actbox{background:var(--white);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:12px}
+.actbox .f{margin:0 0 10px}
+.actbox textarea{min-height:64px}
+.actbox p{margin:0 0 8px;font-size:15px}
+.mc a.em{word-break:break-all}
+.cki{list-style:none;margin:8px 0 0;padding:0;font-size:15px}
+.cki li{margin:2px 0}
+.logd{margin-top:12px}
+.logd summary{cursor:pointer;font-weight:650;font-size:15px}
+.logd ul{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px}
+.logd li{padding:6px 0;border-top:1px solid var(--line)}
+.logd li small{display:block;color:var(--mute)}
 .pb details{background:var(--white);border:1.5px solid var(--line);border-radius:20px;padding:4px 18px;margin:0 0 10px}
 .pb details[open]{padding-bottom:16px}
 .pb summary{padding:12px 0;font-size:18px;font-weight:750;list-style-position:outside}
@@ -598,6 +610,8 @@ const ERR=[
  [/mentor full/i,"That mentor is at his limit."],
  [/not available/i,"That mentor isn't available right now."],
  [/admins only/i,"Only site admins can do that."],
+ [/note needed/i,"Add a short note first. It goes in his decision log."],
+ [/report open/i,"There's an open report about him. Decide it in the Reports tab first."],
  [/not found/i,"That's changed since you loaded the page. Refreshing."],
 ];
 const errText=m=>{for(const [r,t] of ERR)if(r.test(m))return t;return "Couldn't do that right now. Try again in a minute."};
@@ -710,8 +724,32 @@ async function loadPB(){
   const r=await sbc.rpc("md_admin_playbook");
   if(!r.error&&r.data){PB=r.data;renderAdmin()}
 }
-const nudgeDay=m=>{const d=since(m.started_at);return d>=37&&d<44?30:d>=97&&d<104?90:0};
-const findMentor=n=>(A.mentors||[]).find(x=>x.name===n);
+/* a check-in is overdue once it has gone 7 days past its due date unanswered: that's when the nudge goes out */
+const overdueCk=m=>(m.checkins||[]).filter(c=>!c.answered_at&&since(c.due_at)>=7);
+const nudgeDay=m=>{const o=overdueCk(m);return o.length?+o[0].day:0};
+const findMentor=m=>(A.mentors||[]).find(x=>m.mentor_id?x.user_id===m.mentor_id:x.name===m.mentor);
+const mineOf=mt=>A.matches.filter(x=>x.mentor_id?x.mentor_id===mt.user_id:x.mentor===mt.name);
+const mail=e=>e?`<a class="em" href="mailto:${esc(e)}">${esc(e)}</a>`:"";
+function ckLine(m){
+  const c=m.checkins||[];if(!c.length)return "";
+  return `<ul class="cki">${c.map(k=>{const late=since(k.due_at);
+    return `<li>${esc(k.day)}-day check-in: ${k.answered_at?`answered ${day(k.answered_at)}`:late>=7?`<span class="warn">not answered, due ${day(k.due_at)}. Send the nudge.</span>`:late>=0?`waiting since ${day(k.due_at)}`:`due ${day(k.due_at)}`}</li>`}).join("")}</ul>`;
+}
+const LOGK={pause:"Paused",resume:"Resumed",remove:"Removed",promote:"Starter period ended",renew:"Renewed",end_match:"Match ended",report:"Report decided"};
+function logList(m){
+  const n=m.notes||[];if(!n.length)return "";
+  return `<details class="logd"><summary>Decision log (${n.length})</summary><ul>${n.map(x=>`<li><b>${esc(LOGK[x.kind]||x.kind)}</b>${x.body?`: ${esc(x.body)}`:""}<small>${day(x.at)} · ${esc(x.by)}</small></li>`).join("")}</ul></details>`;
+}
+/* decisions open a note box first; the note goes in his decision log */
+const ACTS=[];
+function ask(label,fn,args,o){o=o||{};ACTS.push({label,fn,args,...o});return `<button class="btn ${o.strong?"btn-ink":"btn-line"}" type="button" data-ask="${ACTS.length-1}">${esc(o.btn||label)}</button>`}
+function openAsk(btn){
+  const a=ACTS[+btn.dataset.ask];if(!a)return;const card=btn.closest(".mc");
+  let box=card.querySelector(".actbox");if(!box){box=document.createElement("div");box.className="actbox";btn.closest(".row").after(box)}
+  box.innerHTML=`${a.warn?`<p>${esc(a.warn)}</p>`:""}<label class="f">Note for his decision log<small>${a.need?"Required.":"Optional."} Only admins see it.</small><textarea maxlength="300">${esc(a.prefill||"")}</textarea></label>
+    <div class="row"><button class="btn ${a.strong?"btn-ink":"btn-blaze"}" type="button" data-doask="${btn.dataset.ask}">${esc(a.label)}</button><button class="btn btn-line" type="button" data-noask>Cancel</button></div>`;
+  box.querySelector("textarea").focus();
+}
 function renderToday(){
   const el=$("admToday");if(!el)return;
   const today=new Date().toISOString().slice(0,10);
@@ -724,7 +762,8 @@ function renderToday(){
   const newApps=A.applications.length-oldApps;add(newApps,`new application${newApps>1?"s":""}. Text the references and send the video chat invite.`,"apps");
   const oldReq=A.requests.filter(r=>since(r.created_at)>=7).length;
   add(A.requests.length,`dad${A.requests.length>1?"s":""} waiting for a mentor${oldReq?`, ${oldReq} for a week or more (send the still-looking email)`:""}.`,"reqs");
-  const nud=A.matches.filter(nudgeDay);add(nud.length,`check-in nudge${nud.length>1?"s":""} due: ${nud.map(m=>esc(first(m.mentee))).join(", ")}.`,"reqs");
+  const nud=A.matches.filter(nudgeDay);add(nud.length,`check-in${nud.length>1?"s":""} not answered a week after the due date: ${nud.map(m=>esc(first(m.mentee))).join(", ")}. Send the nudge.`,"reqs");
+  const pm=A.mentors.filter(m=>m.stage==="paused"&&mineOf(m).length).length;add(pm,`paused mentor${pm>1?"s still have":" still has"} active matches. Decide whether to end them.`,"mentors");
   const over=A.mentors.filter(m=>m.stage!=="paused"&&m.renew_by&&m.renew_by<today);add(over.length,`renewal${over.length>1?"s":""} overdue. Pause until he renews.`,"mentors");
   const pro=A.mentors.filter(m=>m.can_promote);add(pro.length,`starter${pro.length>1?"s":""} past 90 days with no concerns. You can end the starter period.`,"mentors");
   el.innerHTML=`<div class="today"><h3 class="cond">Today</h3><ul>${items.length?items.join(""):`<li class="ok"><b>✓</b><span>Nothing needs you right now.</span></li>`}</ul>
@@ -746,7 +785,7 @@ function renderAdmin(){
   if(!LIVE||!A){box.hidden=true;return}
   box.hidden=false;
   if(!PB&&!pbTried)loadPB();
-  FILLS.length=0;
+  FILLS.length=0;ACTS.length=0;
   document.querySelectorAll("#admTabs [data-at]").forEach(b=>{const n={apps:A.applications.length,reqs:A.requests.length,mentors:A.mentors.length,flags:A.reports.length+A.flags.length,pb:0}[b.dataset.at];
     b.textContent=`${{apps:"Applications",reqs:"Requests",mentors:"Mentors",flags:"Reports",pb:"Playbook"}[b.dataset.at]}${n?` (${n})`:""}`;b.setAttribute("aria-selected",b.dataset.at===admTab)});
   renderToday();
@@ -757,40 +796,54 @@ function renderAdmin(){
     h=A.applications.length?`<div class="grid">${A.applications.map(appCard).join("")}</div>`:`<p class="empty">No applications waiting.</p>`;
   }else if(admTab==="reqs"){
     h=A.requests.length?`<div class="grid">${A.requests.map(r=>{const tp=topics(r.topics);return `<div class="mc"><h3 class="cond">${esc(r.name)}</h3>
-      <p class="meta">${esc(tp.join(", "))} · ${esc(ZONES[r.zone]||"")} · ${esc(MEET[r.meet]||"")} · ${day(r.created_at)}${since(r.created_at)>=7?` · <span class="warn">waiting ${since(r.created_at)} days</span>`:""}</p>
+      <p class="meta">${mail(r.email)}${r.email?" · ":""}${esc(tp.join(", "))} · ${esc(ZONES[r.zone]||"")} · ${esc(MEET[r.meet]||"")} · ${day(r.created_at)}${since(r.created_at)>=7?` · <span class="warn">waiting ${since(r.created_at)} days</span>`:""}</p>
       ${r.note?`<p>${esc(r.note)}</p>`:""}
       <p class="qhead" style="margin-top:12px">Suggested mentors</p>
-      ${r.suggest.length?r.suggest.map(s=>{const st=s.stage==="starter",bad=st&&r.meet!=="group";return `<div class="row" style="align-items:center;margin-top:8px"><span style="flex:1"><b>${esc(s.name)}</b> <span class="meta">${st?"Starter · ":""}${s.load}/${s.max_load} · ${esc(ZONES[s.zone]||"")}${s.score>=10?" · topic match":""}</span>${bad?`<br><span class="warn" style="font-size:14px">Starter: group meetups only. Pick a full mentor for this.</span>`:""}</span><button class="btn ${bad?"btn-line":"btn-ink"}" type="button" data-match="${esc(r.id)}" data-mentor="${esc(s.user_id)}">Match</button></div>`}).join(""):`<p class="empty">No mentor has room right now.</p>`}
+      ${r.suggest.length?r.suggest.map(s=>{const st=s.stage==="starter",bad=st&&r.meet!=="group";return `<div class="row" style="align-items:center;margin-top:8px"><span style="flex:1"><b>${esc(s.name)}</b> <span class="meta">${st?"Starter · ":""}${s.load}/${s.max_load} · ${esc(ZONES[s.zone]||"")}${s.score>=10?" · topic match":""}</span>${s.overdue?`<br><span class="warn" style="font-size:14px">Renewal overdue. Renew or pause him before matching.</span>`:""}${bad?`<br><span class="warn" style="font-size:14px">Starter: group meetups only. Pick a full mentor for this.</span>`:""}</span><button class="btn ${bad?"btn-line":"btn-ink"}" type="button" data-match="${esc(r.id)}" data-mentor="${esc(s.user_id)}">Match</button></div>`}).join(""):`<p class="empty">No mentor has room right now.</p>`}
       <p class="hint">Make sure you know him from meetups, or have a 5-minute call, before his first match.</p>
       ${cp([["still_looking","Still-looking email",{"[first name]":first(r.name),"[topic]":(tp[0]||"").toLowerCase()}]])}
       <p class="meta" style="margin-top:12px">Matching shows each of them the other's name and email.</p></div>`}).join("")}</div>`:`<p class="empty">No open requests.</p>`;
-    if(A.matches.length)h+=`<p class="qhead" style="margin:28px 0 8px">Active matches</p><div class="grid">${A.matches.map(m=>{const nd=nudgeDay(m),mt=findMentor(m.mentor),d=since(m.started_at);
+    if(A.matches.length)h+=`<p class="qhead" style="margin:28px 0 8px">Active matches</p><div class="grid">${A.matches.map(m=>{const nd=nudgeDay(m),mt=findMentor(m),d=since(m.started_at);
       const starterLine="[Starter mentor only: for now, meet at a group meetup.]";
-      return `<div class="mc"><h3 class="cond" style="font-size:26px">${esc(m.mentor)} with ${esc(m.mentee)}</h3>
-      <p class="meta">Since ${day(m.started_at)} · day ${d}${nd?` · <span class="warn">${nd}-day check-in nudge due</span>`:d<37?` · nudge on day 37`:d<97?` · next nudge on day 97`:""}</p>
+      return `<div class="mc">${mt&&mt.stage==="paused"?`<span class="pill w">Mentor paused</span>`:""}<h3 class="cond" style="font-size:26px">${esc(m.mentor)} with ${esc(m.mentee)}</h3>
+      <p class="meta">Since ${day(m.started_at)} · day ${d}</p>
+      ${m.mentor_email||m.mentee_email?`<p class="meta">Mentor: ${mail(m.mentor_email)}<br>Mentee: ${mail(m.mentee_email)}</p>`:""}
+      ${m.checkins?ckLine(m):`<p class="meta">${d<37?"Nudge on day 37":d<97?"Next nudge on day 97":""}</p>`}
+      <div class="row">${ask("End match","md_admin_end_match",{p_match:m.id},{warn:`This ends the match for both dads. Email ${first(m.mentee)} and ${first(m.mentor)} to let them know.`})}</div>
       ${cp([["intro","Intro email",{"[Mentee first name]":first(m.mentee),"[mentee first name]":first(m.mentee),"[Mentor first name]":first(m.mentor),"[mentor first name]":first(m.mentor),[starterLine]:mt?(mt.stage==="starter"?"For now, meet at a group meetup.":""):null}],
             ["checkin_nudge","Check-in nudge",{"[first name]":first(m.mentee),"[mentor first name]":first(m.mentor),"[30/90]":nd?String(nd):(d>=97?"90":"30")}]])}</div>`}).join("")}</div>`;
   }else if(admTab==="mentors"){
     const today=new Date().toISOString().slice(0,10);
-    h=A.mentors.length?`<div class="grid">${A.mentors.map(m=>{const over=m.renew_by&&m.renew_by<today,mine=A.matches.filter(x=>x.mentor===m.name);return `<div class="mc"><span class="pill ${m.stage==="paused"?"w":m.stage==="starter"?"l":"o"}">${esc(m.stage)}</span>${over?`<span class="pill w">Renewal overdue</span>`:""}<h3 class="cond">${esc(m.name)}</h3>
+    h=A.mentors.length?`<div class="grid">${A.mentors.map(m=>{const over=m.renew_by&&m.renew_by<today,mine=mineOf(m),u=m.user_id,nm=mine.length,ms=`${nm} match${nm>1?"es":""}`,MA="md_admin_mentor",P=(a)=>({p_user:u,p_action:a});
+      const hand=m.paused_by_hand,rep=+m.open_reports||0;
+      return `<div class="mc"><span class="pill ${m.stage==="paused"?"w":m.stage==="starter"?"l":"o"}">${esc(m.stage)}</span>${m.stage==="paused"?`<span class="pill w">${hand?"Paused by hand":"Paused by a report"}</span>`:""}${rep?`<span class="pill w">${rep} open report${rep>1?"s":""}</span>`:""}${over?`<span class="pill w">Renewal overdue</span>`:""}<h3 class="cond">${esc(m.name)}</h3>
+      ${m.email?`<p class="meta">${mail(m.email)}</p>`:""}
       <p class="meta">${m.load}/${m.max_load} dads · ${esc(ZONES[m.zone]||"")} · approved ${day(m.approved_at)} · renew by ${day(m.renew_by)}</p>
-      <p class="meta">${esc(topics(m.roads).join(", "))}</p>${m.pause_note?`<p><b>Note:</b> ${esc(m.pause_note)}</p>`:""}
-      ${m.stage==="starter"&&!m.can_promote&&since(m.approved_at)>=90?`<p class="hint">Past 90 days, but End starter period is hidden because a check-in said uncomfortable or a report wasn't dismissed. Keep him a starter and note it in the log.</p>`:""}
-      ${m.stage!=="paused"&&mine.length?`<p class="hint">Pause doesn't end his ${mine.length} current match${mine.length>1?"es":""}. For a serious concern, email each mentee, or use Remove.</p>`:""}
-      <div class="row">${m.can_promote?`<button class="btn btn-ink" type="button" data-mact="promote" data-u="${esc(m.user_id)}">End starter period</button>`:""}
-      ${m.stage==="paused"?`<button class="btn btn-line" type="button" data-mact="resume" data-u="${esc(m.user_id)}">Resume</button>`:`<button class="btn btn-line" type="button" data-mact="pause" data-u="${esc(m.user_id)}">Pause</button>`}
-      <button class="btn btn-line" type="button" data-mact="renew" data-u="${esc(m.user_id)}">Renewed for a year</button>
-      <button class="btn btn-line" type="button" data-mact="remove" data-u="${esc(m.user_id)}">Remove</button></div>
+      <p class="meta">${esc(topics(m.roads).join(", "))}</p>${m.pause_note?`<p><b>Why:</b> ${esc(m.pause_note)}</p>`:""}
+      ${m.stage==="starter"&&!m.can_promote&&since(m.approved_at)>=90?`<p class="hint">Past 90 days, but a check-in said uncomfortable or a report wasn't dismissed. Keep him a starter, or end the starter period anyway with a note on why.</p>`:""}
+      ${m.stage!=="paused"&&nm?`<p class="hint">Pause stops new matches and keeps his ${ms}. Pause and end matches also ends them. Email each mentee before you do.</p>`:""}
+      ${m.stage==="paused"&&nm?`<p class="hint">He's paused but still has ${ms}. End them if the concern is serious, and email each mentee.</p>`:""}
+      ${m.stage==="paused"&&rep?`<p class="hint">Decide the open report in the Reports tab before you resume him.</p>`:""}
+      <div class="row">${m.can_promote?ask("End starter period",MA,P("promote"),{strong:true}):""}
+      ${m.stage==="starter"&&!m.can_promote&&since(m.approved_at)>=90?ask("End starter period anyway",MA,P("promote_anyway"),{need:true,warn:"Write why you're comfortable ending his starter period despite the earlier concern."}):""}
+      ${m.stage==="paused"?(rep?"":ask("Resume",MA,P("resume"),{warn:"He'll be able to get new matches again."}))+(nm?ask(`End his ${ms}`,MA,P("end_all"),{warn:`This ends his ${ms}. Email each mentee to let them know.`}):"")
+        :ask("Pause",MA,P("pause"),{prefill:over?"Renewal due":"",warn:"He stops getting new matches. Current matches carry on."})+(nm?ask("Pause and end matches",MA,P("pause_end"),{prefill:over?"Renewal due":"",warn:`He stops getting new matches and his ${ms} end. Email each mentee to let them know.`}):"")}
+      <button class="btn btn-line" type="button" data-mact="renew" data-u="${esc(u)}">Renewed for a year</button>
+      ${ask("Remove",MA,P("remove"),{warn:`He's removed as a Mentor Dad${nm?` and his ${ms} end`:""}. This can't be undone from here.`})}</div>
+      ${logList(m)}
       ${cp([["renewal","Renewal email",{"[first name]":first(m.name),"[date]":day(m.renew_by)}],["pause","Pause email",{"[first name]":first(m.name)}],["removal","Removal email",{"[first name]":first(m.name)}],
             ...mine.map(x=>["other_mentees",`Email to ${first(x.mentee)}`,{"[first name]":first(x.mentee),"[mentor first name]":first(m.name)}])])}</div>`}).join("")}</div>`:`<p class="empty">No Mentor Dads yet.</p>`;
   }else{
     h=(A.reports.length?`<div class="grid">${A.reports.map(r=>`<div class="mc"><span class="pill w">Report</span><h3 class="cond">About ${esc(r.about)}</h3>
       <p>${esc(r.reason)}</p><p class="meta">From ${esc(r.reporter)} · ${day(r.created_at)}${r.about_is_mentor?" · He's paused until you decide":""}</p>
-      <p class="hint">Danger now: 911. A child may be hurt: Florida Abuse Hotline, 1-800-962-2873. Log your decision, and before Dismiss or Resume, check whether you also paused him by hand.</p>
-      <div class="row"><button class="btn btn-line" type="button" data-res="dismiss" data-r="${esc(r.id)}">Dismiss</button>${r.about_is_mentor?`<button class="btn btn-line" type="button" data-res="resume" data-r="${esc(r.id)}">Resume him</button><button class="btn btn-ink" type="button" data-res="remove" data-r="${esc(r.id)}">Remove him</button>`:""}</div>
+      ${r.reporter_email||r.about_email?`<p class="meta">Reporter: ${mail(r.reporter_email)}<br>About: ${mail(r.about_email)}</p>`:""}
+      ${r.about_is_mentor&&+r.about_active?`<p class="hint">The report ended that one match. He still has ${r.about_active} other active match${r.about_active>1?"es":""}.</p>`:""}
+      ${r.about_paused_by_hand?`<p class="hint">You also paused him by hand${r.about_pause_note?` (${esc(r.about_pause_note)})`:""}. Dismiss or Resume him keeps that pause. Lift it in the Mentors tab.</p>`:""}
+      <p class="hint">Danger now: 911. A child may be hurt: Florida Abuse Hotline, 1-800-962-2873. Your note goes in his decision log.</p>
+      <div class="row">${ask("Dismiss","md_admin_resolve",{p_report:+r.id,p_action:"dismiss"},{warn:"The report is closed with no action."})}${r.about_is_mentor?ask("Resume him","md_admin_resolve",{p_report:+r.id,p_action:"resume"},{warn:r.about_paused_by_hand?"The report is closed. His hand pause stays.":"The report is closed and he can get new matches again."})+ask("Remove him","md_admin_resolve",{p_report:+r.id,p_action:"remove"},{strong:true,warn:"He's removed as a Mentor Dad and all his matches end. Email each mentee to let them know."})+(+r.about_active?ask("End his other matches","md_admin_mentor",{p_user:r.about_id,p_action:"end_all"},{warn:"The report stays open. His other matches end now."}):""):""}</div>
       ${cp([r.about_is_mentor?["ack_report","Acknowledgement",{"[first name]":first(r.reporter),"[Mentor first name]":first(r.about)}]:["ack_mentor_report","Acknowledgement",{"[first name]":first(r.reporter),"[mentee first name]":first(r.about)}]])}</div>`).join("")}</div>`:`<p class="empty">No reports waiting.</p>`)
      +(A.flags.length?`<p class="qhead" style="margin:28px 0 8px">Check-ins to read</p><div class="grid">${A.flags.map(f=>`<div class="mc">${f.uneasy?`<span class="pill w">Uncomfortable</span>`:""}<h3 class="cond">${esc(f.mentee)} on ${esc(f.mentor)}</h3>
-      <p class="meta">${esc(f.day)}-day check-in · helping: ${["not really","some","yes"][f.helping]||"?"}</p>${f.note?`<p>${esc(f.note)}</p>`:""}
+      <p class="meta">${esc(f.day)}-day check-in · helping: ${["not really","some","yes"][f.helping]||"?"}${f.mentee_email?` · ${mail(f.mentee_email)}`:""}</p>${f.note?`<p>${esc(f.note)}</p>`:""}
       ${f.uneasy?`<p class="hint">Write this in the Mentor Dads log before Mark read. It disappears if either dad deletes his data.</p>`:""}
       <div class="row"><button class="btn btn-line" type="button" data-seen="${esc(f.id)}">Mark read</button></div></div>`).join("")}</div>`:"");
   }
@@ -841,7 +894,12 @@ document.addEventListener("click",async e=>{
   if(t.dataset.sendrep){const v=document.querySelector(`[data-repbox="${CSS.escape(t.dataset.sendrep)}"] textarea`).value.trim();if(v.length<3){toast("Tell us a little about what happened.");return}
     if(await call("md_report",{p_match:t.dataset.sendrep,p_reason:v}))toast("Thanks. Our team will look at it.");return}
   if(t.dataset.match){if(!twice(t))return;if(await call("md_admin_match",{p_request:t.dataset.match,p_mentor:t.dataset.mentor}))toast("Matched. They can both see each other's email now.");return}
-  if(t.dataset.mact){if(/remove|pause/.test(t.dataset.mact)&&!twice(t))return;await call("md_admin_mentor",{p_user:t.dataset.u,p_action:t.dataset.mact,p_note:null});return}
+  if(t.dataset.ask!=null){openAsk(t);return}
+  if(t.matches("[data-noask]")){t.closest(".actbox").remove();return}
+  if(t.dataset.doask!=null){const a=ACTS[+t.dataset.doask];if(!a)return;const note=t.closest(".actbox").querySelector("textarea").value.trim();
+    if(a.need&&note.length<3){toast("Add a short note first. It goes in his decision log.");return}
+    if(await call(a.fn,{...a.args,p_note:note||null}))toast("Done. It's saved in his decision log.");return}
+  if(t.dataset.mact){await call("md_admin_mentor",{p_user:t.dataset.u,p_action:t.dataset.mact,p_note:null});return}
   if(t.dataset.res){if(t.dataset.res==="remove"&&!twice(t))return;await call("md_admin_resolve",{p_report:+t.dataset.r,p_action:t.dataset.res});return}
   if(t.dataset.seen){await call("md_admin_seen",{p_checkin:+t.dataset.seen});return}
   const card=t.closest("[data-app]");if(card){const u=card.dataset.app;
