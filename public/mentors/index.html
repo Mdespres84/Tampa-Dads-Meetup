@@ -189,6 +189,44 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
 .adm details{margin:6px 0 10px}
 .adm summary{cursor:pointer;font-weight:700}
 .empty{color:var(--mute);font-size:17px}
+/* team playbook */
+#admTabs{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#admTabs::-webkit-scrollbar{display:none}
+#admTabs button{flex:none;white-space:nowrap}
+.today{background:var(--white);border:1.5px solid var(--line);border-radius:24px;padding:18px 20px;margin:0 0 22px}
+.today h3{font-size:28px;margin:0 0 10px}
+.today ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.today li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.today li b{flex:none;min-width:28px;height:28px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:var(--blaze);color:#fff;font-size:14px;padding:0 8px}
+.today li.ok b{background:var(--ok)}
+.today .tl{padding:0;font-size:inherit}
+.hint{font-size:14.5px;color:var(--ink2);background:var(--white);border-left:4px solid var(--blaze);border-radius:8px;padding:8px 12px;margin:10px 0 0}
+.warn{color:#b3261e;font-weight:650}
+.cp{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.cp button{border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:650}
+.cp button::before{content:"Copy ";color:var(--mute);font-weight:500}
+.pb details{background:var(--white);border:1.5px solid var(--line);border-radius:20px;padding:4px 18px;margin:0 0 10px}
+.pb details[open]{padding-bottom:16px}
+.pb summary{padding:12px 0;font-size:18px;font-weight:750;list-style-position:outside}
+.pb .body{font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+.pb .body p{margin:0 0 10px}
+.pb .body ol,.pb .body ul{padding-left:22px;margin:0 0 12px}
+.pb .body li{margin:0 0 6px}
+.pb .body li p{margin:0}
+.pb .tw{overflow-x:auto;margin:0 0 14px;-webkit-overflow-scrolling:touch}
+.pb .body table{border-collapse:collapse;min-width:520px;width:100%;font-size:15px}
+.pb .body th,.pb .body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.pb .body th{background:var(--stone)}
+.pb .body th p,.pb .body td p{margin:0}
+.pb .tpl{position:relative;margin:0 0 14px}
+.pb pre{white-space:pre-wrap;background:var(--stone);border-radius:14px;padding:14px 16px;margin:0;font:inherit;font-size:15px}
+.pb .tpl .btn{min-height:40px;padding:0 16px;font-size:14px;margin-top:8px}
+.pb .ch{background:var(--white);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;margin:0 0 10px}
+.pb .ch h4{margin:0 0 8px;font-size:17px}
+.pb .ch label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.pb .ch input{margin-top:5px;accent-color:var(--blaze);width:18px;height:18px;flex:none}
+.pb .ch small{display:block;color:var(--mute);font-size:14px}
+.pb .lead{font-size:17px;color:var(--ink2);margin:0 0 16px;max-width:62ch}
 dialog{border:0;border-radius:28px;padding:clamp(22px,3vw,32px);width:min(480px,calc(100% - 24px));max-height:calc(100% - 24px);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
 dialog::backdrop{background:rgba(21,25,28,.55)}
 dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
@@ -444,11 +482,13 @@ footer .row a{color:#fff}
 <section class="band adm" id="admin" hidden><div class="wrap">
   <h2 class="h2 cond">Team view</h2>
   <p class="sub">Only site admins see this. Approve unlocks once every check is ticked. Someone other than the applicant has to approve.</p>
+  <div id="admToday"></div>
   <div class="tabs" role="tablist" aria-label="Team view" id="admTabs">
     <button type="button" role="tab" data-at="apps" aria-selected="true">Applications</button>
     <button type="button" role="tab" data-at="reqs" aria-selected="false">Requests</button>
     <button type="button" role="tab" data-at="mentors" aria-selected="false">Mentors</button>
     <button type="button" role="tab" data-at="flags" aria-selected="false">Reports</button>
+    <button type="button" role="tab" data-at="pb" aria-selected="false">Playbook</button>
   </div>
   <div id="admBody" aria-live="polite"></div>
 </div></section>
@@ -500,7 +540,7 @@ const CHECKS=[
  ["ref1","Reference 1 vouched","Ask how they know him and how he is with people who are struggling."],
  ["ref2","Reference 2 vouched","At least one reference is outside his family."],
  ["call","Video chat done","About 20 minutes. Go through his situation answers and anything he flagged."],
- ["registry","Registry search clear","Search his name at nsopw.gov. No match."]
+ ["registry","Registry search clear","Search his legal name and any past names at nsopw.gov. A match means name, date of birth and photo all match."]
 ];
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -542,7 +582,7 @@ const SBURL="https://kurlodkqnhvldqtnrjmw.supabase.co";
 const ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1cmxvZGtxbmh2bGRxdG5yam13Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTQwNjksImV4cCI6MjExMjIzMDA2OX0.ZGhZJfR50p2gYZzLM_1Zcjo0nQ0Y0kj-LQVNXkImd5I";
 const sbc=window.supabase?window.supabase.createClient(SBURL,ANON,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 /* LIVE stays false until the Mentor Dads database functions exist, so the page keeps working as a preview until then. */
-let LIVE=false,session=null,S=null,A=null,busy=false,pending=null,admTab="apps";
+let LIVE=false,session=null,S=null,A=null,busy=false,pending=null,admTab="apps",PB=null,pbTried=false,pbOpen="quick-checklist";
 const ERR=[
  [/members only|JWT|not authenticated/i,"Sign in first. Membership is free."],
  [/consent required/i,"Please tick the boxes to go on."],
@@ -652,37 +692,106 @@ function renderMine(){
 }
 
 /* ---------- team view ---------- */
+const DAY=864e5,since=t=>Math.floor((Date.now()-new Date(t).getTime())/DAY);
+const FILLS=[];
+function cp(list){/* list of [template key, label, {placeholder:value}] */
+  if(!PB||!PB.templates)return "";
+  const b=list.filter(x=>PB.templates[x[0]]).map(([k,l,m])=>{FILLS.push([k,m||{}]);return `<button type="button" data-copy="${FILLS.length-1}">${esc(l)}</button>`});
+  return b.length?`<div class="cp">${b.join("")}</div>`:"";
+}
+function fillTpl(k,m){let t=PB.templates[k]||"";for(const [a,b] of Object.entries(m))if(b!=null)t=t.split(a).join(b);return t.replace(/ {2,}/g," ").replace(/ +\n/g,"\n")}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();
+  let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();return ok;
+}
+async function loadPB(){
+  if(pbTried||!sbc)return;pbTried=true;
+  const r=await sbc.rpc("md_admin_playbook");
+  if(!r.error&&r.data){PB=r.data;renderAdmin()}
+}
+const nudgeDay=m=>{const d=since(m.started_at);return d>=37&&d<44?30:d>=97&&d<104?90:0};
+const findMentor=n=>(A.mentors||[]).find(x=>x.name===n);
+function renderToday(){
+  const el=$("admToday");if(!el)return;
+  const today=new Date().toISOString().slice(0,10);
+  const items=[];
+  const add=(n,txt,tab)=>{if(n)items.push(`<li><b>${n}</b><span>${txt} <button class="tl" type="button" data-goat="${tab}">Open</button></span></li>`)};
+  add(A.reports.length,`report${A.reports.length>1?"s":""} waiting. Work ${A.reports.length>1?"them":"it"} today, before anything else.`,"flags");
+  const un=A.flags.filter(f=>f.uneasy).length;add(un,`check-in${un>1?"s":""} marked uncomfortable. Talk to the mentee, and log it before you press Mark read.`,"flags");
+  const oldApps=A.applications.filter(a=>since(a.submitted_at)>=7).length;
+  add(oldApps,`application${oldApps>1?"s are":" is"} a week old or more. Book the video chat or send a second email.`,"apps");
+  const newApps=A.applications.length-oldApps;add(newApps,`new application${newApps>1?"s":""}. Text the references and send the video chat invite.`,"apps");
+  const oldReq=A.requests.filter(r=>since(r.created_at)>=7).length;
+  add(A.requests.length,`dad${A.requests.length>1?"s":""} waiting for a mentor${oldReq?`, ${oldReq} for a week or more (send the still-looking email)`:""}.`,"reqs");
+  const nud=A.matches.filter(nudgeDay);add(nud.length,`check-in nudge${nud.length>1?"s":""} due: ${nud.map(m=>esc(first(m.mentee))).join(", ")}.`,"reqs");
+  const over=A.mentors.filter(m=>m.stage!=="paused"&&m.renew_by&&m.renew_by<today);add(over.length,`renewal${over.length>1?"s":""} overdue. Pause until he renews.`,"mentors");
+  const pro=A.mentors.filter(m=>m.can_promote);add(pro.length,`starter${pro.length>1?"s":""} past 90 days with no concerns. You can end the starter period.`,"mentors");
+  el.innerHTML=`<div class="today"><h3 class="cond">Today</h3><ul>${items.length?items.join(""):`<li class="ok"><b>✓</b><span>Nothing needs you right now.</span></li>`}</ul>
+    <p class="meta" style="margin:10px 0 0;color:var(--mute);font-size:14.5px">Weekly routine and every step are in the <button class="tl" type="button" data-goat="pb">Playbook</button>. Write decisions in the Mentor Dads log.</p></div>`;
+}
+function renderPB(){
+  if(!PB){return pbTried?`<p class="empty">The playbook didn't load. Refresh the page to try again.</p>`:`<p class="empty">Loading the playbook…</p>`}
+  const ch=PB.choices||{};
+  const choices=(PB.choices_def||[]).map(c=>`<div class="ch"><h4>${esc(c.title)}</h4>${c.options.map(([v,l,d],i)=>`<label><input type="radio" name="pbc-${esc(c.key)}" data-choice="${esc(c.key)}" value="${esc(v)}" ${(ch[c.key]||c.options[0][0])===v?"checked":""}><span><b>${esc(l)}</b>${i===0?` <span class="pill l">My pick</span>`:""}${d?`<small>${esc(d)}</small>`:""}</span></label>`).join("")}</div>`).join("");
+  const secs=(PB.sections||[]).map(x=>{
+    let body=x.html.replace(/<table>/g,'<div class="tw"><table>').replace(/<\/table>/g,"</table></div>")
+      .replace(/<pre data-tpl="([a-z_]+)">([\s\S]*?)<\/pre>/g,(m,k,t)=>`<div class="tpl"><pre>${t}</pre><button class="btn btn-line" type="button" data-copytpl="${k}">Copy message</button></div>`);
+    if(x.id.startsWith("10-"))body=`<p class="lead">Your choice is saved for the team as soon as you tap it. The steps in this playbook follow my pick until we update them together.</p>${choices}${body.replace(/^[\s\S]*?(<p><strong>Worth a lawyer)/,"$1")}`;
+    return `<details data-sec="${esc(x.id)}" ${pbOpen===x.id?"open":""}><summary>${esc(x.title)}</summary><div class="body">${body}</div></details>`}).join("");
+  return `<div class="pb"><p class="lead">The vetting playbook for Mentor Dads, version ${esc(PB.version||"")}. Only admins can load it. Tap a section to open it, and copy any message straight into your email.${PB.choices_at?` Choices last changed ${day(PB.choices_at)} by ${esc(PB.choices_by||"an admin")}.`:""}</p>${secs}</div>`;
+}
 function renderAdmin(){
   const box=$("admin");
   if(!LIVE||!A){box.hidden=true;return}
   box.hidden=false;
-  document.querySelectorAll("#admTabs [data-at]").forEach(b=>{const n={apps:A.applications.length,reqs:A.requests.length,mentors:A.mentors.length,flags:A.reports.length+A.flags.length}[b.dataset.at];
-    b.textContent=`${{apps:"Applications",reqs:"Requests",mentors:"Mentors",flags:"Reports"}[b.dataset.at]}${n?` (${n})`:""}`;b.setAttribute("aria-selected",b.dataset.at===admTab)});
+  if(!PB&&!pbTried)loadPB();
+  FILLS.length=0;
+  document.querySelectorAll("#admTabs [data-at]").forEach(b=>{const n={apps:A.applications.length,reqs:A.requests.length,mentors:A.mentors.length,flags:A.reports.length+A.flags.length,pb:0}[b.dataset.at];
+    b.textContent=`${{apps:"Applications",reqs:"Requests",mentors:"Mentors",flags:"Reports",pb:"Playbook"}[b.dataset.at]}${n?` (${n})`:""}`;b.setAttribute("aria-selected",b.dataset.at===admTab)});
+  renderToday();
   let h="";
-  if(admTab==="apps"){
+  if(admTab==="pb"){
+    h=renderPB();
+  }else if(admTab==="apps"){
     h=A.applications.length?`<div class="grid">${A.applications.map(appCard).join("")}</div>`:`<p class="empty">No applications waiting.</p>`;
   }else if(admTab==="reqs"){
-    h=A.requests.length?`<div class="grid">${A.requests.map(r=>`<div class="mc"><h3 class="cond">${esc(r.name)}</h3>
-      <p class="meta">${esc(topics(r.topics).join(", "))} · ${esc(ZONES[r.zone]||"")} · ${esc(MEET[r.meet]||"")} · ${day(r.created_at)}</p>
+    h=A.requests.length?`<div class="grid">${A.requests.map(r=>{const tp=topics(r.topics);return `<div class="mc"><h3 class="cond">${esc(r.name)}</h3>
+      <p class="meta">${esc(tp.join(", "))} · ${esc(ZONES[r.zone]||"")} · ${esc(MEET[r.meet]||"")} · ${day(r.created_at)}${since(r.created_at)>=7?` · <span class="warn">waiting ${since(r.created_at)} days</span>`:""}</p>
       ${r.note?`<p>${esc(r.note)}</p>`:""}
       <p class="qhead" style="margin-top:12px">Suggested mentors</p>
-      ${r.suggest.length?r.suggest.map(s=>`<div class="row" style="align-items:center;margin-top:8px"><span style="flex:1"><b>${esc(s.name)}</b> <span class="meta">${s.stage==="starter"?"Starter · ":""}${s.load}/${s.max_load} · ${esc(ZONES[s.zone]||"")}${s.score>=10?" · topic match":""}</span></span><button class="btn btn-ink" type="button" data-match="${esc(r.id)}" data-mentor="${esc(s.user_id)}">Match</button></div>`).join(""):`<p class="empty">No mentor has room right now.</p>`}
-      <p class="meta" style="margin-top:12px">Matching shows each of them the other's name and email.</p></div>`).join("")}</div>`:`<p class="empty">No open requests.</p>`;
-    if(A.matches.length)h+=`<p class="qhead" style="margin:28px 0 8px">Active matches</p>${A.matches.map(m=>`<p class="meta" style="margin:4px 0">${esc(m.mentor)} with ${esc(m.mentee)} · since ${day(m.started_at)}</p>`).join("")}`;
+      ${r.suggest.length?r.suggest.map(s=>{const st=s.stage==="starter",bad=st&&r.meet!=="group";return `<div class="row" style="align-items:center;margin-top:8px"><span style="flex:1"><b>${esc(s.name)}</b> <span class="meta">${st?"Starter · ":""}${s.load}/${s.max_load} · ${esc(ZONES[s.zone]||"")}${s.score>=10?" · topic match":""}</span>${bad?`<br><span class="warn" style="font-size:14px">Starter: group meetups only. Pick a full mentor for this.</span>`:""}</span><button class="btn ${bad?"btn-line":"btn-ink"}" type="button" data-match="${esc(r.id)}" data-mentor="${esc(s.user_id)}">Match</button></div>`}).join(""):`<p class="empty">No mentor has room right now.</p>`}
+      <p class="hint">Make sure you know him from meetups, or have a 5-minute call, before his first match.</p>
+      ${cp([["still_looking","Still-looking email",{"[first name]":first(r.name),"[topic]":(tp[0]||"").toLowerCase()}]])}
+      <p class="meta" style="margin-top:12px">Matching shows each of them the other's name and email.</p></div>`}).join("")}</div>`:`<p class="empty">No open requests.</p>`;
+    if(A.matches.length)h+=`<p class="qhead" style="margin:28px 0 8px">Active matches</p><div class="grid">${A.matches.map(m=>{const nd=nudgeDay(m),mt=findMentor(m.mentor),d=since(m.started_at);
+      const starterLine="[Starter mentor only: for now, meet at a group meetup.]";
+      return `<div class="mc"><h3 class="cond" style="font-size:26px">${esc(m.mentor)} with ${esc(m.mentee)}</h3>
+      <p class="meta">Since ${day(m.started_at)} · day ${d}${nd?` · <span class="warn">${nd}-day check-in nudge due</span>`:d<37?` · nudge on day 37`:d<97?` · next nudge on day 97`:""}</p>
+      ${cp([["intro","Intro email",{"[Mentee first name]":first(m.mentee),"[mentee first name]":first(m.mentee),"[Mentor first name]":first(m.mentor),"[mentor first name]":first(m.mentor),[starterLine]:mt?(mt.stage==="starter"?"For now, meet at a group meetup.":""):null}],
+            ["checkin_nudge","Check-in nudge",{"[first name]":first(m.mentee),"[mentor first name]":first(m.mentor),"[30/90]":nd?String(nd):(d>=97?"90":"30")}]])}</div>`}).join("")}</div>`;
   }else if(admTab==="mentors"){
-    h=A.mentors.length?`<div class="grid">${A.mentors.map(m=>`<div class="mc"><span class="pill ${m.stage==="paused"?"w":m.stage==="starter"?"l":"o"}">${esc(m.stage)}</span><h3 class="cond">${esc(m.name)}</h3>
+    const today=new Date().toISOString().slice(0,10);
+    h=A.mentors.length?`<div class="grid">${A.mentors.map(m=>{const over=m.renew_by&&m.renew_by<today,mine=A.matches.filter(x=>x.mentor===m.name);return `<div class="mc"><span class="pill ${m.stage==="paused"?"w":m.stage==="starter"?"l":"o"}">${esc(m.stage)}</span>${over?`<span class="pill w">Renewal overdue</span>`:""}<h3 class="cond">${esc(m.name)}</h3>
       <p class="meta">${m.load}/${m.max_load} dads · ${esc(ZONES[m.zone]||"")} · approved ${day(m.approved_at)} · renew by ${day(m.renew_by)}</p>
       <p class="meta">${esc(topics(m.roads).join(", "))}</p>${m.pause_note?`<p><b>Note:</b> ${esc(m.pause_note)}</p>`:""}
+      ${m.stage==="starter"&&!m.can_promote&&since(m.approved_at)>=90?`<p class="hint">Past 90 days, but End starter period is hidden because a check-in said uncomfortable or a report wasn't dismissed. Keep him a starter and note it in the log.</p>`:""}
+      ${m.stage!=="paused"&&mine.length?`<p class="hint">Pause doesn't end his ${mine.length} current match${mine.length>1?"es":""}. For a serious concern, email each mentee, or use Remove.</p>`:""}
       <div class="row">${m.can_promote?`<button class="btn btn-ink" type="button" data-mact="promote" data-u="${esc(m.user_id)}">End starter period</button>`:""}
       ${m.stage==="paused"?`<button class="btn btn-line" type="button" data-mact="resume" data-u="${esc(m.user_id)}">Resume</button>`:`<button class="btn btn-line" type="button" data-mact="pause" data-u="${esc(m.user_id)}">Pause</button>`}
       <button class="btn btn-line" type="button" data-mact="renew" data-u="${esc(m.user_id)}">Renewed for a year</button>
-      <button class="btn btn-line" type="button" data-mact="remove" data-u="${esc(m.user_id)}">Remove</button></div></div>`).join("")}</div>`:`<p class="empty">No Mentor Dads yet.</p>`;
+      <button class="btn btn-line" type="button" data-mact="remove" data-u="${esc(m.user_id)}">Remove</button></div>
+      ${cp([["renewal","Renewal email",{"[first name]":first(m.name),"[date]":day(m.renew_by)}],["pause","Pause email",{"[first name]":first(m.name)}],["removal","Removal email",{"[first name]":first(m.name)}],
+            ...mine.map(x=>["other_mentees",`Email to ${first(x.mentee)}`,{"[first name]":first(x.mentee),"[mentor first name]":first(m.name)}])])}</div>`}).join("")}</div>`:`<p class="empty">No Mentor Dads yet.</p>`;
   }else{
     h=(A.reports.length?`<div class="grid">${A.reports.map(r=>`<div class="mc"><span class="pill w">Report</span><h3 class="cond">About ${esc(r.about)}</h3>
       <p>${esc(r.reason)}</p><p class="meta">From ${esc(r.reporter)} · ${day(r.created_at)}${r.about_is_mentor?" · He's paused until you decide":""}</p>
-      <div class="row"><button class="btn btn-line" type="button" data-res="dismiss" data-r="${esc(r.id)}">Dismiss</button>${r.about_is_mentor?`<button class="btn btn-line" type="button" data-res="resume" data-r="${esc(r.id)}">Resume him</button><button class="btn btn-ink" type="button" data-res="remove" data-r="${esc(r.id)}">Remove him</button>`:""}</div></div>`).join("")}</div>`:`<p class="empty">No reports waiting.</p>`)
+      <p class="hint">Danger now: 911. A child may be hurt: Florida Abuse Hotline, 1-800-962-2873. Log your decision, and before Dismiss or Resume, check whether you also paused him by hand.</p>
+      <div class="row"><button class="btn btn-line" type="button" data-res="dismiss" data-r="${esc(r.id)}">Dismiss</button>${r.about_is_mentor?`<button class="btn btn-line" type="button" data-res="resume" data-r="${esc(r.id)}">Resume him</button><button class="btn btn-ink" type="button" data-res="remove" data-r="${esc(r.id)}">Remove him</button>`:""}</div>
+      ${cp([r.about_is_mentor?["ack_report","Acknowledgement",{"[first name]":first(r.reporter),"[Mentor first name]":first(r.about)}]:["ack_mentor_report","Acknowledgement",{"[first name]":first(r.reporter),"[mentee first name]":first(r.about)}]])}</div>`).join("")}</div>`:`<p class="empty">No reports waiting.</p>`)
      +(A.flags.length?`<p class="qhead" style="margin:28px 0 8px">Check-ins to read</p><div class="grid">${A.flags.map(f=>`<div class="mc">${f.uneasy?`<span class="pill w">Uncomfortable</span>`:""}<h3 class="cond">${esc(f.mentee)} on ${esc(f.mentor)}</h3>
       <p class="meta">${esc(f.day)}-day check-in · helping: ${["not really","some","yes"][f.helping]||"?"}</p>${f.note?`<p>${esc(f.note)}</p>`:""}
+      ${f.uneasy?`<p class="hint">Write this in the Mentor Dads log before Mark read. It disappears if either dad deletes his data.</p>`:""}
       <div class="row"><button class="btn btn-line" type="button" data-seen="${esc(f.id)}">Mark read</button></div></div>`).join("")}</div>`:"");
   }
   $("admBody").innerHTML=h;
@@ -707,6 +816,11 @@ function appCard(a){
     <div class="row"><button class="btn btn-line" type="button" data-savenote>Save note</button>
       <button class="btn btn-blaze" type="button" data-approve ${done<CHECKS.length?"disabled":""}>Approve (${done}/${CHECKS.length})</button>
       <button class="btn btn-line" type="button" data-decline>Decline</button></div>
+    ${PB?`<p class="hint">Before you press Approve, copy his email, legal name and any past names into the Mentor Dads log. The Team view stops showing them after approval.</p>`:""}
+    ${cp([...(a.refs||[]).slice(0,2).map((r,i)=>["ref_text",`Reference ${i+1} text`,{"[Applicant first name]":first(a.name),"[reference name]":first(r.name)}]),
+          ["video_invite","Video chat invite",{"[first name]":first(a.name)}],
+          ["welcome","Welcome email",{"[first name]":first(a.name)}],
+          ["decline","Decline email",{"[first name]":first(a.name),"[date 90 days from today]":day(new Date(Date.now()+90*DAY).toISOString())}]])}
   </div>`;
 }
 $("admTabs").addEventListener("click",e=>{const b=e.target.closest("[data-at]");if(b){admTab=b.dataset.at;renderAdmin()}});
@@ -717,6 +831,9 @@ function twice(btn){if(armed.get(btn))return true;armed.set(btn,btn.textContent)
 
 document.addEventListener("click",async e=>{
   const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.copy!=null||t.dataset.copytpl){const f=t.dataset.copytpl?[t.dataset.copytpl,{}]:FILLS[+t.dataset.copy];if(!f||!PB)return;
+    toast(await copyText(fillTpl(f[0],f[1]))?"Copied. Paste it into your email and fill in anything in [brackets].":"Couldn't copy. Press and hold the text to copy it instead.");return}
+  if(t.dataset.goat){admTab=t.dataset.goat;renderAdmin();$("admTabs").scrollIntoView({block:"start"});return}
   if(t.dataset.twice){if(!twice(t))return;await call(t.dataset.twice);return}
   if(t.matches("[data-signout]")){await sbc.auth.signOut();return}
   if(t.dataset.end){if(!twice(t))return;await call("md_end",{p_match:t.dataset.end});return}
@@ -732,7 +849,10 @@ document.addEventListener("click",async e=>{
     if(t.matches("[data-approve]")){if(!twice(t))return;if(await call("md_admin_decide",{p_user:u,p_approve:true}))toast("Approved. He starts as a starter Mentor Dad.");return}
     if(t.matches("[data-decline]")){if(!twice(t))return;if(await call("md_admin_decide",{p_user:u,p_approve:false}))toast("Declined. His answers are deleted after 90 days.");return}}
 });
+document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches(".pb details[data-sec]")&&d.open)pbOpen=d.dataset.sec},true);
 document.addEventListener("change",async e=>{
+  const pc=e.target.closest("[data-choice]");
+  if(pc){const r=await call("md_admin_set_choice",{p_key:pc.dataset.choice,p_value:pc.value});if(r){PB=r;toast("Saved.");renderAdmin()}else renderAdmin();return}
   const c=e.target.closest("[data-ck2]");if(!c)return;const card=c.closest("[data-app]");
   const r=await call("md_admin_check",{p_user:card.dataset.app,p_key:c.dataset.ck2,p_value:c.checked,p_note:null});if(!r)c.checked=!c.checked;
 });
