@@ -78,18 +78,19 @@ nav .me{margin-left:12px}
 /* inbox */
 .ihead{display:flex;align-items:center;gap:10px;padding:18px var(--g) 12px}
 .ihead h1{font-size:44px;margin:0}
-.ihead .count{background:var(--blaze);color:#fff;border-radius:999px;font-weight:800;font-size:14px;padding:2px 9px;align-self:flex-start;margin-top:4px}
+.ihead .count{background:var(--blaze);color:#fff;border-radius:999px;font-weight:800;font-size:14px;padding:2px 9px;align-self:flex-start;margin:2px 0 0 2px}
 .ihead .gear{margin-left:auto;border:0;background:var(--stone);width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
 .ihead .gear svg{width:21px;height:21px}
 .iscroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
-.sec{padding:6px var(--g) 4px;font-size:13px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.sec small{text-transform:none;letter-spacing:0;font-weight:500;font-size:13px}
+.sec{padding:6px var(--g) 4px;font-size:13px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.sec small{display:block;text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;margin-top:2px}
 
-.newdads{display:flex;gap:10px;overflow-x:auto;padding:6px var(--g) 16px;scroll-snap-type:x mandatory}
+.newdads{display:flex;gap:10px;overflow-x:auto;padding:6px var(--g) 16px;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);scrollbar-width:thin}
 .nd{flex:none;width:150px;scroll-snap-align:start;background:var(--stone);border-radius:20px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .nd b{font-size:16px;line-height:1.2}
 .nd small{color:var(--mute);font-size:13px;margin-top:-6px}
 .nd .btn{width:100%}
+.nd .btn-soft{background:var(--white)}
 .ndempty{margin:0 var(--g) 16px;padding:14px;border:1.5px dashed var(--line);border-radius:18px;color:var(--mute);font-size:15px}
 
 .av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px;letter-spacing:.02em}
@@ -103,8 +104,8 @@ nav .me{margin-left:12px}
 .threads .t1 b{font-size:16.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .threads .t1 time{margin-left:auto;color:var(--mute);font-size:13px;flex:none}
 .threads .t2{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:15px}
-.threads .t2 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-.threads .unread .t1 b,.threads .unread .t2 span{color:var(--ink);font-weight:750}
+.threads .t2 .pre{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.threads .unread .t1 b,.threads .unread .t2 .pre{color:var(--ink);font-weight:750}
 .threads .dot{flex:none;background:var(--blaze);color:#fff;border-radius:999px;font-size:12.5px;font-weight:800;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
 .threads .mute{width:15px;height:15px;flex:none;opacity:.6}
 .tag{display:inline-block;font-size:11.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:999px;padding:2px 8px;flex:none}
@@ -449,7 +450,7 @@ function renderInbox(){
   $("threads").innerHTML=th.length?th.map(t=>{const last=t.last||{};const pre=last.mine?"You: ":"";
     return `<li><button type="button" class="${t.unread?"unread":""}" data-tid="${esc(t.id)}" aria-current="${openId===t.id}">${av(t.other)}
       <span style="flex:1;min-width:0"><span class="t1"><b>${esc(t.other.name)}</b>${t.other.admin?`<span class="tag team">Team</span>`:t.other.new?`<span class="tag new">New</span>`:""}<time>${last.at?esc(when(last.at)):""}</time></span>
-      <span class="t2"><span>${esc(pre+(last.text||""))}</span>${t.muted?`<svg class="mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Alerts off"><path d="M11 5 6 9H2v6h4l5 4zM23 9l-6 6M17 9l6 6"/></svg>`:""}${t.unread?`<span class="dot" aria-label="${t.unread} unread">${t.unread}</span>`:""}</span></span></button></li>`}).join("")
+      <span class="t2"><span class="pre">${esc(pre+(last.text||""))}</span>${t.muted?`<svg class="mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Alerts off"><path d="M11 5 6 9H2v6h4l5 4zM23 9l-6 6M17 9l6 6"/></svg>`:""}${t.unread?`<span class="dot" aria-label="${t.unread} unread">${t.unread}</span>`:""}</span></span></button></li>`}).join("")
     :`<li class="empty"><b>No chats yet</b>Say hi to a new dad above, or tap Message on any dad's card in Workout Buddies.</li>`;
 }
 
