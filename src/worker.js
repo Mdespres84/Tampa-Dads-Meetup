@@ -26,6 +26,14 @@ const PHOTO = {
   camping: "1631635589499-afd87d52bf64", sports: "1563299796-b729d0af54a5", cars: "1588287960086-c4a332155b15", workout: "1693214099503-258f697f2b48", faith: "1651514644627-8a06b0559587",
   other: "1545427635-67b6df49ef47",
 };
+// Home-page share links, one per activity (/go/<activity>). Each shows its own
+// preview image on Facebook; people who tap it get the normal home page.
+// Order here is the order the /share/ page hands them out (cigar nights first).
+const GO = {
+  "cigar-nights": "Cigar nights", "climbing": "Climbing", "fishing": "Fishing trips", "poker": "Poker nights", "cookouts": "Cookouts",
+  "kayaking": "Kayaking", "bonfires": "Bonfires", "game-days": "Game days", "game-nights": "Game nights",
+  "campouts": "Campouts", "car-shows": "Car shows", "trail-rides": "Trail rides"
+};
 const img = (k) => `https://images.unsplash.com/photo-${Object.hasOwn(PHOTO, k) ? PHOTO[k] : PHOTO.other}?auto=format&fit=crop&w=1200&h=630&q=75`;
 
 
@@ -79,6 +87,19 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/buddies/cal") return calendar(url);
     const page = await env.ASSETS.fetch(new Request(new URL("/", url), request));
+    const g = url.pathname.match(/^\/go\/([a-z-]+)\/?$/);
+    if (g && Object.hasOwn(GO, g[1])) {
+      const set = (v) => ({ element(el) { el.setAttribute("content", v); } });
+      const pic = `${url.origin}/img/share/${g[1]}-1215.jpg`;
+      const alt = `${GO[g[1]]} with Tampa Dads Meetup, with the line Dads need friends too`;
+      return secure(new HTMLRewriter()
+        .on('meta[property="og:image"]', set(pic))
+        .on('meta[name="twitter:image"]', set(pic))
+        .on('meta[property="og:image:alt"]', set(alt))
+        .on('meta[property="og:url"]', set(`${url.origin}/go/${g[1]}`))
+        .on("head", { element(el) { el.prepend(`<script>history.replaceState(null,"","/"+location.search+location.hash)</script>`, { html: true }); el.append(`<link rel="canonical" href="${url.origin}/">`, { html: true }); } })
+        .transform(page));
+    }
     const m = url.pathname.match(/^\/e\/([0-9a-f-]{36})\/?$/i);
     if (!m) return secure(page);
 

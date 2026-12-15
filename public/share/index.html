@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Share links | Tampa Dads Meetup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--stone:#eeece6;--ink:#15191c;--ink2:#3b4246;--mute:#6c7478;--line:#dcd9d1;--blaze:#f05a1a}
+*{box-sizing:border-box}body{margin:0;background:var(--stone);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:28px 18px 60px}
+a{color:inherit}.back{font-size:14px;color:var(--mute)}
+h1{font-stretch:68%;font-weight:900;font-size:44px;line-height:1;margin:14px 0 6px;text-transform:uppercase}
+p.lead{margin:0 0 20px;color:var(--ink2)}
+.next{background:var(--ink);color:var(--stone);border-radius:10px;padding:14px;box-shadow:6px 6px 0 var(--blaze)}
+.next img{width:100%;display:block;border-radius:6px;aspect-ratio:1200/630}
+.what{display:flex;justify-content:space-between;align-items:baseline;margin:12px 2px 10px;gap:10px}
+.what b{font-stretch:68%;font-weight:900;font-size:26px;text-transform:uppercase;color:var(--blaze)}
+.what span{font-size:13px;color:#b9bdbf;word-break:break-all}
+button{font:inherit;font-weight:800;border:3px solid var(--ink);border-radius:6px;cursor:pointer;padding:12px 16px;text-transform:uppercase;letter-spacing:.02em}
+.go{width:100%;background:var(--blaze);color:#fff;border-color:var(--blaze);font-size:18px}
+.row{display:flex;gap:10px;margin-top:10px}.row button{flex:1;background:transparent;color:var(--stone);border-color:#4a5156;font-size:14px}
+h2{font-stretch:80%;font-weight:900;font-size:20px;margin:34px 0 10px;text-transform:uppercase}
+ul{list-style:none;margin:0;padding:0}li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+li img{width:96px;border-radius:4px;aspect-ratio:1200/630}li .n{flex:1;font-weight:700}li .n small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+li button{padding:7px 10px;font-size:12px;background:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:6px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="/">Tampa Dads Meetup</a>
+<h1>Share a new activity</h1>
+<p class="lead">Copy the link below and paste it in your Facebook post. Each one shows a different activity picture. Next time you open this page, it hands you the next one.</p>
+<div class="next">
+  <img id="nimg" alt="">
+  <div class="what"><b id="nname"></b><span id="nurl"></span></div>
+  <button class="go" id="copy">Copy this link</button>
+  <div class="row"><button id="skip">Skip to next</button><button id="share">Share…</button></div>
+</div>
+<h2>All activity links</h2>
+<ul id="list"></ul>
+</main>
+<div class="toast" id="toast">Copied. Paste it in your post.</div>
+<script>
+const A=[["cigar-nights","Cigar nights"],["climbing","Climbing"],["fishing","Fishing trips"],["poker","Poker nights"],["cookouts","Cookouts"],["kayaking","Kayaking"],["bonfires","Bonfires"],["game-days","Game days"],["game-nights","Game nights"],["campouts","Campouts"],["car-shows","Car shows"],["trail-rides","Trail rides"]];
+const K="td-share-next",link=s=>location.origin+"/go/"+s,pic=s=>"/img/share/"+s+"-1215.jpg";
+let i=Number(localStorage.getItem(K))||0;if(i<0||i>=A.length)i=0;
+const $=id=>document.getElementById(id),toast=()=>{$("toast").classList.add("on");setTimeout(()=>$("toast").classList.remove("on"),1800)};
+function show(){const [s,n]=A[i];$("nimg").src=pic(s);$("nimg").alt=n+" share picture";$("nname").textContent=n;$("nurl").textContent=link(s).replace(/^https?:\/\//,"")}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();document.execCommand("copy");x.remove()}toast()}
+const used=()=>{localStorage.setItem(K,String((i+1)%A.length))};
+$("copy").onclick=()=>{copy(link(A[i][0]));used()};
+$("skip").onclick=()=>{i=(i+1)%A.length;localStorage.setItem(K,String(i));show()};
+$("share").onclick=async()=>{if(navigator.share){try{await navigator.share({url:link(A[i][0])});used()}catch(e){}}else{copy(link(A[i][0]));used()}};
+A.forEach(([s,n],j)=>{const li=document.createElement("li");li.innerHTML=`<img src="${pic(s)}" alt=""><div class="n">${n}<small>/go/${s}</small></div><button>Copy</button>`;li.querySelector("button").onclick=()=>{copy(link(s));i=j;used()};$("list").appendChild(li)});
+show();
+</script>
+</body>
+</html>
