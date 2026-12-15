@@ -77,6 +77,18 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+.msgcard{margin-top:14px}
+.rep{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:10px}
+.rep.done{opacity:.7}
+.rep .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.rep .h b{font-size:17px}
+.rep .h .when{margin-left:auto;color:var(--mute);font-size:13px}
+.rep p{margin:6px 0 0;font-size:14.5px;color:var(--ink2)}
+.snap{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;max-height:320px;overflow:auto}
+.snap li{font-size:14px;padding:8px 10px;border-radius:12px;background:var(--stone);white-space:pre-wrap;overflow-wrap:anywhere}
+.snap li.r{background:#ffe3d3}
+.snap li small{display:block;color:var(--mute);font-size:12px;font-weight:700}
+.rep input{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;width:100%;margin-top:10px}
 </style>
 </head>
 <body>
@@ -121,6 +133,13 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           <button id="copyPost" title="Copies a short milestone line for Facebook, Instagram or TikTok">Copy a member milestone post</button>
         </div>
       </div>
+    </div>
+    <div class="card msgcard" id="messages" hidden>
+      <h2>Messages</h2>
+      <p class="sub">Members' chats are private. You only see a chat here when someone reports it: the last 30 messages, saved at the time of the report.</p>
+      <div class="rows" id="dmrows"></div>
+      <div id="dmreps"></div>
+      <div class="actions"><a class="btn" href="/messages/">Open Messages</a></div>
     </div>
   </div>
 </div>
@@ -224,7 +243,7 @@ function sample(){
     mentors:{open_requests:2,requests_total:5,requests_last_7d:2,applications_waiting:1,mentors_approved:3,active_matches:3,open_reports:0},
     newest:nm.map((n,i)=>({name:n,joined:new Date(Date.now()-(i*9+1)*3600000).toISOString(),buddy:i%3===0,confirmed:i!==1}))};
 }
-function preview(why){$("banner").textContent="Preview with sample numbers. "+why;$("banner").hidden=false;render(sample())}
+function preview(why){$("banner").textContent="Preview with sample numbers. "+why;$("banner").hidden=false;render(sample());if(typeof dmLoad==="function")setTimeout(dmLoad,0)}
 
 async function load(){
   if(!sbc){preview("Real numbers show on the live site.");return}
@@ -236,9 +255,48 @@ async function load(){
     if(error.code==="42501"){gate(`<p>This page is for site admins.</p><a class="btn" href="/">Back to meetups</a>`);return}
     gate(`<p>Couldn't load the numbers just now. Try Refresh in a minute.</p><button class="pri" onclick="location.reload()">Refresh</button>`);return;
   }
-  $("banner").hidden=true;render(data);
+  $("banner").hidden=true;render(data);dmLoad();
 }
 $("refresh").addEventListener("click",()=>{$("asof").textContent="Loading…";load()});
+
+/* ---------- Messages: reports only. Admins can't open members' chats. ---------- */
+const DMR=["Made them uncomfortable","Selling, spam or a scam","Asked for money or personal details","Pushy about meeting somewhere private","Something else"];
+function dmSample(){const t=m=>new Date(Date.now()-m*60000).toISOString();
+  return {open:1,conversations_this_week:6,messages_this_week:41,paused:0,reports:[{id:1,at:t(50),reason:1,note:"Keeps pushing a supplement business in every chat.",reporter:"Chris R.",reported:"Jake M.",reported_paused:false,reports_on_member:2,resolved:null,
+    snapshot:[{from:"reported",text:"Hey man, welcome! Quick question, are you into fitness?",at:t(200)},{from:"reporter",text:"Yeah, I lift a few times a week.",at:t(190)},{from:"reported",text:"Nice. I can get you 40% off our shakes, here's my code",at:t(60)}]}]}}
+function dmRender(d){
+  if(!d){$("messages").hidden=true;return}
+  $("messages").hidden=false;
+  $("dmrows").innerHTML=[["Open reports",d.open,d.open>0],["New chats this week",d.conversations_this_week],["Messages this week",d.messages_this_week],["Members with messages paused",d.paused,d.paused>0]]
+    .map(([k,v,f])=>`<div class="row"><span>${esc(k)}</span><b class="${f?"flag":""}">${esc(v)}</b></div>`).join("");
+  const reps=d.reports||[];
+  $("dmreps").innerHTML=reps.length?reps.map(r=>{const open=!r.resolved;
+    return `<div class="rep${open?"":" done"}" data-rid="${esc(r.id)}">
+      <div class="h"><b>${esc(r.reported||"Removed account")}</b><span class="tag ${open?"warn":""}">${open?"Open":r.outcome==="stopped"?"Messages paused":"No action"}</span>${r.reports_on_member>1?`<span class="tag warn">${esc(r.reports_on_member)} reports</span>`:""}<span class="when">${esc(ago(r.at))}</span></div>
+      <p>${esc(DMR[r.reason]||"Report")} · reported by ${esc(r.reporter||"a removed account")}${r.note?`: "${esc(r.note)}"`:""}</p>
+      ${r.admin_note?`<p>Team note: ${esc(r.admin_note)}</p>`:""}
+      <details${open?" open":""}><summary>Read the reported chat (${(r.snapshot||[]).length} messages)</summary><ul class="snap">${(r.snapshot||[]).map(m=>`<li class="${m.from==="reported"?"r":""}"><small>${m.from==="reported"?esc(r.reported||"Reported member"):esc(r.reporter||"Reporter")} · ${esc(new Date(m.at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}</small>${esc(m.text)}</li>`).join("")}</ul></details>
+      ${open?`<input type="text" maxlength="300" placeholder="Note for the team (optional)" aria-label="Note for the team">
+      <div class="actions"><button data-dm="dismiss">No action</button><button class="pri" data-dm="stop">Pause their messages</button></div>`
+      :r.reported_paused?`<div class="actions"><button data-dm="restore">Turn their messages back on</button></div>`:""}
+    </div>`}).join(""):`<p class="muted" style="margin-top:10px">No reports. Nice.</p>`;
+  if(location.hash==="#messages"&&!dmRender.went){dmRender.went=1;$("messages").scrollIntoView({block:"start"})}
+}
+async function dmLoad(){
+  if(!sbc){dmRender(dmSample());return}
+  const {data,error}=await sbc.rpc("dm_admin_reports");
+  if(error){dmRender(error.code==="PGRST202"?null:null);return}
+  dmRender(data);
+}
+$("dmreps").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-dm]");if(!b)return;const box=b.closest("[data-rid]"),inp=box.querySelector("input");
+  if(!sbc){toast("Preview: nothing was changed.");return}
+  b.disabled=true;
+  const {data,error}=await sbc.rpc("dm_admin_resolve",{p_id:+box.dataset.rid,p_action:b.dataset.dm,p_note:inp?inp.value.trim()||null:null});
+  b.disabled=false;
+  if(error){toast("Couldn't save that. Try again.");return}
+  dmRender(data);toast(b.dataset.dm==="stop"?"Their messages are paused.":b.dataset.dm==="restore"?"Their messages are back on.":"Closed with no action.");
+});
 load();
 }
 </script>
