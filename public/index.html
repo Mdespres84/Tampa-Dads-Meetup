@@ -387,13 +387,18 @@ nav .links+.acct{margin-left:0}
   .acct.in .av{display:grid}
   .live div{padding:12px 16px}
   .live b{font-size:32px}
-  .acc{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-inline:calc(-1*var(--g));padding-inline:var(--g);scrollbar-width:none}
-  .acc::-webkit-scrollbar{display:none}
-  .panel{flex:0 0 78%;height:440px;scroll-snap-align:start}
-  .acc{scroll-padding-inline:var(--g)}
-  .panel:not(.open) .tag .full{display:inline}
-  .panel .vt{display:none}
-  .panel .lab{opacity:1;transform:none}
+  /* phones: same accordion as desktop, stacked top to bottom */
+  .acc{flex-direction:column;height:auto;gap:8px}
+  .panel{flex:none;height:64px;border-radius:18px;transition:height .55s var(--ease)}
+  .panel.open{flex:none;height:min(380px,62vh)}
+  .panel:not(.open)::after{background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.25))}
+  .panel .vt{left:18px;right:64px;bottom:auto;top:50%;transform:translateY(-50%);writing-mode:horizontal-tb;font-size:23px;overflow:hidden;text-overflow:ellipsis}
+  .panel .tag{top:20px;left:auto;right:14px}
+  .panel .lab{padding:18px}
+  .panel .lab b{font-size:40px}
+  .panel.make .plus,.panel.make:hover .plus{width:38px;height:38px;top:13px;left:auto;right:13px;transform:none}
+  .panel.make .plus svg{width:20px;height:20px}
+  .panel.make.open .plus,.panel.make.open:hover .plus{left:auto;transform:rotate(90deg)}
   .list{grid-template-columns:minmax(0,1fr)}
   .card.feat{flex-direction:column}
   .card.feat .pic{aspect-ratio:16/10;flex:none}
@@ -667,10 +672,17 @@ $("acc").innerHTML=Object.entries(KINDS).map(([k,v],i)=>`<button class="panel${i
   <span class="lab"><b>Create your own</b><span>Got something that isn't on the list? Post it. Disc golf, pickleball, a trivia night, a boat day. If you're into it, someone else is too.</span><em>Host a meetup</em></span></button>`;
 const panels=[...document.querySelectorAll(".panel")];
 const openPanel=p=>{panels.forEach(x=>x.classList.toggle("open",x===p))};
+const phone=()=>innerWidth<=760;
 panels.forEach(p=>{
-  if(fine)p.addEventListener("pointerenter",()=>openPanel(p));
-  p.addEventListener("focus",()=>openPanel(p));
-  p.addEventListener("click",()=>{if(p.matches("[data-host]"))return;if(!fine&&!p.classList.contains("open")&&innerWidth>760){openPanel(p);return}setFilter(p.dataset.k);$("calendar").scrollIntoView({behavior:calm?"auto":"smooth"})});
+  if(fine)p.addEventListener("pointerenter",()=>{if(!phone())openPanel(p)});
+  /* a tap can focus the card before the click lands, so remember if it was already open */
+  p.addEventListener("pointerdown",()=>{p._was=p.classList.contains("open")});
+  p.addEventListener("focus",()=>{if(!phone())openPanel(p)});
+  p.addEventListener("click",e=>{const was=p._was??p.classList.contains("open");p._was=undefined;
+    if((!fine||phone())&&!was){e.stopImmediatePropagation();openPanel(p);
+      if(phone())setTimeout(()=>{const r=p.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)p.scrollIntoView({block:r.height>innerHeight-80?"start":"nearest",behavior:calm?"auto":"smooth"})},calm?0:560);
+      return}
+    if(p.matches("[data-host]"))return;setFilter(p.dataset.k);$("calendar").scrollIntoView({behavior:calm?"auto":"smooth"})});
 });
 
 /* ---------- host form controls ---------- */
