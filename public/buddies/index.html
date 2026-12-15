@@ -823,6 +823,8 @@ const SBURL="https://kurlodkqnhvldqtnrjmw.supabase.co";
 const ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1cmxvZGtxbmh2bGRxdG5yam13Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTQwNjksImV4cCI6MjExMjIzMDA2OX0.ZGhZJfR50p2gYZzLM_1Zcjo0nQ0Y0kj-LQVNXkImd5I";
 const sbc=window.supabase?window.supabase.createClient(SBURL,ANON,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 let session=null,W=null,loading=true,busy=false,prevMembers=null;
+/* Messages: Message buttons show once the Messages database part is switched on */
+let MSG=false;
 
 /* small UI memory on this device only: filter choice and who you nudged today */
 const UKEY="tdBuddiesUI1";
@@ -857,7 +859,9 @@ async function load(){
   if(!session){W=null;loading=false;render();return}
   const {data,error}=await sbc.rpc("wb_state");
   loading=false;if(error){W=null;render();toast(errText(error.message||""));return}
-  W=data;try{await checkPush()}catch(_){}render();
+  W=data;try{await checkPush()}catch(_){}
+  if(!MSG){try{const r=await sbc.rpc("dm_unread");MSG=!r.error}catch(_){}}
+  render();
 }
 async function call(fn,args,ok){
   if(busy)return null;busy=true;
@@ -925,7 +929,7 @@ function matchCard(d){
     <ul class="why">${why.slice(0,3).map(w=>`<li>${ico("ck")}${esc(w)}</li>`).join("")||`<li>${ico("ck")}Open to new times</li>`}</ul>
     ${d.line?`<p style="margin:0;font-size:15px;color:var(--ink2)">"${esc(d.line)}"</p>`:""}
     <div class="tags">${tnames(d.types).map(t=>`<span>${esc(t)}</span>`).join("")}<span>${d.goal}x a week</span><span>${d.mode==="pair"?"Wants one buddy":d.mode==="crew"?"Wants a crew":"Buddy or crew"}</span></div>
-    <div class="mrow">${btn}<button class="icon sm" type="button" data-rep="${esc(d.id)}" data-nm="${esc(d.name)}" aria-label="Report or block ${esc(d.name)}">${ico("flag")}</button></div>
+    <div class="mrow">${btn}${MSG?`<a class="btn btn-soft btn-sm" href="/messages/?to=${encodeURIComponent(d.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message</a>`:""}<button class="icon sm" type="button" data-rep="${esc(d.id)}" data-nm="${esc(d.name)}" aria-label="Report or block ${esc(d.name)}">${ico("flag")}</button></div>
   </article>`;
 }
 function crewCard(c){
@@ -1018,7 +1022,7 @@ function renderCrew(){
     ||`<li><p style="color:var(--mute)">No check-ins yet this week. Be the first: tap I went after your workout.</p></li>`;
   const behind=oth.filter(m=>(m.week||[]).length<m.goal);
   const nudgeList=(behind.length?behind:oth).slice(0,4).map(m=>{const did=U.nudged[m.id]===today;const k=(m.week||[]).length;
-    return `<div class="nrow"><span class="av" style="background:${color(m.name)}">${ini(m.name)}</span><p><b>${esc(first(m.name))}</b><small>${k} of ${m.goal} this week</small></p><button class="btn btn-ink btn-sm" type="button" data-nudge="${esc(m.id)}" ${did?"disabled":""}>${ico("bell")}${did?"Nudged":"Nudge"}</button></div>`}).join("");
+    return `<div class="nrow"><span class="av" style="background:${color(m.name)}">${ini(m.name)}</span><p><b>${esc(first(m.name))}</b><small>${k} of ${m.goal} this week</small></p><button class="btn btn-ink btn-sm" type="button" data-nudge="${esc(m.id)}" ${did?"disabled":""}>${ico("bell")}${did?"Nudged":"Nudge"}</button>${MSG?`<a class="btn btn-soft btn-sm" href="/messages/?to=${encodeURIComponent(m.id)}" aria-label="Message ${esc(first(m.name))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>`:""}</div>`}).join("");
   const morePlans=(c.plans||[]).filter(p=>p!==plan).slice(0,3);
   area_.innerHTML=nudgeBanner+pend+`<div class="dash">
     <div class="panelx">

@@ -347,6 +347,11 @@ nav .links+.acct{margin-left:0}
 .short{display:none}
 .budlink{display:none;place-items:center;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;flex:none}
 .budlink svg{width:20px;height:20px}
+.msglink{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;flex:none;color:inherit}
+.msglink[hidden]{display:none}
+.msglink svg{width:20px;height:20px}
+.msglink .mb{position:absolute;top:-4px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--blaze);color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+nav .msglink+.acct{margin-left:0}
 .adm{display:inline-block;background:var(--ink);color:#fff;font-size:12px;font-weight:750;border-radius:999px;padding:3px 9px;margin-left:4px;vertical-align:middle}
 .tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--stone);border-radius:14px;padding:4px;gap:4px}
 .tabs button{border:0;background:none;border-radius:10px;min-height:44px;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
@@ -377,7 +382,7 @@ nav .links+.acct{margin-left:0}
   nav .links{display:none}
   nav .btn{margin-left:0}
   nav .budlink{display:grid;margin-left:auto}
-  nav .budlink+.acct{margin-left:0}
+  nav .budlink+.acct,nav .budlink+.msglink{margin-left:0}
   nav .acct{margin-left:auto;padding:0 14px}
   nav .wrap{gap:10px}
   nav .btn-blaze .roll{display:none}
@@ -436,6 +441,7 @@ nav .links+.acct{margin-left:0}
     <span data-social hidden></span>
   </div>
   <a class="budlink" href="buddies/index.html" aria-label="Workout Buddies"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+  <a class="msglink" id="msgLink" href="/messages/" aria-label="Messages" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="mb" id="msgBadge" hidden></span></a>
   <button class="btn acct" id="acctBtn" type="button" data-acct><span class="av" id="acctAv"></span><span class="nm" id="acctNm">Sign in</span></button>
   <button class="btn btn-blaze" data-host><span class="roll"><span data-t="Host a meetup">Host a meetup</span></span><span class="short">Host</span></button>
 </div></nav>
@@ -852,7 +858,14 @@ async function refreshMe(){
   if(!session){me=null;return}
   try{const [p]=await api(`/profiles?select=id,display_name,is_admin&id=eq.${session.user.id}`);me=p||{id:session.user.id,display_name:session.user.user_metadata?.name||"Dad",is_admin:false}}
   catch(e){me={id:session.user.id,display_name:session.user.user_metadata?.name||"Dad",is_admin:false}}}
-function updateAcct(){const n=me?me.display_name:"";$("acctNm").textContent=me?n.split(" ")[0]:"Sign in";$("acctAv").textContent=me?initials(n):"";$("acctAv").style.background=me?faceColor(n):"";$("acctBtn").classList.toggle("in",!!me)}
+/* Messages: envelope with an unread count for signed-in members. Hidden until the Messages database part is switched on. */
+let msgOK=false;
+async function msgCount(){const l=$("msgLink"),b=$("msgBadge");if(!l)return;
+  if(!me||!sbc){l.hidden=true;msgOK=false;return}
+  try{const {data,error}=await sbc.rpc("dm_unread");if(error)throw error;msgOK=true;l.hidden=false;const n=+data||0;b.hidden=!n;b.textContent=n>99?"99+":n;l.setAttribute("aria-label",n?`Messages, ${n} unread`:"Messages")}
+  catch(e){l.hidden=true;msgOK=false}}
+setInterval(()=>{if(!document.hidden)msgCount()},60000);
+function updateAcct(){msgCount();const n=me?me.display_name:"";$("acctNm").textContent=me?n.split(" ")[0]:"Sign in";$("acctAv").textContent=me?initials(n):"";$("acctAv").style.background=me?faceColor(n):"";$("acctBtn").classList.toggle("in",!!me)}
 $("authForm").addEventListener("submit",async e=>{
   e.preventDefault();const msg=$("a-msg"),name=$("a-name").value.trim(),email=$("a-email").value.trim(),pw=$("a-pass").value,go=$("a-go");
   if(authMode==="join"&&!name){msg.textContent="Add the name the guys know you by.";$("a-name").focus();return}
@@ -881,7 +894,7 @@ $("nameForm").addEventListener("submit",async e=>{e.preventDefault();const n=$("
   try{const [p]=await api(`/profiles?id=eq.${me.id}&select=id,display_name,is_admin`,{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({display_name:n})});if(p)me=p;updateAcct();render();close();toast("Name saved. New RSVPs and meetups will use it.")}
   catch(err){$("nameMsg").textContent="Couldn't save that. Try again."}});
 $("signOut").addEventListener("click",async()=>{await sbc?.auth.signOut();close();toast("Signed out.")});
-function openAcct(m){if(!me){openAuth(m||"join");return}$("acctP").innerHTML=`${esc(session.user.email)}${me.is_admin?' <span class="adm">Superadmin</span><br><a href="/admin/">Members dashboard</a>':""}`;$("nameIn").value=me.display_name;$("nameMsg").textContent="";open($("acctDlg"),"nameIn")}
+function openAcct(m){if(!me){openAuth(m||"join");return}$("acctP").innerHTML=`${esc(session.user.email)}${msgOK?'<br><a href="/messages/">Messages</a>':""}${me.is_admin?' <span class="adm">Superadmin</span><br><a href="/admin/">Members dashboard</a>':""}`;$("nameIn").value=me.display_name;$("nameMsg").textContent="";open($("acctDlg"),"nameIn")}
 
 function resetEyes(){document.querySelectorAll("[data-eye]").forEach(b=>{b.previousElementSibling.type="password";b.textContent="Show";b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","Show password")})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-eye]");if(!b)return;const i=b.previousElementSibling,show=i.type==="password";
@@ -955,6 +968,7 @@ $("hostForm").addEventListener("submit",async e=>{
   }
   updateAcct();load();
   if(location.hash==="#admin"&&sbc){history.replaceState(null,"",location.pathname);if(me)location.href="/admin/";else{pending=()=>{location.href="/admin/"};setTimeout(()=>openAuth("signin","Sign in with your admin account to see the members dashboard."),400)}}
+  if(location.hash==="#messages"&&sbc){history.replaceState(null,"",location.pathname);if(me)location.href="/messages/";else{pending=()=>{location.href="/messages/"};setTimeout(()=>openAuth("signin","Sign in to read your messages."),400)}}
   if(location.hash==="#join"&&!me&&sbc){history.replaceState(null,"",location.pathname);setTimeout(()=>openAuth("join","Membership is free. Join now, then set up Workout Buddies next."),400)}
 })();
 setInterval(()=>{if(!document.hidden&&!busy&&!openEl)load()},30000);
