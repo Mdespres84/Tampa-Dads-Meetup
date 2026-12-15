@@ -881,7 +881,7 @@ $("nameForm").addEventListener("submit",async e=>{e.preventDefault();const n=$("
   try{const [p]=await api(`/profiles?id=eq.${me.id}&select=id,display_name,is_admin`,{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({display_name:n})});if(p)me=p;updateAcct();render();close();toast("Name saved. New RSVPs and meetups will use it.")}
   catch(err){$("nameMsg").textContent="Couldn't save that. Try again."}});
 $("signOut").addEventListener("click",async()=>{await sbc?.auth.signOut();close();toast("Signed out.")});
-function openAcct(m){if(!me){openAuth(m||"join");return}$("acctP").innerHTML=`${esc(session.user.email)}${me.is_admin?' <span class="adm">Superadmin</span>':""}`;$("nameIn").value=me.display_name;$("nameMsg").textContent="";open($("acctDlg"),"nameIn")}
+function openAcct(m){if(!me){openAuth(m||"join");return}$("acctP").innerHTML=`${esc(session.user.email)}${me.is_admin?' <span class="adm">Superadmin</span><br><a href="/admin/">Members dashboard</a>':""}`;$("nameIn").value=me.display_name;$("nameMsg").textContent="";open($("acctDlg"),"nameIn")}
 
 function resetEyes(){document.querySelectorAll("[data-eye]").forEach(b=>{b.previousElementSibling.type="password";b.textContent="Show";b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","Show password")})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-eye]");if(!b)return;const i=b.previousElementSibling,show=i.type==="password";
@@ -954,6 +954,7 @@ $("hostForm").addEventListener("submit",async e=>{
     try{const {data}=await sbc.auth.getSession();session=data.session;await refreshMe()}catch(e){}
   }
   updateAcct();load();
+  if(location.hash==="#admin"&&sbc){history.replaceState(null,"",location.pathname);if(me)location.href="/admin/";else{pending=()=>{location.href="/admin/"};setTimeout(()=>openAuth("signin","Sign in with your admin account to see the members dashboard."),400)}}
   if(location.hash==="#join"&&!me&&sbc){history.replaceState(null,"",location.pathname);setTimeout(()=>openAuth("join","Membership is free. Join now, then set up Workout Buddies next."),400)}
 })();
 setInterval(()=>{if(!document.hidden&&!busy&&!openEl)load()},30000);

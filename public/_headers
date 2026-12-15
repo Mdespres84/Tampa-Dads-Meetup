@@ -12,3 +12,8 @@
 # Legal page: open to anyone with the link, kept out of search results.
 /legal/*
   X-Robots-Tag: noindex, nofollow
+
+# Members dashboard: admins only, kept out of search results.
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
