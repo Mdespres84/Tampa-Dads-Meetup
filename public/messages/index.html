@@ -301,7 +301,7 @@ input:focus,dialog textarea:focus{outline:none;border-color:var(--ink)}
       <label><input type="radio" name="reason" value="4"> Something else</label>
     </div>
     <label class="f">Anything else the team should know? <small>Optional.</small><textarea id="repNote" maxlength="300"></textarea></label>
-    <label class="chk"><input type="checkbox" id="repBlock" checked><span id="repBlockT">Also block him</span></label>
+    <label class="chk"><input type="checkbox" id="repBlock" checked><span id="repBlockT">Also block this dad</span></label>
     <p class="err" id="repErr" role="alert"></p>
     <button type="submit" class="btn btn-blaze" style="width:100%">Send report</button>
   </form>
@@ -336,7 +336,7 @@ const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const COLORS=["#15191c","#f05a1a","#3b4246","#8a5a2b","#2f7d4f","#5b4a8a","#b0412e","#26566b"];
 const color=s=>COLORS[[...String(s||"")].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
 const ini=n=>String(n||"?").replace(/\./g,"").split(/\s+/).map(w=>w[0]||"").join("").slice(0,2).toUpperCase();
-const first=n=>String(n||"him").split(" ")[0];
+const first=n=>String(n||"this dad").split(" ")[0];
 const av=(o,cls="")=>`<span class="av ${cls}" style="background:${color(o.id)}" aria-hidden="true">${esc(ini(o.name))}</span>`;
 const sameDay=(a,b)=>a.toDateString()===b.toDateString();
 function when(t){const d=new Date(t),n=new Date();if(sameDay(d,n))return d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
@@ -354,8 +354,8 @@ const ERR=[
  [/not_available/i,"You can't message this dad."],
  [/closed/i,"This dad isn't taking new chats right now."],
  [/not_found|not found/i,"That chat isn't there any more."],
- [/wait_reply/i,"Give him a chance to write back first. You can send more once he replies."],
- [/no_links_yet/i,"Links and email addresses can go once he writes back. It keeps out spam."],
+ [/wait_reply/i,"Give them a chance to write back first. You can send more after a reply."],
+ [/no_links_yet/i,"Links and email addresses can go after a reply. It keeps out spam."],
  [/slow_down/i,"That's a lot of messages at once. Take a short break and try again."],
  [/daily_limit/i,"You've started a lot of new chats today. You can start more tomorrow."],
  [/copy_paste/i,"That same message went to a lot of dads already. Try writing this one a little differently."],
@@ -468,7 +468,7 @@ function renderConv(keepScroll){
   if(sig!==lastRendered||!keepScroll){
     lastRendered=sig;
     let html=T.more?`<button class="btn btn-soft btn-sm older" type="button" id="older">Show earlier messages</button>`:"";
-    if(!ms.length){html=`<div class="hello">${av(o)}<h2 class="cond">Say hi to ${esc(first(o.name))}</h2><p>${o.new?"He's new here, so a friendly hello goes a long way.":"Start the chat with a quick hello."}</p><p style="color:var(--mute);font-size:14px">Your email and phone stay private. Only you two can read this chat.</p></div>`}
+    if(!ms.length){html=`<div class="hello">${av(o)}<h2 class="cond">Say hi to ${esc(first(o.name))}</h2><p>${o.new?`${esc(first(o.name))} is new here, so a friendly hello goes a long way.`:"Start the chat with a quick hello."}</p><p style="color:var(--mute);font-size:14px">Your email and phone stay private. Only you two can read this chat.</p></div>`}
     let prev=null;const lastMine=[...ms].reverse().find(m=>m.mine);
     for(const m of ms){if(!prev||!sameDay(new Date(prev.at),new Date(m.at)))html+=`<div class="day">${esc(dayLabel(m.at))}</div>`;
       html+=`<div class="msg ${m.mine?"me":"them"}${m.pending?" pending":""}">${esc(m.text)}<time datetime="${esc(m.at)}">${esc(clock(m.at))}</time></div>`;prev=m}
@@ -479,11 +479,11 @@ function renderConv(keepScroll){
   // what can I do here
   const why=T.why_not,mineCount=ms.filter(m=>m.mine).length,theirs=ms.length-mineCount;
   let note="";
-  if(T.blocked_by_me)note=`<div class="note warn"><span>You blocked ${esc(first(o.name))}. He can't message you.</span><button class="btn btn-soft btn-sm" type="button" data-unblock>Unblock</button></div>`;
+  if(T.blocked_by_me)note=`<div class="note warn"><span>You blocked ${esc(first(o.name))}. You won't get messages from them.</span><button class="btn btn-soft btn-sm" type="button" data-unblock>Unblock</button></div>`;
   else if(why==="paused")note=`<div class="note warn"><span><b>Your messages are paused</b> while the team looks at a report.</span></div>`;
   else if(why==="not_available")note=`<div class="note"><span>You can't message ${esc(first(o.name))} right now.</span></div>`;
   else if(why==="closed")note=`<div class="note"><span>${esc(first(o.name))} isn't taking new chats right now.</span></div>`;
-  else if(T.waiting)note=mineCount>=2?`<div class="note"><span>Give ${esc(first(o.name))} a chance to write back. You can send more once he replies.</span></div>`
+  else if(T.waiting)note=mineCount>=2?`<div class="note"><span>Give ${esc(first(o.name))} a chance to write back. You can send more after a reply.</span></div>`
     :`<div class="note"><span>Until ${esc(first(o.name))} writes back you can send ${mineCount?"1 more message":"2 messages"}, and no links yet.</span></div>`;
   $("cNote").innerHTML=note;
   const canSend=!T.blocked_by_me&&!why&&!(T.waiting&&mineCount>=2);
@@ -549,17 +549,17 @@ async function reopen(){if(T&&T.id)await openThread(T.id);else if(T)await openTh
 /* chat options: mute, clear, block, report */
 function paintMore(){
   const o=T.other,n=esc(first(o.name)),has=!!T.id;
-  $("moreActs").innerHTML=(has?`<button type="button" data-act="mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${T.muted?'<path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7"/>':'<path d="M11 5 6 9H2v6h4l5 4zM23 9l-6 6M17 9l6 6"/>'}</svg><span>${T.muted?"Turn alerts back on":"Turn off alerts for this chat"}<small>${T.muted?"Your phone will buzz when he writes.":"Messages still arrive. Your phone just stays quiet."}</small></span></button>
-    <button type="button" data-act="hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg><span>Clear this chat<small>Removes it from your list. ${n} keeps his copy. It comes back if he writes again.</small></span></button>`:"")+
+  $("moreActs").innerHTML=(has?`<button type="button" data-act="mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${T.muted?'<path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7"/>':'<path d="M11 5 6 9H2v6h4l5 4zM23 9l-6 6M17 9l6 6"/>'}</svg><span>${T.muted?"Turn alerts back on":"Turn off alerts for this chat"}<small>${T.muted?"Your phone will buzz for new messages.":"Messages still arrive. Your phone just stays quiet."}</small></span></button>
+    <button type="button" data-act="hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg><span>Clear this chat<small>Removes it from your list. ${n} keeps their copy. It comes back if ${n} writes again.</small></span></button>`:"")+
     (T.blocked_by_me?`<button type="button" data-act="unblock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Unblock ${n}</span></button>`
-      :`<button type="button" data-act="block" class="danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><span>Block ${n}<small>He can't message you, and you won't be matched in Workout Buddies. He isn't told.</small></span></button>`)+
-    (has?`<button type="button" data-act="report" class="danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4h12l-2 4 2 4H4"/></svg><span>Report ${n}<small>The team takes a look. He isn't told who reported.</small></span></button>`:"");
+      :`<button type="button" data-act="block" class="danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><span>Block ${n}<small>${n} can't message you, and you won't be matched in Workout Buddies. ${n} isn't told.</small></span></button>`)+
+    (has?`<button type="button" data-act="report" class="danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4h12l-2 4 2 4H4"/></svg><span>Report ${n}<small>The team takes a look. ${n} isn't told who reported.</small></span></button>`:"");
 }
 $("moreActs").addEventListener("click",async e=>{
   const b=e.target.closest("[data-act]");if(!b||!T)return;const a=b.dataset.act,n=first(T.other.name);shut($("dMore"));
   if(a==="mute"){const r=await call("dm_mute",{p_thread:T.id,p_on:!T.muted});if(r){T=r;renderConv(true);refreshList(true);toast(T.muted?"Alerts off for this chat.":"Alerts back on.")}}
-  if(a==="hide"){if(!confirm(`Clear your chat with ${n}? You can't undo this, but ${n} keeps his copy.`))return;const r=await call("dm_hide",{p_thread:T.id});if(r){closeConv();await refreshList(true);toast("Chat cleared.")}}
-  if(a==="block"){if(!confirm(`Block ${n}? He won't be able to message you. You can unblock him later.`))return;const r=await call("dm_block",{p_user:T.other.id});if(r){toast(`${n} is blocked.`);if(DEMO){T.blocked_by_me=true;renderConv(true)}else reopen()}}
+  if(a==="hide"){if(!confirm(`Clear your chat with ${n}? You can't undo this, but ${n} keeps their copy.`))return;const r=await call("dm_hide",{p_thread:T.id});if(r){closeConv();await refreshList(true);toast("Chat cleared.")}}
+  if(a==="block"){if(!confirm(`Block ${n}? ${n} won't be able to message you. You can unblock later.`))return;const r=await call("dm_block",{p_user:T.other.id});if(r){toast(`${n} is blocked.`);if(DEMO){T.blocked_by_me=true;renderConv(true)}else reopen()}}
   if(a==="unblock"){const r=await call("dm_unblock",{p_user:T.other.id});if(r){toast(`${n} is unblocked.`);reopen()}}
   if(a==="report"){repThread=T.id;$("repF").reset();$("repErr").textContent="";$("repBlockT").textContent=`Also block ${n}`;open($("dReport"))}
 });
@@ -649,7 +649,7 @@ async function load(){
   show("app");await checkDevice();renderInbox();
   const q=new URLSearchParams(location.search);
   if(!T&&(q.get("t")||q.get("to")))await openThread(q.get("t"),q.get("to"));
-  else if(!T&&matchMedia("(min-width:821px)").matches&&S.threads.length&&!DEMO){/* desktop: leave the picker empty until he taps */}
+  else if(!T&&matchMedia("(min-width:821px)").matches&&S.threads.length&&!DEMO){/* desktop: leave the picker empty until a tap */}
   schedule();
 }
 function schedule(){clearTimeout(pollT);pollT=setTimeout(tick,T?15e3:60e3)}

@@ -262,7 +262,7 @@ $("refresh").addEventListener("click",()=>{$("asof").textContent="Loading…";lo
 /* ---------- Messages: reports only. Admins can't open members' chats. ---------- */
 const DMR=["Made them uncomfortable","Selling, spam or a scam","Asked for money or personal details","Pushy about meeting somewhere private","Something else"];
 function dmSample(){const t=m=>new Date(Date.now()-m*60000).toISOString();
-  return {open:1,conversations_this_week:6,messages_this_week:41,paused:0,reports:[{id:1,at:t(50),reason:1,note:"He keeps pushing his supplement business.",reporter:"Chris R.",reported:"Jake M.",reported_paused:false,reports_on_member:2,resolved:null,
+  return {open:1,conversations_this_week:6,messages_this_week:41,paused:0,reports:[{id:1,at:t(50),reason:1,note:"Keeps pushing a supplement business in every chat.",reporter:"Chris R.",reported:"Jake M.",reported_paused:false,reports_on_member:2,resolved:null,
     snapshot:[{from:"reported",text:"Hey man, welcome! Quick question, are you into fitness?",at:t(200)},{from:"reporter",text:"Yeah, I lift a few times a week.",at:t(190)},{from:"reported",text:"Nice. I can get you 40% off our shakes, here's my code",at:t(60)}]}]}}
 function dmRender(d){
   if(!d){$("messages").hidden=true;return}
@@ -277,8 +277,8 @@ function dmRender(d){
       ${r.admin_note?`<p>Team note: ${esc(r.admin_note)}</p>`:""}
       <details${open?" open":""}><summary>Read the reported chat (${(r.snapshot||[]).length} messages)</summary><ul class="snap">${(r.snapshot||[]).map(m=>`<li class="${m.from==="reported"?"r":""}"><small>${m.from==="reported"?esc(r.reported||"Reported member"):esc(r.reporter||"Reporter")} · ${esc(new Date(m.at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}</small>${esc(m.text)}</li>`).join("")}</ul></details>
       ${open?`<input type="text" maxlength="300" placeholder="Note for the team (optional)" aria-label="Note for the team">
-      <div class="actions"><button data-dm="dismiss">No action</button><button class="pri" data-dm="stop">Pause his messages</button></div>`
-      :r.reported_paused?`<div class="actions"><button data-dm="restore">Turn his messages back on</button></div>`:""}
+      <div class="actions"><button data-dm="dismiss">No action</button><button class="pri" data-dm="stop">Pause their messages</button></div>`
+      :r.reported_paused?`<div class="actions"><button data-dm="restore">Turn their messages back on</button></div>`:""}
     </div>`}).join(""):`<p class="muted" style="margin-top:10px">No reports. Nice.</p>`;
   if(location.hash==="#messages"&&!dmRender.went){dmRender.went=1;$("messages").scrollIntoView({block:"start"})}
 }
@@ -295,7 +295,7 @@ $("dmreps").addEventListener("click",async e=>{
   const {data,error}=await sbc.rpc("dm_admin_resolve",{p_id:+box.dataset.rid,p_action:b.dataset.dm,p_note:inp?inp.value.trim()||null:null});
   b.disabled=false;
   if(error){toast("Couldn't save that. Try again.");return}
-  dmRender(data);toast(b.dataset.dm==="stop"?"His messages are paused.":b.dataset.dm==="restore"?"His messages are back on.":"Closed with no action.");
+  dmRender(data);toast(b.dataset.dm==="stop"?"Their messages are paused.":b.dataset.dm==="restore"?"Their messages are back on.":"Closed with no action.");
 });
 load();
 }
